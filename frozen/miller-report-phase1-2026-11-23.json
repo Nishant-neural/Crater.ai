@@ -1,0 +1,1119 @@
+{
+  "case_id": "c002b-miller",
+  "kind": "oracle",
+  "base_url": "http://127.0.0.1:8000",
+  "product_id": "01c956e5-84e5-484c-a280-ee9e15c348a0",
+  "revision_id": "30e0e856-62b9-4fd7-ac05-52ee1bf3e742",
+  "o1_o2_o3": "NOT_RUN_OVER_HTTP — O1/O2/O3 are twin checks needing the compiled twin and backend/simulation/oracle.py; live mode scores the diagnosis level only.",
+  "per_symptom": {
+    "miller-01": {
+      "session_id": "357629aa-a3ae-4382-8f64-237556470271",
+      "status": "active",
+      "ranked_causes": [
+        "Line disconnect switch is off",
+        "Low line voltage",
+        "Work clamp has a poor connection",
+        "Wire Speed control set too low",
+        "Incorrect front panel settings"
+      ],
+      "per_true_cause_top5": {
+        "Be sure line disconnect switch is On (see Section 4-13).": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Replace building line fuse or reset circuit breaker if open (see Section 4-13).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Secure gun trigger connections (see welding gun Owner’s Manual).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check Power switch.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check all board connections and main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Line disconnect switch is off — and report the result. What do you observe when you check the leading cause — Line disconnect switch is off? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Line disconnect switch is off; Low line voltage.",
+          "safety_notes": [
+            "Do not open the disconnect box while energized; confirm lockout/tagout before touching internal parts."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Line disconnect switch is off",
+          "Low line voltage"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Line disconnect switch is off — and report the result. What do you observe when you check the leading cause — Line disconnect switch is off? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Line disconnect switch is off; Low line voltage.",
+        "safety_notes": [
+          "Do not open the disconnect box while energized; confirm lockout/tagout before touching internal parts."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 8,
+      "rows_in_top5": 1
+    },
+    "miller-02": {
+      "session_id": "9248f04a-73de-4404-92f2-ddf61fd0acef",
+      "status": "active",
+      "ranked_causes": [
+        "Work clamp has a poor connection",
+        "Line disconnect switch is off",
+        "Low line voltage",
+        "Incorrect front panel settings"
+      ],
+      "per_true_cause_top5": {
+        "Connect work clamp to get good metal to metal contact.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Replace contact tip (see welding gun Owner’s Manual.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Work clamp has a poor connection — and report the result. What do you observe when you check the leading cause — Work clamp has a poor connection? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Work clamp has a poor connection; Line disconnect switch is off.",
+          "safety_notes": [
+            "De-energize the unit before handling the work clamp or cable connections."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Work clamp has a poor connection",
+          "Line disconnect switch is off"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Work clamp has a poor connection — and report the result. What do you observe when you check the leading cause — Work clamp has a poor connection? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Work clamp has a poor connection; Line disconnect switch is off.",
+        "safety_notes": [
+          "De-energize the unit before handling the work clamp or cable connections."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 3,
+      "rows_in_top5": 1
+    },
+    "miller-03": {
+      "session_id": "42b7a108-c0fc-4bb9-a3e6-70521c1661c1",
+      "status": "active",
+      "ranked_causes": [
+        "Low line voltage",
+        "Unit not connected to proper input voltage",
+        "Work clamp has a poor connection",
+        "Incorrect front panel settings",
+        "Wire feed speed too low"
+      ],
+      "per_true_cause_top5": {
+        "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Have Factory Authorized Service Agent check main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Low line voltage — and report the result. What do you observe when you check the leading cause — Low line voltage? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Low line voltage; Unit not connected to proper input voltage.",
+          "safety_notes": [
+            "Measure voltage only with a rated meter and insulated probes; do not touch live terminals."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Low line voltage",
+          "Unit not connected to proper input voltage"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Low line voltage — and report the result. What do you observe when you check the leading cause — Low line voltage? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Low line voltage; Unit not connected to proper input voltage.",
+        "safety_notes": [
+          "Measure voltage only with a rated meter and insulated probes; do not touch live terminals."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 2,
+      "rows_in_top5": 1
+    },
+    "miller-04": {
+      "session_id": "68adfeea-b89f-41a3-8775-1236d2cb9d78",
+      "status": "active",
+      "ranked_causes": [
+        "Faulty fan-on-demand circuit",
+        "Line disconnect switch is off",
+        "Low line voltage",
+        "Fan motor faulty",
+        "Unit not connected to proper input voltage"
+      ],
+      "per_true_cause_top5": {
+        "Have Factory Authorized Service Agent check fan-on-demand circuit.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Faulty fan-on-demand circuit — and report the result. What do you observe when you check the leading cause — Faulty fan-on-demand circuit? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Faulty fan-on-demand circuit; Line disconnect switch is off.",
+          "safety_notes": [
+            "De-energize before touching the fan or its wiring; the manual says the fan-on-demand circuit check is for a Factory Authorized Service Agent."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Faulty fan-on-demand circuit",
+          "Line disconnect switch is off"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Faulty fan-on-demand circuit — and report the result. What do you observe when you check the leading cause — Faulty fan-on-demand circuit? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Faulty fan-on-demand circuit; Line disconnect switch is off.",
+        "safety_notes": [
+          "De-energize before touching the fan or its wiring; the manual says the fan-on-demand circuit check is for a Factory Authorized Service Agent."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-05": {
+      "session_id": "5089ecfd-f9d6-4b4e-91f3-f722a763d273",
+      "status": "active",
+      "ranked_causes": [
+        "Incorrect front panel settings",
+        "Wire feed speed too high",
+        "Dirty welding wire",
+        "Voltage too high",
+        "Electrode extension (stickout) too long"
+      ],
+      "per_true_cause_top5": {
+        "Change to correct size drive rolls (see Section 6-3).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Readjust drive roll pressure (see Section 4-14).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner’s Manual).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Incorrect front panel settings — and report the result. What do you observe when you check the leading cause — Incorrect front panel settings? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Incorrect front panel settings; Wire feed speed too high.",
+          "safety_notes": [
+            "Keep hands clear of the drive rolls while the feeder runs."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Incorrect front panel settings",
+          "Wire feed speed too high"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Incorrect front panel settings — and report the result. What do you observe when you check the leading cause — Incorrect front panel settings? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Incorrect front panel settings; Wire feed speed too high.",
+        "safety_notes": [
+          "Keep hands clear of the drive rolls while the feeder runs."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 0
+    },
+    "miller-06": {
+      "session_id": "8dd58f8a-38d5-47fc-b39c-4d2fa057d8b7",
+      "status": "active",
+      "ranked_causes": [
+        "Wire feed speed too high",
+        "Voltage too high",
+        "Electrode extension (stickout) too long",
+        "Insufficient shielding gas at welding arc",
+        "Dirty welding wire"
+      ],
+      "per_true_cause_top5": {
+        "Insufficient shielding gas at welding arc.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Wire feed speed too high — and report the result. What do you observe when you check the leading cause — Wire feed speed too high? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Wire feed speed too high; Voltage too high.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "237ed0cd-171e-42be-9f4b-67515afa4818"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Wire feed speed too high",
+          "Voltage too high"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Wire feed speed too high — and report the result. What do you observe when you check the leading cause — Wire feed speed too high? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Wire feed speed too high; Voltage too high.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "237ed0cd-171e-42be-9f4b-67515afa4818"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-07": {
+      "session_id": "a1f8f17b-acb6-4f5e-b92b-4a929df096d5",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient shielding gas at welding arc",
+        "Wrong shielding gas",
+        "Dirty welding wire"
+      ],
+      "per_true_cause_top5": {
+        "Insufficient shielding gas at welding arc.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Insufficient shielding gas at welding arc — and report the result. What do you observe when you check the leading cause — Insufficient shielding gas at welding arc? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Insufficient shielding gas at welding arc; Wrong shielding gas.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "80315f80-7066-44f1-a414-dc38ce688ce8"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Insufficient shielding gas at welding arc",
+          "Wrong shielding gas"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Insufficient shielding gas at welding arc — and report the result. What do you observe when you check the leading cause — Insufficient shielding gas at welding arc? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Insufficient shielding gas at welding arc; Wrong shielding gas.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "80315f80-7066-44f1-a414-dc38ce688ce8"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-08": {
+      "session_id": "5505476c-fd8d-4eab-86dd-8f327d7e6f90",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input",
+        "Voltage too high",
+        "Wire feed speed too high",
+        "Electrode extension (stickout) too long",
+        "Dirty welding wire"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Voltage too high.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "237ed0cd-171e-42be-9f4b-67515afa4818"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Excessive heat input",
+          "Voltage too high"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Voltage too high.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "237ed0cd-171e-42be-9f4b-67515afa4818"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-09": {
+      "session_id": "458b43da-3bb1-4b1c-8523-d366fb973a94",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient heat input",
+        "Improper weld technique",
+        "Improper joint preparation",
+        "Workpiece dirty"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Insufficient heat input — and report the result. What do you observe when you check the leading cause — Insufficient heat input? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Insufficient heat input; Improper weld technique.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Insufficient heat input",
+          "Improper weld technique"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Insufficient heat input — and report the result. What do you observe when you check the leading cause — Insufficient heat input? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Insufficient heat input; Improper weld technique.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-10": {
+      "session_id": "a5ab74bc-b8a9-40cf-8c2a-351ffa610164",
+      "status": "active",
+      "ranked_causes": [
+        "Workpiece dirty",
+        "Insufficient heat input",
+        "Improper welding technique",
+        "Improper joint preparation",
+        "Improper weld technique"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Workpiece dirty — and report the result. What do you observe when you check the leading cause — Workpiece dirty? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Workpiece dirty; Insufficient heat input.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Workpiece dirty",
+          "Insufficient heat input"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Workpiece dirty — and report the result. What do you observe when you check the leading cause — Workpiece dirty? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Workpiece dirty; Insufficient heat input.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-11": {
+      "session_id": "111af8b4-da23-4e64-909c-16a0fa7c4c7b",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input",
+        "Voltage too high",
+        "Wire feed speed too high",
+        "Travel speed too slow",
+        "Welding wire extends too far out of nozzle"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Voltage too high.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Excessive heat input",
+          "Voltage too high"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Voltage too high.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-12": {
+      "session_id": "f6674626-8954-4ad9-bd02-abbd89f28eb7",
+      "status": "active",
+      "ranked_causes": [
+        "Welding wire extends too far out of nozzle",
+        "Unsteady hand",
+        "Excessive heat input",
+        "Electrode extension (stickout) too long",
+        "Wire feed speed too high"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Welding wire extends too far out of nozzle — and report the result. What do you observe when you check the leading cause — Welding wire extends too far out of nozzle? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Welding wire extends too far out of nozzle; Unsteady hand.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Welding wire extends too far out of nozzle",
+          "Unsteady hand"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Welding wire extends too far out of nozzle — and report the result. What do you observe when you check the leading cause — Welding wire extends too far out of nozzle? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Welding wire extends too far out of nozzle; Unsteady hand.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-13": {
+      "session_id": "cbc96363-2a6d-4854-ae02-137d7294e2f9",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input",
+        "Welding wire extends too far out of nozzle",
+        "Unsteady hand"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Welding wire extends too far out of nozzle.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Excessive heat input",
+          "Welding wire extends too far out of nozzle"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Excessive heat input — and report the result. What do you observe when you check the leading cause — Excessive heat input? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Excessive heat input; Welding wire extends too far out of nozzle.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-14": {
+      "session_id": "e0cc78c2-42ed-4cbd-990e-c29333106806",
+      "status": "active",
+      "ranked_causes": [
+        "Too little pressure on wire feed rolls.",
+        "Incorrect wire feed rolls.",
+        "Wire spool brake pressure too high.",
+        "Restriction in the gun and/or assembly.",
+        "Wire Speed control set too low"
+      ],
+      "per_true_cause_top5": {
+        "Too little pressure on wire feed rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect wire feed rolls.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wire spool brake pressure too high.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Restriction in the gun and/or assembly.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Too little pressure on wire feed rolls. — and report the result. What do you observe when you check the leading cause — Too little pressure on wire feed rolls.? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Too little pressure on wire feed rolls.; Incorrect wire feed rolls..",
+          "safety_notes": [
+            "Keep hands clear of the drive rolls while the feeder runs."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Too little pressure on wire feed rolls.",
+          "Incorrect wire feed rolls."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Too little pressure on wire feed rolls. — and report the result. What do you observe when you check the leading cause — Too little pressure on wire feed rolls.? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Too little pressure on wire feed rolls.; Incorrect wire feed rolls..",
+        "safety_notes": [
+          "Keep hands clear of the drive rolls while the feeder runs."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "miller-15": {
+      "session_id": "f35086f5-d10a-4623-91ed-d805e0d81dcc",
+      "status": "active",
+      "ranked_causes": [
+        "Too much pressure on wire feed rolls.",
+        "Incorrect cable liner or gun contact tip size.",
+        "Gun end not inserted into drive housing properly.",
+        "Dirty or damaged (kinked) liner.",
+        "Too little pressure on wire feed rolls."
+      ],
+      "per_true_cause_top5": {
+        "Too much pressure on wire feed rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect cable liner or gun contact tip size.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun end not inserted into drive housing properly.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Dirty or damaged (kinked) liner.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Too much pressure on wire feed rolls. — and report the result. What do you observe when you check the leading cause — Too much pressure on wire feed rolls.? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Too much pressure on wire feed rolls.; Incorrect cable liner or gun contact tip size..",
+          "safety_notes": [
+            "Keep hands clear of the drive rolls while the feeder runs."
+          ],
+          "evidence_chunk_ids": [
+            "46c7b409-ab82-4688-88c0-29defbca06e0"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Too much pressure on wire feed rolls.",
+          "Incorrect cable liner or gun contact tip size."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Too much pressure on wire feed rolls. — and report the result. What do you observe when you check the leading cause — Too much pressure on wire feed rolls.? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Too much pressure on wire feed rolls.; Incorrect cable liner or gun contact tip size..",
+        "safety_notes": [
+          "Keep hands clear of the drive rolls while the feeder runs."
+        ],
+        "evidence_chunk_ids": [
+          "46c7b409-ab82-4688-88c0-29defbca06e0"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "miller-16": {
+      "session_id": "bc888a08-9908-4f47-b788-dcd4378e8b95",
+      "status": "active",
+      "ranked_causes": [
+        "Gas cylinder empty.",
+        "Gas nozzle plugged.",
+        "Gas cylinder valve not open or flowmeter not adjusted.",
+        "Restriction in gas line.",
+        "Gas solenoid valve not operating."
+      ],
+      "per_true_cause_top5": {
+        "Gas cylinder empty.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gas nozzle plugged.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Restriction in gas line.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Loose or broken wires to gas solenoid.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Gas solenoid valve not operating.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect primary voltage connected to welding power source.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Gas cylinder empty. — and report the result. What do you observe when you check the leading cause — Gas cylinder empty.? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Gas cylinder empty.; Gas nozzle plugged..",
+          "safety_notes": [
+            "Do not open a gas cylinder valve near sparks or flame; check for leaks with soapy water, never a flame."
+          ],
+          "evidence_chunk_ids": [
+            "46c7b409-ab82-4688-88c0-29defbca06e0"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Gas cylinder empty.",
+          "Gas nozzle plugged."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Gas cylinder empty. — and report the result. What do you observe when you check the leading cause — Gas cylinder empty.? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Gas cylinder empty.; Gas nozzle plugged..",
+        "safety_notes": [
+          "Do not open a gas cylinder valve near sparks or flame; check for leaks with soapy water, never a flame."
+        ],
+        "evidence_chunk_ids": [
+          "46c7b409-ab82-4688-88c0-29defbca06e0"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 6,
+      "rows_in_top5": 4
+    },
+    "miller-17": {
+      "session_id": "a727de29-3fc3-4f1e-9481-6923319caa61",
+      "status": "active",
+      "ranked_causes": [
+        "Wire slipping in drive rolls.",
+        "Wrong size gun liner or contact tip.",
+        "Incorrect voltage setting for selected wire feed speed on welding power source.",
+        "Loose connections at the gun weld cable or work cable.",
+        "Gun in poor shape or loose connection inside gun."
+      ],
+      "per_true_cause_top5": {
+        "Wire slipping in drive rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wrong size gun liner or contact tip.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Loose connections at the gun weld cable or work cable.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun in poor shape or loose connection inside gun.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Wire slipping in drive rolls. — and report the result. What do you observe when you check the leading cause — Wire slipping in drive rolls.? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Wire slipping in drive rolls.; Wrong size gun liner or contact tip..",
+          "safety_notes": [
+            "Keep hands clear of the drive rolls while the feeder runs."
+          ],
+          "evidence_chunk_ids": [
+            "22e33f5b-564b-42eb-be35-c66cacdc1dae"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Wire slipping in drive rolls.",
+          "Wrong size gun liner or contact tip."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Wire slipping in drive rolls. — and report the result. What do you observe when you check the leading cause — Wire slipping in drive rolls.? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Wire slipping in drive rolls.; Wrong size gun liner or contact tip..",
+        "safety_notes": [
+          "Keep hands clear of the drive rolls while the feeder runs."
+        ],
+        "evidence_chunk_ids": [
+          "22e33f5b-564b-42eb-be35-c66cacdc1dae"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    }
+  },
+  "breakdown": {
+    "causes_top5": {
+      "in_top5": 22,
+      "rankable_rows": 38
+    },
+    "citations": {
+      "cited": 79,
+      "claims": 79,
+      "page_verified": false
+    },
+    "symptoms": {
+      "rankable": [
+        "miller-01",
+        "miller-02",
+        "miller-03",
+        "miller-04",
+        "miller-05",
+        "miller-06",
+        "miller-07",
+        "miller-14",
+        "miller-15",
+        "miller-16",
+        "miller-17"
+      ],
+      "rankable_count": 11,
+      "zero_rows": [
+        "miller-08",
+        "miller-09",
+        "miller-10",
+        "miller-11",
+        "miller-12",
+        "miller-13"
+      ],
+      "zero_row_count": 6
+    },
+    "unrankable_rows": {
+      "total": 25,
+      "by_category": {
+        "settings": 16,
+        "technique": 9
+      },
+      "row_ids": [
+        "miller-13",
+        "miller-16",
+        "miller-20",
+        "miller-22",
+        "miller-23",
+        "miller-24",
+        "miller-25",
+        "miller-27",
+        "miller-29",
+        "miller-30",
+        "miller-31",
+        "miller-32",
+        "miller-33",
+        "miller-34",
+        "miller-35",
+        "miller-36",
+        "miller-37",
+        "miller-38",
+        "miller-39",
+        "miller-40",
+        "miller-41",
+        "miller-42",
+        "miller-43",
+        "miller-54",
+        "miller-61"
+      ]
+    },
+    "denominator": {
+      "total": 63,
+      "twin_expressible": 38,
+      "settings": 16,
+      "technique": 9,
+      "cross_reference": 0,
+      "unmappable": 0
+    }
+  },
+  "headline": "causes 22/38 rankable rows across 11 rankable symptoms (6 symptoms with 0 rankable rows: miller-08, miller-09, miller-10, miller-11, miller-12, miller-13); citations 79/79 claims (page NOT verified, chunk-id presence only when not page-verified); unrankable rows excluded from causes: 25/63 (settings 16, technique 9)"
+}

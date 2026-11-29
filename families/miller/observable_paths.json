@@ -1,0 +1,192 @@
+{
+  "coverage": {
+    "ports_total": 10,
+    "rows_carrying_unmodelled_ports": [
+      "miller-01",
+      "miller-02",
+      "miller-03",
+      "miller-04",
+      "miller-05",
+      "miller-06",
+      "miller-07",
+      "miller-08",
+      "miller-09",
+      "miller-10",
+      "miller-11",
+      "miller-26",
+      "miller-28",
+      "miller-59",
+      "miller-60",
+      "miller-62",
+      "miller-63"
+    ],
+    "target_paths_pending_seed": 7,
+    "unmodelled": 3
+  },
+  "note": "REVIEWED TARGET mapping, not a claim about the current twin. 7 of 10 ports have a reviewed target path (status pending_seed: the component resolves uniquely but the field does not exist yet in the compiled twin, so each reads None against twin a7a67556 today). 3 ports are unmodelled explicitly (meter_display, weld_quality, arc). Against the current twin the oracle's O1 gate therefore fails with observable_unmapped on every port; that is the honest baseline this step records, and the seed step is what changes it. Printed page numbers are used throughout (oracle source_pages are PDF pages; printed = PDF - 4).",
+  "observable_components": {
+    "arc": null,
+    "fan": "Fan Motor",
+    "gas_flow@gun": "MIG Gun",
+    "meter_display": null,
+    "motor_motion": "Drive Motor",
+    "weld_output": "Millermatic 252",
+    "weld_quality": null,
+    "wire_out@feeder": "Wire Feed Rolls",
+    "wire_out@tip": "contact tip",
+    "wire_speed": "Wire Feed Rolls"
+  },
+  "observable_components_note": "Port owner per port, for the oracle's O4 check (oracle.py reads case.observable_components). Null where the owner component does not exist in the twin.",
+  "observable_paths": {
+    "fan": "entity:fan-motor.motion_out",
+    "gas_flow@gun": "entity:mig-gun.gas_out",
+    "motor_motion": "entity:drive-motor.motion_out",
+    "weld_output": "entity:millermatic-252.weld_output",
+    "wire_out@feeder": "entity:wire-feed-rolls.material_out",
+    "wire_out@tip": "entity:contact-tip.material_out",
+    "wire_speed": "entity:wire-feed-rolls.wire_speed"
+  },
+  "port_detail": {
+    "arc": {
+      "component": null,
+      "component_id": null,
+      "field": null,
+      "note": "UNMODELLED, explicitly. The twin has no Welding Arc component (checked all 96 names); unlike OMNIPRO there is no arc load to carry the port. Twin-expressible rows carrying this port: miller-59, miller-60, miller-62, miller-63 (values 'normal' / 'unstable').",
+      "owner_for_o4": null,
+      "sources": [
+        "8-17 Troubleshooting Guide, p45: 'Welding arc not stable'",
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: voltmeter displays actual weld voltage when a welding arc is established"
+      ],
+      "status": "unmodelled"
+    },
+    "fan": {
+      "component": "Fan Motor",
+      "component_id": "entity:fan-motor",
+      "field": "motion_out",
+      "note": "The trouble names the fan MOTOR, so the observable reads the motor, not the Cooling Fan (the driven load, downstream of the motor).",
+      "owner_for_o4": "Fan Motor",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'Fan motor does not run'",
+        "6-2 Unit Overload, p29: 'wait for unit to cool allowing fan motor to run'",
+        "Figure 7-1 Circuit Diagram, p34: fan motor FM wired across the T1 primary"
+      ],
+      "status": "pending_seed"
+    },
+    "gas_flow@gun": {
+      "component": "MIG Gun",
+      "component_id": "entity:mig-gun",
+      "field": "gas_out",
+      "note": "Same port-qualified override as OMNIPRO (gas_flow@gun is the MIG Gun's gas_out). The gas nozzle is downstream of the gun (edge:gun-to-nozzle-gas); a plugged nozzle must drive this port absent via the seed rule \u2014 see the miller-53 open question in MAPPING_NOTES.md.",
+      "owner_for_o4": "MIG Gun",
+      "sources": [
+        "8-1 Typical MIG Process Connections, p36: Shielding Gas -> Regulator/Flowmeter -> Wire Feeder/Power Source -> Gun",
+        "8-17 Troubleshooting Guide, p44: 'Wire feeds, but no gas flows'"
+      ],
+      "status": "pending_seed"
+    },
+    "meter_display": {
+      "component": null,
+      "component_id": null,
+      "field": null,
+      "note": "UNMODELLED, explicitly. Three independent reasons: (1) the twin has Voltmeter and Wire Feed Speed Meter components but neither carries a state field; (2) the meters live on the User Interface Display Board PC2 (Figure 7-1), which is not a twin component; (3) the manual never defines what HL.P 001/002/003/004 mean \u2014 the fault value is the meter code itself (oracle flags on miller-04/11). Rows carrying this port: miller-01..11 (values 'normal' or the HL.P code). A meter-code field cannot be seeded honestly until the code table is sourced; the manual has none.",
+      "owner_for_o4": null,
+      "sources": [
+        "6-5 Troubleshooting, p31: HL.P 001 / 002 / 003 / 004 appear on the meters",
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: both meters display 888 at power up, then preset values",
+        "Figure 7-1 Circuit Diagram, pp34-35: meters live on the USER INTERFACE DISPLAY BOARD PC2"
+      ],
+      "status": "unmodelled"
+    },
+    "motor_motion": {
+      "component": "Drive Motor",
+      "component_id": "entity:drive-motor",
+      "field": "motion_out",
+      "note": "OMNIPRO's motor port was Wire Feed Motor.motion_out; the Miller twin's motor component is named Drive Motor.",
+      "owner_for_o4": "Drive Motor",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: symptom premise 'Wire feed motor operates, but wire does not feed' separates motor motion from wire out",
+        "Figure 7-1 Circuit Diagram, p34: drive motor M wired to Process Control Board PC1 (RC2-5/RC2-9)"
+      ],
+      "status": "pending_seed"
+    },
+    "weld_output": {
+      "component": "Millermatic 252",
+      "component_id": "entity:millermatic-252",
+      "field": "weld_output",
+      "note": "Machine-root output. The twin has no Welding Arc component, so weld output is read at the root (the OMNIPRO 'arc' port was likewise carried by the machine root via the arc->welder link).",
+      "owner_for_o4": "Millermatic 252",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'No weld output' / 'Low weld output'",
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: voltmeter displays actual weld voltage when an arc is established"
+      ],
+      "status": "pending_seed"
+    },
+    "weld_quality": {
+      "component": null,
+      "component_id": null,
+      "field": null,
+      "note": "UNMODELLED, explicitly. Weld quality (spatter / porosity / excess_penetration / lack_of_penetration / incomplete_fusion / burn_through / wavy / distorted) is a property of the weld bead / arc. The twin has no Welding Arc or weld-bead component (checked all 96 names). Twin-expressible rows carrying this port: miller-26, miller-28. A weld-quality load would have to be added as a new twin component; that is a modelling decision for review, not a mapping.",
+      "owner_for_o4": null,
+      "sources": [
+        "8-8..8-15 Troubleshooting, pp41-43: Excessive Spatter, Porosity, Excessive Penetration, Lack Of Penetration, Incomplete Fusion, Burn-Through, Waviness Of Bead, Distortion"
+      ],
+      "status": "unmodelled"
+    },
+    "wire_out@feeder": {
+      "component": "Wire Feed Rolls",
+      "component_id": "entity:wire-feed-rolls",
+      "field": "material_out",
+      "note": "OMNIPRO read this port at the Wire Feed Mechanism; Miller's equivalent node is the Wire Feed Rolls (the component 8-17 names). The twin's generic 'Drive Roll' and part-numbered Drive Rolls (Section 9-1, p46) are the interchangeable parts, not the feeder node, and are not used here.",
+      "owner_for_o4": "Wire Feed Rolls",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: 'Wire feed motor operates, but wire does not feed' (feeder output low) and 'Wire curling up in front of the wire feed rolls' (feeder output high)",
+        "6-4 Aligning Drive Rolls and Wire Guide, p30: drive roll groove lines up with wire guide"
+      ],
+      "status": "pending_seed"
+    },
+    "wire_out@tip": {
+      "component": "contact tip",
+      "component_id": "entity:contact-tip",
+      "field": "material_out",
+      "note": "Same port-qualified override as OMNIPRO (wire_out@tip is the Contact Tip's material_out, not the gun's).",
+      "owner_for_o4": "contact tip",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: 'Press gun trigger until wire comes out of gun'",
+        "8-17 Troubleshooting Guide, p44: 'Check size of contact tip and cable liner'"
+      ],
+      "status": "pending_seed"
+    },
+    "wire_speed": {
+      "component": "Wire Feed Rolls",
+      "component_id": "entity:wire-feed-rolls",
+      "field": "wire_speed",
+      "note": "Actual wire speed at the feeder (the causes are roll pressure/size, liner, panel settings). Field name 'wire_speed' is the port's own base name; it is a target field for the seed step, not an existing twin field.",
+      "owner_for_o4": "Wire Feed Rolls",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'Low, high, or erratic wire speed'",
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: wire feed speed meter displays preset wire feed speed (IPM)"
+      ],
+      "status": "pending_seed"
+    }
+  },
+  "product": {
+    "manual": "Owner's Manual OM-230 693C (2007-11), 52 pp, owners-manual-om-230-693c.pdf",
+    "manufacturer": "Miller Electric",
+    "model": "Millermatic 252"
+  },
+  "row_overrides": {},
+  "row_overrides_note": "No per-row override is required: no row needs a different owner for the same port. Candidate considered and rejected: miller-53 gas_flow@gun at the gas nozzle \u2014 see gas_flow@gun note.",
+  "twin": {
+    "components": 96,
+    "id": "a7a67556-495f-488e-8742-1040b7397229",
+    "name": "miller 220 \u2014 Rev A Simulation",
+    "note": "Compiled twin in crater-test.db (product 01c956e5-84e5-484c-a280-ee9e15c348a0). Only 4 state fields exist in the whole twin (inverter.power, shielding-gas-cylinders.valve, Thermistor.open, Unit.overheated); the canonical model declares no ports at all.",
+    "transitions": 1
+  },
+  "unmodelled": {
+    "arc": "UNMODELLED, explicitly. The twin has no Welding Arc component (checked all 96 names); unlike OMNIPRO there is no arc load to carry the port. Twin-expressible rows carrying this port: miller-59, miller-60, miller-62, miller-63 (values 'normal' / 'unstable').",
+    "meter_display": "UNMODELLED, explicitly. Three independent reasons: (1) the twin has Voltmeter and Wire Feed Speed Meter components but neither carries a state field; (2) the meters live on the User Interface Display Board PC2 (Figure 7-1), which is not a twin component; (3) the manual never defines what HL.P 001/002/003/004 mean \u2014 the fault value is the meter code itself (oracle flags on miller-04/11). Rows carrying this port: miller-01..11 (values 'normal' or the HL.P code). A meter-code field cannot be seeded honestly until the code table is sourced; the manual has none.",
+    "weld_quality": "UNMODELLED, explicitly. Weld quality (spatter / porosity / excess_penetration / lack_of_penetration / incomplete_fusion / burn_through / wavy / distorted) is a property of the weld bead / arc. The twin has no Welding Arc or weld-bead component (checked all 96 names). Twin-expressible rows carrying this port: miller-26, miller-28. A weld-quality load would have to be added as a new twin component; that is a modelling decision for review, not a mapping."
+  },
+  "version": "miller-observable-paths-v1"
+}

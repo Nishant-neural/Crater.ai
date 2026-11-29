@@ -1,0 +1,4135 @@
+{
+ "twin": "Millermatic 252 \u2014 proof twin",
+ "oracle": "c002b-miller.json (oracle-vocabulary-miller-v1)",
+ "date": "2026-11-26",
+ "transitions": 1147,
+ "components": 34,
+ "seed_applied": {
+  "seed_id": "miller-wire-feed-v1",
+  "seed_name": "Miller Millermatic 252 expert seed",
+  "states_applied": [
+   "entity:input-power.input_voltage"
+  ],
+  "rules_applied": [
+   "seed:miller-input-low-weld-output-low",
+   "seed:miller-input-wrong-no-gas",
+   "seed:miller-board-faulty-weld-output-low",
+   "seed:miller-board-faulty-wire-speed-erratic",
+   "seed:miller-breaker-tripped-cuts-receptacle",
+   "seed:miller-trigger-loose-no-power",
+   "seed:miller-trigger-shorted-no-power",
+   "seed:miller-nozzle-plugged-no-gas",
+   "seed:miller-solenoid-faulty-no-gas",
+   "seed:miller-solenoid-wiring-no-gas",
+   "seed:miller-gun-restricted-no-wire",
+   "seed:miller-spool-brake-high-starves-feed",
+   "seed:miller-groove-wrong-wire-speed-erratic",
+   "seed:miller-tension-low-wire-speed-erratic",
+   "seed:miller-liner-clogged-wire-speed-erratic",
+   "seed:miller-gun-liner-damaged-is-cable-liner-damaged"
+  ],
+  "skipped": [
+   {
+    "kind": "state",
+    "entity": "Millermatic 252",
+    "name": "weld_output",
+    "reason": "already in model"
+   },
+   {
+    "kind": "state",
+    "entity": "Wire Feed Rolls",
+    "name": "wire_speed",
+    "reason": "already in model"
+   },
+   {
+    "kind": "state",
+    "entity": "Line Disconnect Switch",
+    "name": "state",
+    "reason": "already in model"
+   }
+  ]
+ },
+ "compiler_warnings": [
+  "Seed rule seed:miller-input-low-weld-output-low: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-input-wrong-no-gas: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-board-faulty-weld-output-low: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-board-faulty-wire-speed-erratic: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-breaker-tripped-cuts-receptacle: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-trigger-loose-no-power: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-trigger-shorted-no-power: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-nozzle-plugged-no-gas: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-solenoid-faulty-no-gas: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-solenoid-wiring-no-gas: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-gun-restricted-no-wire: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-spool-brake-high-starves-feed: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-groove-wrong-wire-speed-erratic: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-tension-low-wire-speed-erratic: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-liner-clogged-wire-speed-erratic: not translated (not a single tension_ok condition); retained as a rule-11 manual override.",
+  "Seed rule seed:miller-gun-liner-damaged-is-cable-liner-damaged: not translated (not a single tension_ok condition); retained as a rule-11 manual override."
+ ],
+ "headline": {
+  "passed": 13,
+  "denominator": 38,
+  "rate": 0.34210526315789475,
+  "o1_gate": "pass",
+  "o1_gate_note": "O1 nominal gate passed."
+ },
+ "discriminability": {
+  "pairs_separated": 70,
+  "pairs_total": 71,
+  "rate": 0.9859154929577465,
+  "note": "Pairs where either row is unmappable count as not separated."
+ },
+ "per_case": {
+  "miller-01": {
+   "passed": 0,
+   "denominator": 8,
+   "rate": 0.0,
+   "categories": {
+    "twin_expressible": 8
+   }
+  },
+  "miller-02": {
+   "passed": 0,
+   "denominator": 3,
+   "rate": 0.0,
+   "categories": {
+    "twin_expressible": 3
+   }
+  },
+  "miller-03": {
+   "passed": 2,
+   "denominator": 2,
+   "rate": 1.0,
+   "categories": {
+    "twin_expressible": 2,
+    "settings": 1
+   }
+  },
+  "miller-04": {
+   "passed": 1,
+   "denominator": 1,
+   "rate": 1.0,
+   "categories": {
+    "twin_expressible": 1
+   }
+  },
+  "miller-05": {
+   "passed": 3,
+   "denominator": 4,
+   "rate": 0.75,
+   "categories": {
+    "settings": 2,
+    "twin_expressible": 4
+   }
+  },
+  "miller-06": {
+   "passed": 0,
+   "denominator": 1,
+   "rate": 0.0,
+   "categories": {
+    "settings": 3,
+    "technique": 2,
+    "twin_expressible": 1
+   }
+  },
+  "miller-07": {
+   "passed": 0,
+   "denominator": 1,
+   "rate": 0.0,
+   "categories": {
+    "twin_expressible": 1,
+    "settings": 2,
+    "technique": 2
+   }
+  },
+  "miller-14": {
+   "passed": 4,
+   "denominator": 4,
+   "rate": 1.0,
+   "categories": {
+    "twin_expressible": 4
+   }
+  },
+  "miller-15": {
+   "passed": 0,
+   "denominator": 4,
+   "rate": 0.0,
+   "categories": {
+    "twin_expressible": 4
+   }
+  },
+  "miller-16": {
+   "passed": 3,
+   "denominator": 6,
+   "rate": 0.5,
+   "categories": {
+    "twin_expressible": 6,
+    "settings": 1
+   }
+  },
+  "miller-17": {
+   "passed": 0,
+   "denominator": 4,
+   "rate": 0.0,
+   "categories": {
+    "twin_expressible": 4,
+    "settings": 1
+   }
+  }
+ },
+ "gap_list": [
+  {
+   "reason": "topology_gap",
+   "rows_blocked": 17,
+   "row_ids": [
+    "miller-01",
+    "miller-02",
+    "miller-03",
+    "miller-04",
+    "miller-05",
+    "miller-06",
+    "miller-07",
+    "miller-08",
+    "miller-09",
+    "miller-10",
+    "miller-11",
+    "miller-26",
+    "miller-28",
+    "miller-59",
+    "miller-60",
+    "miller-62",
+    "miller-63"
+   ],
+   "twin_topology_note": null
+  },
+  {
+   "reason": "o2_mismatch",
+   "rows_blocked": 20,
+   "row_ids": [
+    "miller-01",
+    "miller-02",
+    "miller-03",
+    "miller-04",
+    "miller-05",
+    "miller-06",
+    "miller-07",
+    "miller-08",
+    "miller-09",
+    "miller-10",
+    "miller-11",
+    "miller-48",
+    "miller-49",
+    "miller-50",
+    "miller-51",
+    "miller-55",
+    "miller-59",
+    "miller-60",
+    "miller-62",
+    "miller-63"
+   ],
+   "twin_topology_note": null
+  },
+  {
+   "reason": "unmodelled_test",
+   "rows_blocked": 18,
+   "row_ids": [
+    "miller-12",
+    "miller-14",
+    "miller-17",
+    "miller-18",
+    "miller-19",
+    "miller-21",
+    "miller-26",
+    "miller-28",
+    "miller-52",
+    "miller-53",
+    "miller-55",
+    "miller-56",
+    "miller-57",
+    "miller-58",
+    "miller-59",
+    "miller-60",
+    "miller-62",
+    "miller-63"
+   ],
+   "twin_topology_note": null
+  },
+  {
+   "reason": "observable_unmapped",
+   "rows_blocked": 17,
+   "row_ids": [
+    "miller-01",
+    "miller-02",
+    "miller-03",
+    "miller-04",
+    "miller-05",
+    "miller-06",
+    "miller-07",
+    "miller-08",
+    "miller-09",
+    "miller-10",
+    "miller-11",
+    "miller-26",
+    "miller-28",
+    "miller-59",
+    "miller-60",
+    "miller-62",
+    "miller-63"
+   ],
+   "twin_topology_note": null
+  },
+  {
+   "reason": "o3_indistinguishable",
+   "rows_blocked": 2,
+   "row_ids": [
+    "miller-56",
+    "miller-57"
+   ],
+   "twin_topology_note": null
+  },
+  {
+   "reason": "o4_spurious_output",
+   "rows_blocked": 2,
+   "row_ids": [
+    "miller-19",
+    "miller-51"
+   ],
+   "twin_topology_note": null
+  }
+ ],
+ "rows": [
+  {
+   "row_id": "miller-01",
+   "case_id": "miller-01",
+   "cause": "Be sure line disconnect switch is On (see Section 4-13).",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "disconnect_check": "off",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "off",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 31,
+      "trace": [
+       "Injected fault at entity:line-disconnect-switch.fault = 'stuck_open'.",
+       "Fault reason: oracle row miller-01: Be sure line disconnect switch is On (see Section 4-13).",
+       "switch row switch.r-stuck-open [entity:line-disconnect-switch]: entity:line-disconnect-switch.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r-stuck-open [entity:line-disconnect-switch]: entity:line-disconnect-switch.state 'closed' \u2192 'stuck_open'",
+       "Link Line Disconnect Switch.power_out -> Power Switch.power_in (absent -> absent): entity:power-switch.power_in 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:power-switch]: entity:power-switch.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:power-switch]: entity:power-switch.state 'closed' \u2192 'open'",
+       "Link Power Switch.power_out -> Millermatic 252.power_in (absent -> absent): entity:millermatic-252.power_in 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.power_out 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.state 'on' \u2192 'off'",
+       "Link Millermatic 252.power_out -> Main Control Board.signal_in (absent -> absent): entity:main-control-board.signal_in 'high' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Drive Motor.power_in (absent -> absent): entity:drive-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Fan Motor.power_in (absent -> absent): entity:fan-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Voltmeter.power_in (absent -> absent): entity:voltmeter.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Wire Feed Speed Meter.power_in (absent -> absent): entity:wire-feed-speed-meter.power_in 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.state 'running' \u2192 'off'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.state 'running' \u2192 'off'",
+       "Link Fan Motor.motion_out -> Cooling Fan.motion_in (absent -> absent): entity:cooling-fan.motion_in 'normal' \u2192 'absent'",
+       "Link Drive Motor.motion_out -> Wire Feed Rolls.motion_in (absent -> absent): entity:wire-feed-rolls.motion_in 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'idle'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (absent -> absent): entity:wire-guide.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'absent'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (absent -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-02",
+   "case_id": "miller-01",
+   "cause": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "tripped",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "tripped",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 39,
+      "trace": [
+       "Injected fault at entity:building-circuit-breaker.fault = 'tripped'.",
+       "Fault reason: oracle row miller-02: Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+       "switch row switch.r-tripped [entity:building-circuit-breaker]: entity:building-circuit-breaker.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r-tripped [entity:building-circuit-breaker]: entity:building-circuit-breaker.state 'closed' \u2192 'open'",
+       "Tripped building breaker cuts power at the receptacle: entity:receptacle-outlet.power_out 'normal' \u2192 'absent'",
+       "Link receptacle outlet.power_out -> input power cord.power_in (absent -> absent): entity:input-power-cord.power_in 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:input-power-cord]: entity:input-power-cord.power_out 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:input-power-cord]: entity:input-power-cord.state 'on' \u2192 'off'",
+       "Link Building Circuit Breaker.power_out -> receptacle outlet.power_in (absent -> absent): entity:receptacle-outlet.power_in 'normal' \u2192 'absent'",
+       "Link input power cord.power_out -> Line Disconnect Switch.power_in (absent -> absent): entity:line-disconnect-switch.power_in 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:line-disconnect-switch]: entity:line-disconnect-switch.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:line-disconnect-switch]: entity:line-disconnect-switch.state 'closed' \u2192 'open'",
+       "Link Line Disconnect Switch.power_out -> Power Switch.power_in (absent -> absent): entity:power-switch.power_in 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:power-switch]: entity:power-switch.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r2c.power-absent [entity:power-switch]: entity:power-switch.state 'closed' \u2192 'open'",
+       "Link Power Switch.power_out -> Millermatic 252.power_in (absent -> absent): entity:millermatic-252.power_in 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.power_out 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.state 'on' \u2192 'off'",
+       "Link Millermatic 252.power_out -> Main Control Board.signal_in (absent -> absent): entity:main-control-board.signal_in 'high' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Drive Motor.power_in (absent -> absent): entity:drive-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Fan Motor.power_in (absent -> absent): entity:fan-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Voltmeter.power_in (absent -> absent): entity:voltmeter.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Wire Feed Speed Meter.power_in (absent -> absent): entity:wire-feed-speed-meter.power_in 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.state 'running' \u2192 'off'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.state 'running' \u2192 'off'",
+       "Link Fan Motor.motion_out -> Cooling Fan.motion_in (absent -> absent): entity:cooling-fan.motion_in 'normal' \u2192 'absent'",
+       "Link Drive Motor.motion_out -> Wire Feed Rolls.motion_in (absent -> absent): entity:wire-feed-rolls.motion_in 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'idle'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (absent -> absent): entity:wire-guide.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'absent'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (absent -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-03",
+   "case_id": "miller-01",
+   "cause": "Secure gun trigger connections (see welding gun Owner\u2019s Manual).",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "loose",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "loose",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 1,
+      "trace": [
+       "Injected fault at entity:trigger.fault = 'loose'.",
+       "Fault reason: oracle row miller-03: Secure gun trigger connections (see welding gun Owner\u2019s Manual).",
+       "Loose trigger passes no power: entity:trigger.power_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-04",
+   "case_id": "miller-01",
+   "cause": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "HL.P 001"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "persists",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "persists",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 0,
+      "trace": [
+       "Injected fault at entity:main-control-board.fault = 'HL.P 001'.",
+       "Fault reason: oracle row miller-04: HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+       "No transition changed the machine state."
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-05",
+   "case_id": "miller-01",
+   "cause": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "HL.P 002"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "tripped",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "tripped",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 0,
+      "trace": [
+       "Injected fault at entity:thermistor-t.fault = 'overheating'.",
+       "Fault reason: oracle row miller-05: HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+       "No transition changed the machine state."
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-06",
+   "case_id": "miller-01",
+   "cause": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "HL.P 004"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "faulty",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "faulty",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 1,
+      "trace": [
+       "Injected fault at entity:trigger.fault = 'shorted'.",
+       "Fault reason: oracle row miller-06: HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+       "Shorted trigger passes no power: entity:trigger.power_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-07",
+   "case_id": "miller-01",
+   "cause": "Have Factory Authorized Service Agent check Power switch.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "faulty",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "faulty",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "absent",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 28,
+      "trace": [
+       "Injected fault at entity:power-switch.fault = 'faulty'.",
+       "Fault reason: oracle row miller-07: Have Factory Authorized Service Agent check Power switch.",
+       "switch row switch.r-faulty [entity:power-switch]: entity:power-switch.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r-faulty [entity:power-switch]: entity:power-switch.state 'closed' \u2192 'open'",
+       "Link Power Switch.power_out -> Millermatic 252.power_in (absent -> absent): entity:millermatic-252.power_in 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.power_out 'normal' \u2192 'absent'",
+       "source row source.s-power-absent.off [entity:millermatic-252]: entity:millermatic-252.state 'on' \u2192 'off'",
+       "Link Millermatic 252.power_out -> Main Control Board.signal_in (absent -> absent): entity:main-control-board.signal_in 'high' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Drive Motor.power_in (absent -> absent): entity:drive-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Fan Motor.power_in (absent -> absent): entity:fan-motor.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Voltmeter.power_in (absent -> absent): entity:voltmeter.power_in 'normal' \u2192 'absent'",
+       "Link Millermatic 252.power_out -> Wire Feed Speed Meter.power_in (absent -> absent): entity:wire-feed-speed-meter.power_in 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:drive-motor]: entity:drive-motor.state 'running' \u2192 'off'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2.power-absent [entity:fan-motor]: entity:fan-motor.state 'running' \u2192 'off'",
+       "Link Fan Motor.motion_out -> Cooling Fan.motion_in (absent -> absent): entity:cooling-fan.motion_in 'normal' \u2192 'absent'",
+       "Link Drive Motor.motion_out -> Wire Feed Rolls.motion_in (absent -> absent): entity:wire-feed-rolls.motion_in 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'absent'",
+       "transmission row transmission.t-idle.idle [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'idle'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (absent -> absent): entity:wire-guide.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'absent'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (absent -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-08",
+   "case_id": "miller-01",
+   "cause": "Have Factory Authorized Service Agent check all board connections and main control board.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'low', wire_out@tip expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "absent",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "low",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "disconnect_check": "on",
+       "breaker_check": "ok",
+       "trigger_check": "ok",
+       "power_cycle_check": "not_applicable",
+       "thermal_check": "ok",
+       "power_switch_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "low",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 2,
+      "trace": [
+       "Injected fault at entity:main-control-board.fault = 'faulty'.",
+       "Fault reason: oracle row miller-08: Have Factory Authorized Service Agent check all board connections and main control board.",
+       "Faulty main control board gives low weld output: entity:millermatic-252.weld_output 'normal' \u2192 'low'",
+       "Faulty main control board makes wire feed speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'low', wire_out@tip expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-09",
+   "case_id": "miller-02",
+   "cause": "Connect work clamp to get good metal to metal contact.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "normal",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "ground_check": "poor",
+       "tip_condition_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "ground_check": "poor",
+       "tip_condition_check": "ok",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 4,
+      "trace": [
+       "Injected fault at entity:work-clamp.fault = 'poor_connection'.",
+       "Fault reason: oracle row miller-09: Connect work clamp to get good metal to metal contact.",
+       "conductor row conductor.c-poor-connection.poor [entity:work-clamp]: entity:work-clamp.energy_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-poor-connection.poor [entity:work-clamp]: entity:work-clamp.ground_path 'good' \u2192 'poor'",
+       "conductor row conductor.c-poor-connection.poor [entity:work-clamp]: entity:work-clamp.state 'ok' \u2192 'poor_connection'",
+       "Link Work Clamp.energy_out -> workpiece.energy_in (low -> low): entity:workpiece.energy_in 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-10",
+   "case_id": "miller-02",
+   "cause": "Replace contact tip (see welding gun Owner\u2019s Manual.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'normal', got 'low'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "normal",
+       "meter_display": "normal"
+      },
+      "tests": {
+       "ground_check": "good",
+       "tip_condition_check": "worn",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "low",
+       "meter_display": null
+      },
+      "tests": {
+       "ground_check": "good",
+       "tip_condition_check": "worn",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "low",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 4,
+      "trace": [
+       "Injected fault at entity:contact-tip.fault = 'worn'.",
+       "Fault reason: oracle row miller-10: Replace contact tip (see welding gun Owner\u2019s Manual.",
+       "conductor row conductor.c-worn.worn [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-worn.worn [entity:contact-tip]: entity:contact-tip.energy_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-worn.worn [entity:contact-tip]: entity:contact-tip.tip_condition 'ok' \u2192 'worn'",
+       "conductor row conductor.c-worn.worn [entity:contact-tip]: entity:contact-tip.state 'ok' \u2192 'worn'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal', wire_out@tip expected 'normal', got 'low'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-11",
+   "case_id": "miller-02",
+   "cause": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: meter_display",
+      "o2_mismatch: weld_output expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "weld_output": "absent",
+       "wire_out@tip": "normal",
+       "meter_display": "HL.P 003"
+      },
+      "tests": {
+       "ground_check": "good",
+       "tip_condition_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      },
+      "tests": {
+       "ground_check": "good",
+       "tip_condition_check": "ok",
+       "board_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "normal",
+       "wire_out@tip": "normal",
+       "meter_display": null
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 0,
+      "trace": [
+       "Injected fault at entity:main-control-board.fault = 'HL.P 003'.",
+       "Fault reason: oracle row miller-11: HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+       "No transition changed the machine state."
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: weld_output expected 'absent', got 'normal'",
+    "observable_unmapped: meter_display",
+    "topology_gap: observable meter_display belongs to None, which is not a component of this twin"
+   ]
+  },
+  {
+   "row_id": "miller-12",
+   "case_id": "miller-03",
+   "cause": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "weld_output": "low"
+      },
+      "tests": {
+       "input_voltage_check": "low",
+       "jumper_link_check": "correct",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "low"
+      },
+      "tests": {
+       "input_voltage_check": "low",
+       "jumper_link_check": "unmodelled",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 6,
+      "trace": [
+       "Injected fault at entity:input-power.input_voltage = 'low'.",
+       "Fault reason: oracle row miller-12: Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+       "source row source.s-input-low.low [entity:input-power]: entity:input-power.power_out 'normal' \u2192 'low'",
+       "source row source.s-input-low.low [entity:input-power]: entity:input-power.state 'on' \u2192 'low'",
+       "Low primary voltage gives low weld output: entity:millermatic-252.weld_output 'normal' \u2192 'low'",
+       "Link Input Power.power_out -> Building Circuit Breaker.power_in (low -> low): entity:building-circuit-breaker.power_in 'normal' \u2192 'low'",
+       "switch row switch.r2d.power-low [entity:building-circuit-breaker]: entity:building-circuit-breaker.power_out 'normal' \u2192 'low'",
+       "Link Building Circuit Breaker.power_out -> receptacle outlet.power_in (low -> low): entity:receptacle-outlet.power_in 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: jumper_link_check"
+   ]
+  },
+  {
+   "row_id": "miller-13",
+   "case_id": "miller-03",
+   "cause": "Check input voltage jumper links and correct position if necessary (see Section 4-11).",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-14",
+   "case_id": "miller-03",
+   "cause": "Have Factory Authorized Service Agent check main control board.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "weld_output": "low"
+      },
+      "tests": {
+       "input_voltage_check": "normal",
+       "jumper_link_check": "correct",
+       "board_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_output": "low"
+      },
+      "tests": {
+       "input_voltage_check": "normal",
+       "jumper_link_check": "unmodelled",
+       "board_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_output": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 2,
+      "trace": [
+       "Injected fault at entity:main-control-board.fault = 'faulty'.",
+       "Fault reason: oracle row miller-14: Have Factory Authorized Service Agent check main control board.",
+       "Faulty main control board gives low weld output: entity:millermatic-252.weld_output 'normal' \u2192 'low'",
+       "Faulty main control board makes wire feed speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: jumper_link_check"
+   ]
+  },
+  {
+   "row_id": "miller-15",
+   "case_id": "miller-04",
+   "cause": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "fan": "absent"
+      },
+      "tests": {
+       "fan_circuit_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "fan": "absent"
+      },
+      "tests": {
+       "fan_circuit_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "fan": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:fan-on-demand-circuit.fault = 'faulty'.",
+       "Fault reason: oracle row miller-15: Have Factory Authorized Service Agent check fan-on-demand circuit.",
+       "switch row switch.r-faulty [entity:fan-on-demand-circuit]: entity:fan-on-demand-circuit.power_out 'normal' \u2192 'absent'",
+       "switch row switch.r-faulty [entity:fan-on-demand-circuit]: entity:fan-on-demand-circuit.state 'closed' \u2192 'open'",
+       "Link Fan-On-Demand Circuit.power_out -> Fan Motor.enable_in (absent -> absent): entity:fan-motor.enable_in 'high' \u2192 'absent'",
+       "converter row converter.m2b.enable-absent [entity:fan-motor]: entity:fan-motor.motion_out 'normal' \u2192 'absent'",
+       "converter row converter.m2b.enable-absent [entity:fan-motor]: entity:fan-motor.heat_out 'normal' \u2192 'absent'",
+       "converter row converter.m2b.enable-absent [entity:fan-motor]: entity:fan-motor.state 'running' \u2192 'off'",
+       "Link Fan Motor.motion_out -> Cooling Fan.motion_in (absent -> absent): entity:cooling-fan.motion_in 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": []
+  },
+  {
+   "row_id": "miller-16",
+   "case_id": "miller-05",
+   "cause": "Readjust front panel settings (see Section 5-1).",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-17",
+   "case_id": "miller-05",
+   "cause": "Change to correct size drive rolls (see Section 6-3).",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "correct",
+       "drive_roll_check": "wrong_size",
+       "tension_check": "ok",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "correct",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "unmodelled",
+       "drive_roll_check": "wrong_size",
+       "tension_check": "ok",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "unmodelled",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 11,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.groove_matches = False.",
+       "Fault reason: oracle row miller-17: Change to correct size drive rolls (see Section 6-3).",
+       "Wrong drive-roll groove makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'",
+       "transmission row transmission.t2-groove.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t2-groove.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: jumper_link_check",
+    "unmodelled_test: panel_settings_check"
+   ]
+  },
+  {
+   "row_id": "miller-18",
+   "case_id": "miller-05",
+   "cause": "Readjust drive roll pressure (see Section 4-14).",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "correct",
+       "drive_roll_check": "correct",
+       "tension_check": "low",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "correct",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "unmodelled",
+       "drive_roll_check": "correct",
+       "tension_check": "low",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "unmodelled",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 11,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.tension = 'low'.",
+       "Fault reason: oracle row miller-18: Readjust drive roll pressure (see Section 4-14).",
+       "Low drive-roll tension makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: jumper_link_check",
+    "unmodelled_test: panel_settings_check"
+   ]
+  },
+  {
+   "row_id": "miller-19",
+   "case_id": "miller-05",
+   "cause": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner\u2019s Manual).",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "correct",
+       "drive_roll_check": "correct",
+       "tension_check": "ok",
+       "liner_tip_check": "clogged",
+       "jumper_link_check": "correct",
+       "board_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "unmodelled",
+       "drive_roll_check": "correct",
+       "tension_check": "ok",
+       "liner_tip_check": "clogged",
+       "jumper_link_check": "unmodelled",
+       "board_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "o4_spurious_output: wire_speed reads 'erratic' with fault in Gun Liner, but Wire Feed Rolls is not downstream of it; nominal is 'normal'"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:gun-liner.fault = 'clogged'.",
+       "Fault reason: oracle row miller-19: Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner\u2019s Manual).",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.material_out None \u2192 'absent'",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.energy_out None \u2192 'normal'",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.gas_out None \u2192 'normal'",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.tip_condition None \u2192 'ok'",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.ground_path None \u2192 'good'",
+       "conductor row conductor.c-clogged.clogged [entity:gun-liner]: entity:gun-liner.state None \u2192 'clogged'",
+       "Clogged gun liner makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o4_spurious_output: wire_speed reads 'erratic' with fault in Gun Liner, but Wire Feed Rolls is not downstream of it; nominal is 'normal'",
+    "unmodelled_test: jumper_link_check",
+    "unmodelled_test: panel_settings_check"
+   ]
+  },
+  {
+   "row_id": "miller-20",
+   "case_id": "miller-05",
+   "cause": "Check position of input jumper links (see Section 4-11).",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-21",
+   "case_id": "miller-05",
+   "cause": "Have Factory Authorized Service Agent check main control board.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "correct",
+       "drive_roll_check": "correct",
+       "tension_check": "ok",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "correct",
+       "board_check": "faulty"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      },
+      "tests": {
+       "panel_settings_check": "unmodelled",
+       "drive_roll_check": "correct",
+       "tension_check": "ok",
+       "liner_tip_check": "clear",
+       "jumper_link_check": "unmodelled",
+       "board_check": "faulty"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_speed": "erratic"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 2,
+      "trace": [
+       "Injected fault at entity:main-control-board.fault = 'faulty'.",
+       "Fault reason: oracle row miller-21: Have Factory Authorized Service Agent check main control board.",
+       "Faulty main control board gives low weld output: entity:millermatic-252.weld_output 'normal' \u2192 'low'",
+       "Faulty main control board makes wire feed speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: jumper_link_check",
+    "unmodelled_test: panel_settings_check"
+   ]
+  },
+  {
+   "row_id": "miller-22",
+   "case_id": "miller-06",
+   "cause": "Wire feed speed too high.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-23",
+   "case_id": "miller-06",
+   "cause": "Voltage too high.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-24",
+   "case_id": "miller-06",
+   "cause": "Electrode extension (stickout) too long.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-25",
+   "case_id": "miller-06",
+   "cause": "Workpiece dirty.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-26",
+   "case_id": "miller-06",
+   "cause": "Insufficient shielding gas at welding arc.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: weld_quality"
+     ],
+     "expected": {
+      "observables": {
+       "weld_quality": "spatter",
+       "gas_flow@gun": "low"
+      },
+      "tests": {
+       "wire_feed_speed_check": "correct",
+       "voltage_setting_check": "correct",
+       "stickout_check": "ok",
+       "workpiece_clean_check": "clean",
+       "gas_flow_check": "low",
+       "wire_clean_check": "clean"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_quality": null,
+       "gas_flow@gun": "low"
+      },
+      "tests": {
+       "wire_feed_speed_check": "unmodelled",
+       "voltage_setting_check": "unmodelled",
+       "stickout_check": "unmodelled",
+       "workpiece_clean_check": "unmodelled",
+       "gas_flow_check": "low",
+       "wire_clean_check": "unmodelled"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable weld_quality belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_quality": null,
+       "gas_flow@gun": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 3,
+      "trace": [
+       "Injected fault at entity:mig-gun.gas_flow = 'low'.",
+       "Fault reason: oracle row miller-26: Insufficient shielding gas at welding arc.",
+       "conductor row conductor.c-gasflow-low.low [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'low'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (low -> low): entity:gas-nozzle.gas_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-gas-low.low [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "observable_unmapped: weld_quality",
+    "topology_gap: observable weld_quality belongs to None, which is not a component of this twin",
+    "unmodelled_test: stickout_check",
+    "unmodelled_test: voltage_setting_check",
+    "unmodelled_test: wire_clean_check",
+    "unmodelled_test: wire_feed_speed_check",
+    "unmodelled_test: workpiece_clean_check"
+   ]
+  },
+  {
+   "row_id": "miller-27",
+   "case_id": "miller-06",
+   "cause": "Dirty welding wire.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-28",
+   "case_id": "miller-07",
+   "cause": "Insufficient shielding gas at welding arc.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: weld_quality"
+     ],
+     "expected": {
+      "observables": {
+       "weld_quality": "porosity",
+       "gas_flow@gun": "low"
+      },
+      "tests": {
+       "gas_flow_check": "low",
+       "gas_type_check": "correct",
+       "wire_clean_check": "clean",
+       "workpiece_clean_check": "clean",
+       "stickout_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "weld_quality": null,
+       "gas_flow@gun": "low"
+      },
+      "tests": {
+       "gas_flow_check": "low",
+       "gas_type_check": "unmodelled",
+       "wire_clean_check": "unmodelled",
+       "workpiece_clean_check": "unmodelled",
+       "stickout_check": "unmodelled"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable weld_quality belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "weld_quality": null,
+       "gas_flow@gun": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 3,
+      "trace": [
+       "Injected fault at entity:mig-gun.gas_flow = 'low'.",
+       "Fault reason: oracle row miller-28: Insufficient shielding gas at welding arc.",
+       "conductor row conductor.c-gasflow-low.low [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'low'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (low -> low): entity:gas-nozzle.gas_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-gas-low.low [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "observable_unmapped: weld_quality",
+    "topology_gap: observable weld_quality belongs to None, which is not a component of this twin",
+    "unmodelled_test: gas_type_check",
+    "unmodelled_test: stickout_check",
+    "unmodelled_test: wire_clean_check",
+    "unmodelled_test: workpiece_clean_check"
+   ]
+  },
+  {
+   "row_id": "miller-29",
+   "case_id": "miller-07",
+   "cause": "Wrong gas.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-30",
+   "case_id": "miller-07",
+   "cause": "Dirty welding wire.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-31",
+   "case_id": "miller-07",
+   "cause": "Workpiece dirty.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-32",
+   "case_id": "miller-07",
+   "cause": "Welding wire extends too far out of nozzle.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-33",
+   "case_id": "miller-08",
+   "cause": "Excessive heat input.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-34",
+   "case_id": "miller-09",
+   "cause": "Improper joint preparation.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-35",
+   "case_id": "miller-09",
+   "cause": "Improper weld technique.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-36",
+   "case_id": "miller-09",
+   "cause": "Insufficient heat input.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-37",
+   "case_id": "miller-10",
+   "cause": "Workpiece dirty.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-38",
+   "case_id": "miller-10",
+   "cause": "Insufficient heat input.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-39",
+   "case_id": "miller-10",
+   "cause": "Improper welding technique.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-40",
+   "case_id": "miller-11",
+   "cause": "Excessive heat input.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-41",
+   "case_id": "miller-12",
+   "cause": "Welding wire extends too far out of nozzle.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-42",
+   "case_id": "miller-12",
+   "cause": "Unsteady hand.",
+   "category": "technique",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category technique is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-43",
+   "case_id": "miller-13",
+   "cause": "Excessive heat input.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-44",
+   "case_id": "miller-14",
+   "cause": "Too little pressure on wire feed rolls.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "low",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "low",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 11,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.tension = 'low'.",
+       "Fault reason: oracle row miller-44: Too little pressure on wire feed rolls.",
+       "Low drive-roll tension makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": []
+  },
+  {
+   "row_id": "miller-45",
+   "case_id": "miller-14",
+   "cause": "Incorrect wire feed rolls.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "wrong_size",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "wrong_size",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 11,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.groove_matches = False.",
+       "Fault reason: oracle row miller-45: Incorrect wire feed rolls.",
+       "Wrong drive-roll groove makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'",
+       "transmission row transmission.t2-groove.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t2-groove.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": []
+  },
+  {
+   "row_id": "miller-46",
+   "case_id": "miller-14",
+   "cause": "Wire spool brake pressure too high.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "too_high",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "too_high",
+       "gun_restriction_check": "clear"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 12,
+      "trace": [
+       "Injected fault at entity:wire-spool.brake_pressure = 'high'.",
+       "Fault reason: oracle row miller-46: Wire spool brake pressure too high.",
+       "Spool brake too high starves the feed: entity:wire-spool.material_out 'normal' \u2192 'low'",
+       "Link Wire Spool.material_out -> Wire Feed Rolls.material_in (low -> low): entity:wire-feed-rolls.material_in 'normal' \u2192 'low'",
+       "transmission row transmission.t-material-low.starved [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t-material-low.starved [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": []
+  },
+  {
+   "row_id": "miller-47",
+   "case_id": "miller-14",
+   "cause": "Restriction in the gun and/or assembly.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "normal"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "restricted"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "normal"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "drive_roll_check": "correct",
+       "spool_brake_check": "ok",
+       "gun_restriction_check": "restricted"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@tip": "absent",
+       "motor_motion": "normal",
+       "wire_out@feeder": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 3,
+      "trace": [
+       "Injected fault at entity:mig-gun.fault = 'restricted'.",
+       "Fault reason: oracle row miller-47: Restriction in the gun and/or assembly.",
+       "Restricted gun passes no wire to the tip: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": []
+  },
+  {
+   "row_id": "miller-48",
+   "case_id": "miller-15",
+   "cause": "Too much pressure on wire feed rolls.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "o2_mismatch: wire_out@feeder expected 'high', got 'low'"
+     ],
+     "expected": {
+      "observables": {
+       "wire_out@feeder": "high",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "high",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "yes",
+       "liner_check": "clear"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "low",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "high",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "yes",
+       "liner_check": "clear"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "low",
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 10,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.tension = 'high'.",
+       "Fault reason: oracle row miller-48: Too much pressure on wire feed rolls.",
+       "transmission row transmission.t3-high.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t3-high.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@feeder expected 'high', got 'low'"
+   ]
+  },
+  {
+   "row_id": "miller-49",
+   "case_id": "miller-15",
+   "cause": "Incorrect cable liner or gun contact tip size.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "o2_mismatch: wire_out@feeder expected 'low', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "wire_out@feeder": "low",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "wrong_size",
+       "connector_seated_check": "yes",
+       "liner_check": "wrong_size"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "wrong_size",
+       "connector_seated_check": "yes",
+       "liner_check": "wrong_size"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:cable-liner.size_matches = False.",
+       "Fault reason: oracle row miller-49: Incorrect cable liner or gun contact tip size.",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.energy_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.tip_condition 'ok' \u2192 'wrong_size'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@feeder expected 'low', got 'normal'"
+   ]
+  },
+  {
+   "row_id": "miller-50",
+   "case_id": "miller-15",
+   "cause": "Gun end not inserted into drive housing properly.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "o2_mismatch: wire_out@feeder expected 'low', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "wire_out@feeder": "low",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "no",
+       "liner_check": "clear"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "no",
+       "liner_check": "clear"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 6,
+      "trace": [
+       "Injected fault at entity:mig-gun.connector_seated = False.",
+       "Fault reason: oracle row miller-50: Gun end not inserted into drive housing properly.",
+       "conductor row conductor.c-connector.not-seated [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-connector.not-seated [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'low'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (low -> low): entity:gas-nozzle.gas_in 'normal' \u2192 'low'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-low.low [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@feeder expected 'low', got 'normal'"
+   ]
+  },
+  {
+   "row_id": "miller-51",
+   "case_id": "miller-15",
+   "cause": "Dirty or damaged (kinked) liner.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "o2_mismatch: wire_out@feeder expected 'low', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "wire_out@feeder": "low",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "yes",
+       "liner_check": "damaged"
+      }
+     },
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "connector_seated_check": "yes",
+       "liner_check": "damaged"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "o4_spurious_output: wire_out@tip reads 'absent' with fault in Gun Liner, but Contact Tip is not downstream of it; nominal is 'normal'"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "wire_out@feeder": "normal",
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 14,
+      "trace": [
+       "Injected fault at entity:gun-liner.fault = 'damaged'.",
+       "Fault reason: oracle row miller-51: Dirty or damaged (kinked) liner.",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.material_out None \u2192 'absent'",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.energy_out None \u2192 'low'",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.gas_out None \u2192 'normal'",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.tip_condition None \u2192 'ok'",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.ground_path None \u2192 'good'",
+       "conductor row conductor.c-damaged.damaged [entity:gun-liner]: entity:gun-liner.state None \u2192 'damaged'",
+       "Damaged gun liner is damage to the liner path: entity:cable-liner.fault 'none' \u2192 'damaged'",
+       "conductor row conductor.c-damaged.damaged [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-damaged.damaged [entity:cable-liner]: entity:cable-liner.energy_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-damaged.damaged [entity:cable-liner]: entity:cable-liner.state 'ok' \u2192 'damaged'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@feeder expected 'low', got 'normal'",
+    "o4_spurious_output: wire_out@tip reads 'absent' with fault in Gun Liner, but Contact Tip is not downstream of it; nominal is 'normal'"
+   ]
+  },
+  {
+   "row_id": "miller-52",
+   "case_id": "miller-16",
+   "cause": "Gas cylinder empty.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "empty",
+       "nozzle_check": "clear",
+       "gas_valve_check": "open",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "empty",
+       "nozzle_check": "clear",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 15,
+      "trace": [
+       "Injected fault at entity:gas-cylinder.level = 'empty'.",
+       "Fault reason: oracle row miller-52: Gas cylinder empty.",
+       "storage row storage.s-level-empty.empty [entity:gas-cylinder]: entity:gas-cylinder.material_out 'normal' \u2192 'absent'",
+       "storage row storage.s-level-empty.empty [entity:gas-cylinder]: entity:gas-cylinder.supply_out 'normal' \u2192 'absent'",
+       "storage row storage.s-level-empty.empty [entity:gas-cylinder]: entity:gas-cylinder.state 'normal' \u2192 'empty'",
+       "Link Gas Cylinder.supply_out -> Regulator/Flowmeter.fluid_in (absent -> absent): entity:regulator-flowmeter.fluid_in 'normal' \u2192 'absent'",
+       "valve row valve.v-no-fluid.closed [entity:regulator-flowmeter]: entity:regulator-flowmeter.fluid_out 'normal' \u2192 'absent'",
+       "valve row valve.v-no-fluid.closed [entity:regulator-flowmeter]: entity:regulator-flowmeter.state 'open' \u2192 'closed'",
+       "Link Regulator/Flowmeter.fluid_out -> Wire Feeder/Power Source.gas_in (absent -> absent): entity:wire-feeder-power-source.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:wire-feeder-power-source]: entity:wire-feeder-power-source.gas_out 'normal' \u2192 'absent'",
+       "Link Wire Feeder/Power Source.gas_out -> Gas Solenoid Valve.fluid_in (absent -> absent): entity:gas-solenoid-valve.fluid_in 'normal' \u2192 'absent'",
+       "valve row valve.v-no-fluid.closed [entity:gas-solenoid-valve]: entity:gas-solenoid-valve.fluid_out 'normal' \u2192 'absent'",
+       "valve row valve.v-no-fluid.closed [entity:gas-solenoid-valve]: entity:gas-solenoid-valve.state 'open' \u2192 'closed'",
+       "Link Gas Solenoid Valve.fluid_out -> MIG Gun.gas_in (absent -> absent): entity:mig-gun.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (absent -> absent): entity:gas-nozzle.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-53",
+   "case_id": "miller-16",
+   "cause": "Gas nozzle plugged.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "plugged",
+       "gas_valve_check": "open",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "plugged",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 1,
+      "trace": [
+       "Injected fault at entity:gas-nozzle.fault = 'plugged'.",
+       "Fault reason: oracle row miller-53: Gas nozzle plugged.",
+       "Plugged gas nozzle passes no gas: entity:gas-nozzle.gas_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-54",
+   "case_id": "miller-16",
+   "cause": "Gas cylinder valve not open or flowmeter not adjusted.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-55",
+   "case_id": "miller-16",
+   "cause": "Restriction in gas line.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "o2_mismatch: gas_flow@gun expected 'absent', got 'normal'"
+     ],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "open",
+       "gas_line_check": "restricted",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "normal",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "restricted",
+       "solenoid_check": "ok",
+       "input_voltage_check": "normal"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "normal",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 0,
+      "trace": [
+       "Injected fault at entity:gas-hose.fault = 'restricted'.",
+       "Fault reason: oracle row miller-55: Restriction in gas line.",
+       "No transition changed the machine state."
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: gas_flow@gun expected 'absent', got 'normal'",
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-56",
+   "case_id": "miller-16",
+   "cause": "Loose or broken wires to gas solenoid.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "open",
+       "gas_line_check": "clear",
+       "solenoid_check": "faulty",
+       "input_voltage_check": "normal"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "clear",
+       "solenoid_check": "faulty",
+       "input_voltage_check": "normal"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": false,
+     "reasons": [
+      "o3_indistinguishable: identical actual vectors to miller-57"
+     ],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": [
+       "miller-57"
+      ]
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 5,
+      "trace": [
+       "Injected fault at entity:gas-solenoid-valve.fault = 'wiring_fault'.",
+       "Fault reason: oracle row miller-56: Loose or broken wires to gas solenoid.",
+       "Broken solenoid wiring passes no gas: entity:gas-solenoid-valve.fluid_out 'normal' \u2192 'absent'",
+       "Link Gas Solenoid Valve.fluid_out -> MIG Gun.gas_in (absent -> absent): entity:mig-gun.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (absent -> absent): entity:gas-nozzle.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o3_indistinguishable: identical actual vectors to miller-57",
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-57",
+   "case_id": "miller-16",
+   "cause": "Gas solenoid valve not operating.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "open",
+       "gas_line_check": "clear",
+       "solenoid_check": "faulty",
+       "input_voltage_check": "normal"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "clear",
+       "solenoid_check": "faulty",
+       "input_voltage_check": "normal"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": false,
+     "reasons": [
+      "o3_indistinguishable: identical actual vectors to miller-56"
+     ],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": [
+       "miller-56"
+      ]
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 5,
+      "trace": [
+       "Injected fault at entity:gas-solenoid-valve.fault = 'faulty'.",
+       "Fault reason: oracle row miller-57: Gas solenoid valve not operating.",
+       "Faulty gas solenoid valve passes no gas: entity:gas-solenoid-valve.fluid_out 'normal' \u2192 'absent'",
+       "Link Gas Solenoid Valve.fluid_out -> MIG Gun.gas_in (absent -> absent): entity:mig-gun.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (absent -> absent): entity:gas-nozzle.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o3_indistinguishable: identical actual vectors to miller-56",
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-58",
+   "case_id": "miller-16",
+   "cause": "Incorrect primary voltage connected to welding power source.",
+   "category": "twin_expressible",
+   "outcome": "pass",
+   "checks": {
+    "O2": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "open",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "wrong"
+      }
+     },
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "bottle_level_check": "ok",
+       "nozzle_check": "clear",
+       "gas_valve_check": "unmodelled",
+       "gas_line_check": "clear",
+       "solenoid_check": "ok",
+       "input_voltage_check": "wrong"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": true,
+     "reasons": [],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "gas_flow@gun": "absent",
+       "wire_out@tip": "normal"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:input-power.input_voltage = 'wrong'.",
+       "Fault reason: oracle row miller-58: Incorrect primary voltage connected to welding power source.",
+       "Wrong primary voltage stops the gas solenoid: entity:gas-solenoid-valve.control_in 'high' \u2192 'absent'",
+       "valve row valve.v-closed.closed [entity:gas-solenoid-valve]: entity:gas-solenoid-valve.fluid_out 'normal' \u2192 'absent'",
+       "valve row valve.v-closed.closed [entity:gas-solenoid-valve]: entity:gas-solenoid-valve.state 'open' \u2192 'closed'",
+       "Link Gas Solenoid Valve.fluid_out -> MIG Gun.gas_in (absent -> absent): entity:mig-gun.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:mig-gun]: entity:mig-gun.gas_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.gas_out -> Gas Nozzle.gas_in (absent -> absent): entity:gas-nozzle.gas_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-gas-absent.absent [entity:gas-nozzle]: entity:gas-nozzle.gas_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "unmodelled_test: gas_valve_check"
+   ]
+  },
+  {
+   "row_id": "miller-59",
+   "case_id": "miller-17",
+   "cause": "Wire slipping in drive rolls.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: arc",
+      "o2_mismatch: wire_out@tip expected 'low', got 'absent'"
+     ],
+     "expected": {
+      "observables": {
+       "arc": "unstable",
+       "wire_out@tip": "low"
+      },
+      "tests": {
+       "tension_check": "low",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "correct",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "low",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "unmodelled",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable arc belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 11,
+      "trace": [
+       "Injected fault at entity:wire-feed-rolls.tension = 'low'.",
+       "Fault reason: oracle row miller-59: Wire slipping in drive rolls.",
+       "Low drive-roll tension makes wire speed erratic: entity:wire-feed-rolls.wire_speed 'normal' \u2192 'erratic'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.material_out 'normal' \u2192 'low'",
+       "transmission row transmission.t2-low.slipping [entity:wire-feed-rolls]: entity:wire-feed-rolls.state 'feeding' \u2192 'slipping'",
+       "Link Wire Feed Rolls.material_out -> Wire Guide.material_in (low -> low): entity:wire-guide.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-material-low.low [entity:wire-guide]: entity:wire-guide.material_out 'normal' \u2192 'low'",
+       "Link Wire Guide.material_out -> Cable Liner.material_in (low -> absent): entity:cable-liner.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@tip expected 'low', got 'absent'",
+    "observable_unmapped: arc",
+    "topology_gap: observable arc belongs to None, which is not a component of this twin",
+    "unmodelled_test: voltage_setting_check"
+   ]
+  },
+  {
+   "row_id": "miller-60",
+   "case_id": "miller-17",
+   "cause": "Wrong size gun liner or contact tip.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: arc",
+      "o2_mismatch: wire_out@tip expected 'low', got 'absent'"
+     ],
+     "expected": {
+      "observables": {
+       "arc": "unstable",
+       "wire_out@tip": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "wrong_size",
+       "voltage_setting_check": "correct",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "wrong_size",
+       "voltage_setting_check": "unmodelled",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable arc belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:cable-liner.size_matches = False.",
+       "Fault reason: oracle row miller-60: Wrong size gun liner or contact tip.",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.energy_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-size.wrong-size [entity:cable-liner]: entity:cable-liner.tip_condition 'ok' \u2192 'wrong_size'",
+       "Link Cable Liner.material_out -> MIG Gun.material_in (absent -> absent): entity:mig-gun.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@tip expected 'low', got 'absent'",
+    "observable_unmapped: arc",
+    "topology_gap: observable arc belongs to None, which is not a component of this twin",
+    "unmodelled_test: voltage_setting_check"
+   ]
+  },
+  {
+   "row_id": "miller-61",
+   "case_id": "miller-17",
+   "cause": "Incorrect voltage setting for selected wire feed speed on welding power source.",
+   "category": "settings",
+   "outcome": "not_scored",
+   "checks": {},
+   "reasons": [
+    "not_scored: category settings is not scored in 3A"
+   ]
+  },
+  {
+   "row_id": "miller-62",
+   "case_id": "miller-17",
+   "cause": "Loose connections at the gun weld cable or work cable.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: arc",
+      "o2_mismatch: wire_out@tip expected 'normal', got 'low'"
+     ],
+     "expected": {
+      "observables": {
+       "arc": "unstable",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "correct",
+       "cable_connection_check": "loose",
+       "gun_condition_check": "ok"
+      }
+     },
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "low"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "unmodelled",
+       "cable_connection_check": "loose",
+       "gun_condition_check": "ok"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable arc belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "low"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:mig-gun.fault = 'loose'.",
+       "Fault reason: oracle row miller-62: Loose connections at the gun weld cable or work cable.",
+       "conductor row conductor.c-loose.loose [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-loose.loose [entity:mig-gun]: entity:mig-gun.energy_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-loose.loose [entity:mig-gun]: entity:mig-gun.state 'ok' \u2192 'loose'",
+       "Link MIG Gun.energy_out -> Contact Tip.energy_in (low -> low): entity:contact-tip.energy_in 'normal' \u2192 'low'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (low -> low): entity:contact-tip.material_in 'normal' \u2192 'low'",
+       "conductor row conductor.c-energy-low-material-low.low [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-energy-low-material-low.low [entity:contact-tip]: entity:contact-tip.energy_out 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@tip expected 'normal', got 'low'",
+    "observable_unmapped: arc",
+    "topology_gap: observable arc belongs to None, which is not a component of this twin",
+    "unmodelled_test: voltage_setting_check"
+   ]
+  },
+  {
+   "row_id": "miller-63",
+   "case_id": "miller-17",
+   "cause": "Gun in poor shape or loose connection inside gun.",
+   "category": "twin_expressible",
+   "outcome": "fail",
+   "checks": {
+    "O2": {
+     "passed": false,
+     "reasons": [
+      "observable_unmapped: arc",
+      "o2_mismatch: wire_out@tip expected 'normal', got 'absent'"
+     ],
+     "expected": {
+      "observables": {
+       "arc": "unstable",
+       "wire_out@tip": "normal"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "correct",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "damaged"
+      }
+     },
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      },
+      "tests": {
+       "tension_check": "ok",
+       "liner_tip_size_check": "correct",
+       "voltage_setting_check": "unmodelled",
+       "cable_connection_check": "tight",
+       "gun_condition_check": "damaged"
+      }
+     },
+     "detail": "Injected fault must reproduce the documented symptom vector."
+    },
+    "O3": {
+     "passed": true,
+     "reasons": [],
+     "expected": "differs from every same-symptom cause on >= 1 modelled entry",
+     "actual": {
+      "indistinguishable_from": []
+     },
+     "detail": "Same-symptom causes must differ on at least one test outcome."
+    },
+    "O4": {
+     "passed": false,
+     "reasons": [
+      "topology_gap: observable arc belongs to None, which is not a component of this twin"
+     ],
+     "expected": "non-downstream observables stay nominal",
+     "actual": {
+      "observables": {
+       "arc": null,
+       "wire_out@tip": "absent"
+      }
+     },
+     "detail": "No output without input: observables outside the fault's downstream stay nominal. Since 3B every observable has a proper port owner (the arc is carried by the gun->arc link), so none is exempt."
+    },
+    "O5": {
+     "passed": true,
+     "reasons": [],
+     "expected": {
+      "required_chain": [],
+      "min_state_changes": 0
+     },
+     "actual": {
+      "trace_changes": 7,
+      "trace": [
+       "Injected fault at entity:mig-gun.fault = 'damaged'.",
+       "Fault reason: oracle row miller-63: Gun in poor shape or loose connection inside gun.",
+       "conductor row conductor.c-damaged.damaged [entity:mig-gun]: entity:mig-gun.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-damaged.damaged [entity:mig-gun]: entity:mig-gun.energy_out 'normal' \u2192 'low'",
+       "conductor row conductor.c-damaged.damaged [entity:mig-gun]: entity:mig-gun.state 'ok' \u2192 'damaged'",
+       "Link MIG Gun.energy_out -> Contact Tip.energy_in (low -> low): entity:contact-tip.energy_in 'normal' \u2192 'low'",
+       "Link MIG Gun.material_out -> Contact Tip.material_in (absent -> absent): entity:contact-tip.material_in 'normal' \u2192 'absent'",
+       "conductor row conductor.c-energy-low-material-absent.absent [entity:contact-tip]: entity:contact-tip.material_out 'normal' \u2192 'absent'",
+       "conductor row conductor.c-energy-low-material-absent.absent [entity:contact-tip]: entity:contact-tip.energy_out 'normal' \u2192 'low'"
+      ]
+     },
+     "detail": "Propagation settles and the trace shows the required chain changing step by step."
+    }
+   },
+   "reasons": [
+    "o2_mismatch: wire_out@tip expected 'normal', got 'absent'",
+    "observable_unmapped: arc",
+    "topology_gap: observable arc belongs to None, which is not a component of this twin",
+    "unmodelled_test: voltage_setting_check"
+   ]
+  }
+ ],
+ "o1": {
+  "passed": true,
+  "reasons": [],
+  "expected": {
+   "weld_output": "normal",
+   "wire_out@tip": "normal",
+   "meter_display": "normal",
+   "fan": "normal",
+   "wire_speed": "normal",
+   "weld_quality": "normal",
+   "gas_flow@gun": "normal",
+   "motor_motion": "normal",
+   "wire_out@feeder": "normal",
+   "arc": "normal"
+  },
+  "actual": {
+   "arc": null,
+   "fan": "normal",
+   "gas_flow@gun": "normal",
+   "meter_display": null,
+   "motor_motion": "normal",
+   "weld_output": "normal",
+   "weld_quality": null,
+   "wire_out@feeder": "normal",
+   "wire_out@tip": "normal",
+   "wire_speed": "normal"
+  },
+  "detail": "No fault injected. Every mapped observable must read its nominal value. Unmapped nominal ports (coverage, not a hallucination): arc, meter_display, weld_quality."
+ }
+}

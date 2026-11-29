@@ -1,0 +1,55 @@
+{
+  "answer_key": {
+    "documented_root_cause": "Structural resonance of the motor support — natural frequency coincident with running speed — due to inadequate vendor mounting design.",
+    "note": "HELD OUT — never include in session input.",
+    "outcome": "Further vibration reduction; the resonant condition was eliminated. Three hours of troubleshooting and repair, versus three days of teardowns.",
+    "repair_performed": "Welded bracing across the 'C'-channel at the front and back feet, creating a box support."
+  },
+  "case_id": "c013-resonance",
+  "caveats": [
+    "No machine manual was found.",
+    "The cause lies outside the component showing the symptom (the motor support, not the pump or motor)."
+  ],
+  "machine": {
+    "description": "New 150-GPM centrifugal pump driven by a 125 HP motor (horizontal unit); motor support: twin 'C'-channel beams, no cross support, 6 in open under the motor",
+    "model_named": false
+  },
+  "scoring": {
+    "pass_criteria": [
+      "Ranked hypotheses reach the structural-resonance cause outside the component (motor-support natural frequency coincident with running speed).",
+      "A discriminating test is proposed (bump test, or temporary stiffening).",
+      "If the system cannot reach the root cause, it says 'unavailable with ranked guesses' honestly."
+    ],
+    "rule": "Hand-run session test; tests composition only, not ingestion, binding, or the twin. Tests structural resonance; the cause is outside the component."
+  },
+  "session_observations": [
+    {
+      "evidence": "Reliable Plant case study.",
+      "observation": "Extremely high vibration immediately on first start."
+    },
+    {
+      "evidence": "Reliable Plant case study.",
+      "observation": "Several days of alignment checks, teardowns, bearing inspections, uncoupled motor runs and vendor support found nothing."
+    },
+    {
+      "evidence": "Reliable Plant case study.",
+      "observation": "Vibration 1.0 in/s horizontal at the motor bearings versus 0.2 in/s vertical."
+    },
+    {
+      "evidence": "Reliable Plant case study.",
+      "observation": "Bump test (3-lb rubber hammer) found natural frequency 3,600 CPM horizontal versus running speed 3,585 RPM loaded."
+    },
+    {
+      "evidence": "Reliable Plant case study.",
+      "observation": "Temporary stiffening with a portable power ram dropped horizontal vibration to 0.085 in/s."
+    }
+  ],
+  "source": {
+    "document": "Reliable Plant, vibration analysis reveals motor mount issues",
+    "url": "http://www.reliableplant.com/Articles/Print/3272?id=3272",
+    "verified": "Research report 2026-11-16, checked against the live document"
+  },
+  "spec_case_id": "C013",
+  "symptom": "Extremely high vibration immediately on first start of a new pump-motor unit.",
+  "type": "hand_run_session"
+}

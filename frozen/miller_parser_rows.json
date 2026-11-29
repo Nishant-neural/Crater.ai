@@ -1,0 +1,830 @@
+[
+  {
+    "row_id": "miller-01",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "Be sure line disconnect switch is On (see Section 4-13).",
+    "remedy": "Be sure line disconnect switch is On (see Section 4-13).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-02",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+    "remedy": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-03",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "Secure gun trigger connections (see welding gun Owner’s Manual).",
+    "remedy": "Secure gun trigger connections (see welding gun Owner’s Manual).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-04",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+    "remedy": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-05",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+    "remedy": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-06",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+    "remedy": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-07",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "Have Factory Authorized Service Agent check Power switch.",
+    "remedy": "Have Factory Authorized Service Agent check Power switch.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-08",
+    "case_id": "miller-01",
+    "symptom": "No weld output; wire does not feed.",
+    "cause": "Have Factory Authorized Service Agent check all board connections and main control board.",
+    "remedy": "Have Factory Authorized Service Agent check all board connections and main control board.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-09",
+    "case_id": "miller-02",
+    "symptom": "No Weld Output; wire feeds.",
+    "cause": "Connect work clamp to get good metal to metal contact.",
+    "remedy": "Connect work clamp to get good metal to metal contact.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-10",
+    "case_id": "miller-02",
+    "symptom": "No Weld Output; wire feeds.",
+    "cause": "Replace contact tip (see welding gun Owner’s Manual.",
+    "remedy": "Replace contact tip (see welding gun Owner’s Manual.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-11",
+    "case_id": "miller-02",
+    "symptom": "No Weld Output; wire feeds.",
+    "cause": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+    "remedy": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-12",
+    "case_id": "miller-03",
+    "symptom": "Low weld output.",
+    "cause": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+    "remedy": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-13",
+    "case_id": "miller-03",
+    "symptom": "Low weld output.",
+    "cause": "Check input voltage jumper links and correct position if necessary (see Section 4-11).",
+    "remedy": "Check input voltage jumper links and correct position if necessary (see Section 4-11).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-14",
+    "case_id": "miller-03",
+    "symptom": "Low weld output.",
+    "cause": "Have Factory Authorized Service Agent check main control board.",
+    "remedy": "Have Factory Authorized Service Agent check main control board.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-15",
+    "case_id": "miller-04",
+    "symptom": "Fan motor does not run.",
+    "cause": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+    "remedy": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-16",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Readjust front panel settings (see Section 5-1).",
+    "remedy": "Readjust front panel settings (see Section 5-1).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-17",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Change to correct size drive rolls (see Section 6-3).",
+    "remedy": "Change to correct size drive rolls (see Section 6-3).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-18",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Readjust drive roll pressure (see Section 4-14).",
+    "remedy": "Readjust drive roll pressure (see Section 4-14).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-19",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner’s Manual).",
+    "remedy": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner’s Manual).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-20",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Check position of input jumper links (see Section 4-11).",
+    "remedy": "Check position of input jumper links (see Section 4-11).",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-21",
+    "case_id": "miller-05",
+    "symptom": "Low, high, or erratic wire speed.",
+    "cause": "Have Factory Authorized Service Agent check main control board.",
+    "remedy": "Have Factory Authorized Service Agent check main control board.",
+    "remedy_source": "remedy_column_only",
+    "source_pages": [
+      35
+    ],
+    "source_table": "6-5 Troubleshooting (p. 31)",
+    "flags": [
+      "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+    ]
+  },
+  {
+    "row_id": "miller-22",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Wire feed speed too high.",
+    "remedy": "Select lower wire feed speed.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-23",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Voltage too high.",
+    "remedy": "Select lower voltage range.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-24",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Electrode extension (stickout) too long.",
+    "remedy": "Use shorter electrode extension (stickout).",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-25",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Workpiece dirty.",
+    "remedy": "Remove all grease, oil, moisture, rust, paint, undercoating, and dirt from work surface before welding.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-26",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Insufficient shielding gas at welding arc.",
+    "remedy": "Increase flow of shielding gas at regulator/flowmeter and/or prevent drafts near welding arc.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-27",
+    "case_id": "miller-06",
+    "symptom": "Excessive Spatter",
+    "cause": "Dirty welding wire.",
+    "remedy": "Use clean, dry welding wire. Eliminate pickup of oil or lubricant on welding wire from feeder or liner.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-8 Troubleshooting"
+  },
+  {
+    "row_id": "miller-28",
+    "case_id": "miller-07",
+    "symptom": "Porosity",
+    "cause": "Insufficient shielding gas at welding arc.",
+    "remedy": "Increase flow of shielding gas at regulator/flowmeter and/or prevent drafts near welding arc. Remove spatter from gun nozzle. Check gas hoses for leaks. Place nozzle 1/4 to 1/2 in (6-13 mm) from workpiece. Hold gun near bead at end of weld until molten metal solidifies.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-9 Troubleshooting"
+  },
+  {
+    "row_id": "miller-29",
+    "case_id": "miller-07",
+    "symptom": "Porosity",
+    "cause": "Wrong gas.",
+    "remedy": "Use welding grade shielding gas; change to different gas.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-9 Troubleshooting"
+  },
+  {
+    "row_id": "miller-30",
+    "case_id": "miller-07",
+    "symptom": "Porosity",
+    "cause": "Dirty welding wire.",
+    "remedy": "Use clean, dry welding wire. Eliminate pick up of oil or lubricant on welding wire from feeder or liner.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-9 Troubleshooting"
+  },
+  {
+    "row_id": "miller-31",
+    "case_id": "miller-07",
+    "symptom": "Porosity",
+    "cause": "Workpiece dirty.",
+    "remedy": "Remove all grease, oil, moisture, rust, paint, coatings, and dirt from work surface before welding. Use a more highly deoxidizing welding wire (contact supplier).",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-9 Troubleshooting"
+  },
+  {
+    "row_id": "miller-32",
+    "case_id": "miller-07",
+    "symptom": "Porosity",
+    "cause": "Welding wire extends too far out of nozzle.",
+    "remedy": "Be sure welding wire extends not more than 1/2 in (13 mm) beyond nozzle.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-9 Troubleshooting"
+  },
+  {
+    "row_id": "miller-33",
+    "case_id": "miller-08",
+    "symptom": "Excessive Penetration",
+    "cause": "Excessive heat input.",
+    "remedy": "Select lower voltage range and reduce wire feed speed. Increase travel speed.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      45
+    ],
+    "source_table": "8-10 Troubleshooting"
+  },
+  {
+    "row_id": "miller-34",
+    "case_id": "miller-09",
+    "symptom": "Lack Of Penetration",
+    "cause": "Improper joint preparation.",
+    "remedy": "Material too thick. Joint preparation and design must provide access to bottom of groove while maintaining proper welding wire extension and arc characteristics.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-11 Troubleshooting"
+  },
+  {
+    "row_id": "miller-35",
+    "case_id": "miller-09",
+    "symptom": "Lack Of Penetration",
+    "cause": "Improper weld technique.",
+    "remedy": "Maintain normal gun angle of 0 to 15 degrees to achieve maximum penetration. Keep arc on leading edge of weld puddle. Be sure welding wire extends not more than 1/2 in (13 mm) beyond nozzle.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-11 Troubleshooting"
+  },
+  {
+    "row_id": "miller-36",
+    "case_id": "miller-09",
+    "symptom": "Lack Of Penetration",
+    "cause": "Insufficient heat input.",
+    "remedy": "Select higher wire feed speed and/or select higher voltage range. Reduce travel speed.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-11 Troubleshooting"
+  },
+  {
+    "row_id": "miller-37",
+    "case_id": "miller-10",
+    "symptom": "Incomplete Fusion",
+    "cause": "Workpiece dirty.",
+    "remedy": "Remove all grease, oil, moisture, rust, paint, undercoating, and dirt from work surface before welding.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-12 Troubleshooting"
+  },
+  {
+    "row_id": "miller-38",
+    "case_id": "miller-10",
+    "symptom": "Incomplete Fusion",
+    "cause": "Insufficient heat input.",
+    "remedy": "Select higher voltage range and/or adjust wire feed speed.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-12 Troubleshooting"
+  },
+  {
+    "row_id": "miller-39",
+    "case_id": "miller-10",
+    "symptom": "Incomplete Fusion",
+    "cause": "Improper welding technique.",
+    "remedy": "Place stringer bead in proper location(s) at joint during welding. Adjust work angle or widen groove to access bottom during welding. Momentarily hold arc on groove side walls when using weaving technique. Keep arc on leading edge of weld puddle. Use correct gun angle of 0 to 15 degrees.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-12 Troubleshooting"
+  },
+  {
+    "row_id": "miller-40",
+    "case_id": "miller-11",
+    "symptom": "Burn-Through",
+    "cause": "Excessive heat input.",
+    "remedy": "Select lower voltage range and reduce wire feed speed. Increase and/or maintain steady travel speed.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      46
+    ],
+    "source_table": "8-13 Troubleshooting"
+  },
+  {
+    "row_id": "miller-41",
+    "case_id": "miller-12",
+    "symptom": "Waviness Of Bead",
+    "cause": "Welding wire extends too far out of nozzle.",
+    "remedy": "Be sure welding wire extends not more than 1/2 in (13 mm) beyond nozzle.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      47
+    ],
+    "source_table": "8-14 Troubleshooting"
+  },
+  {
+    "row_id": "miller-42",
+    "case_id": "miller-12",
+    "symptom": "Waviness Of Bead",
+    "cause": "Unsteady hand.",
+    "remedy": "Support hand on solid surface or use two hands.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      47
+    ],
+    "source_table": "8-14 Troubleshooting"
+  },
+  {
+    "row_id": "miller-43",
+    "case_id": "miller-13",
+    "symptom": "Distortion",
+    "cause": "Excessive heat input.",
+    "remedy": "Use restraint (clamp) to hold base metal in position. Make tack welds along joint before starting welding operation. Select lower voltage range and/or reduce wire feed speed. Increase travel speed. Weld in small segments and allow cooling between welds.",
+    "remedy_source": "corrective_actions_column",
+    "source_pages": [
+      47
+    ],
+    "source_table": "8-15 Troubleshooting"
+  },
+  {
+    "row_id": "miller-44",
+    "case_id": "miller-14",
+    "symptom": "Wire feed motor operates, but wire does not feed.",
+    "cause": "Too little pressure on wire feed rolls.",
+    "remedy": "Increase pressure setting on wire feed rolls.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment",
+    "flags": [
+      "print_artifact_repaired: doubled-letter overprint in the Problem cell repaired ('Wire feed motor operates, but wwiirree ddooeess nnoott ffeeeedd..' -> 'Wire feed motor operates, but wire does not feed.')"
+    ]
+  },
+  {
+    "row_id": "miller-45",
+    "case_id": "miller-14",
+    "symptom": "Wire feed motor operates, but wire does not feed.",
+    "cause": "Incorrect wire feed rolls.",
+    "remedy": "Check size stamped on wire feed rolls, replace to match wire size and type if necessary.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-46",
+    "case_id": "miller-14",
+    "symptom": "Wire feed motor operates, but wire does not feed.",
+    "cause": "Wire spool brake pressure too high.",
+    "remedy": "Decrease brake pressure on wire spool.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-47",
+    "case_id": "miller-14",
+    "symptom": "Wire feed motor operates, but wire does not feed.",
+    "cause": "Restriction in the gun and/or assembly.",
+    "remedy": "Check and replace cable, gun, and contact tip if damaged. Check size of contact tip and cable liner, replace if necessary.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-48",
+    "case_id": "miller-15",
+    "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+    "cause": "Too much pressure on wire feed rolls.",
+    "remedy": "Decrease pressure setting on wire feed rolls.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment",
+    "flags": [
+      "print_artifact_repaired: doubled-letter overprint in the Problem cell repaired ('Wire curling up in front of the wwiirree ffeeeedd rroollllss ((bbiirrdd nneessttiinngg))..' -> 'Wire curling up in front of the wire feed rolls (bird nesting).')"
+    ]
+  },
+  {
+    "row_id": "miller-49",
+    "case_id": "miller-15",
+    "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+    "cause": "Incorrect cable liner or gun contact tip size.",
+    "remedy": "Check size of contact tip and check cable liner length and diameter, replace if necessary.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-50",
+    "case_id": "miller-15",
+    "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+    "cause": "Gun end not inserted into drive housing properly.",
+    "remedy": "Loosen gun securing bolt in drive housing and push gun end into housing just enough so it does not touch wire feed rolls.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-51",
+    "case_id": "miller-15",
+    "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+    "cause": "Dirty or damaged (kinked) liner.",
+    "remedy": "Replace liner.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-52",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Gas cylinder empty.",
+    "remedy": "Replace empty gas cylinder.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-53",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Gas nozzle plugged.",
+    "remedy": "Clean or replace gas nozzle.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-54",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Gas cylinder valve not open or flowmeter not adjusted.",
+    "remedy": "Open gas valve at cylinder and adjust flow rate.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-55",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Restriction in gas line.",
+    "remedy": "Check gas hose between flowmeter and wire feeder, and gas hose in gun and cable assembly.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-56",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Loose or broken wires to gas solenoid.",
+    "remedy": "Have Factory Authorized Service Agent repair wiring.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-57",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Gas solenoid valve not operating.",
+    "remedy": "Have Factory Authorized Service Agent replace gas solenoid valve.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-58",
+    "case_id": "miller-16",
+    "symptom": "Wire feeds, but no gas flows.",
+    "cause": "Incorrect primary voltage connected to welding power source.",
+    "remedy": "Check primary voltage and relink welding power source for correct voltage.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      48
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment",
+    "flags": [
+      "grouping_as_printed: this row's Problem cell is empty, so the table groups it under 'Wire feeds, but no gas flows.'; a primary-voltage cause under a no-gas-flow problem is surprising but is what the PDF prints"
+    ]
+  },
+  {
+    "row_id": "miller-59",
+    "case_id": "miller-17",
+    "symptom": "Welding arc not stable.",
+    "cause": "Wire slipping in drive rolls.",
+    "remedy": "Adjust pressure setting on wire feed rolls. Replace worn drive rolls if necessary.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      49
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-60",
+    "case_id": "miller-17",
+    "symptom": "Welding arc not stable.",
+    "cause": "Wrong size gun liner or contact tip.",
+    "remedy": "Match liner and contact tip to wire size and type.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      49
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-61",
+    "case_id": "miller-17",
+    "symptom": "Welding arc not stable.",
+    "cause": "Incorrect voltage setting for selected wire feed speed on welding power source.",
+    "remedy": "Readjust welding parameters.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      49
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-62",
+    "case_id": "miller-17",
+    "symptom": "Welding arc not stable.",
+    "cause": "Loose connections at the gun weld cable or work cable.",
+    "remedy": "Check and tighten all connections.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      49
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  },
+  {
+    "row_id": "miller-63",
+    "case_id": "miller-17",
+    "symptom": "Welding arc not stable.",
+    "cause": "Gun in poor shape or loose connection inside gun.",
+    "remedy": "Repair or replace gun as necessary.",
+    "remedy_source": "remedy_column",
+    "source_pages": [
+      49
+    ],
+    "source_table": "8-17 Troubleshooting Guide for Semiautomatic Welding Equipment"
+  }
+]

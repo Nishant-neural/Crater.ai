@@ -1,0 +1,700 @@
+{
+  "case_id": "c001-omnipro",
+  "kind": "oracle",
+  "base_url": "http://127.0.0.1:8000",
+  "product_id": "ccc3bae7-edff-42ce-8366-900d4a6523d5",
+  "revision_id": "3c246c9a-3f0b-4760-9d9b-e5811751c49f",
+  "o1_o2_o3": "NOT_RUN_OVER_HTTP — O1/O2/O3 are twin checks needing the compiled twin and backend/simulation/oracle.py; live mode scores the diagnosis level only.",
+  "per_symptom": {
+    "omni-01-wire-not-feeding": {
+      "session_id": "0582cc49-885d-450d-92d3-f4005a223587",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient wire feed pressure.",
+        "Incorrect wire feed roller size.",
+        "Damaged MIG Gun, cable, or liner assembly.",
+        "Feed Tensioner is too tight."
+      ],
+      "per_true_cause_top5": {
+        "Insufficient wire feed pressure.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect wire feed roller size.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Damaged MIG Gun, cable, or liner assembly.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Feed Tensioner is too tight.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "action",
+          "content": "Discriminating test: feed wire against wood 2-3 inches away; the wire should bend, not stop. What do you observe when you check the leading cause — Insufficient wire feed pressure.? Report the result and I will update the ranking.",
+          "rationale": "feed wire against wood 2-3 inches away; the wire should bend, not stop. splits 11 remaining hypotheses into 2 outcome groups (gain 0.52 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Insufficient wire feed pressure.; Incorrect wire feed roller size.; Damaged MIG Gun, cable, or liner assembly.; Feed Tensioner is too tight.; Gun liner is clogged or worn.; Incorrect Contact Tip size.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.; Damaged liner.; Incorrect Contact Tip or liner size or excessive wear.; Loose MIG Gun cable or ground cable.; Damaged MIG Gun or loose connection within Gun..",
+          "safety_notes": [
+            "Keep hands and face clear of the wire as it feeds; wear eye protection."
+          ],
+          "evidence_chunk_ids": [
+            "636f0cd1-904e-49f7-a916-7ca909bfac17"
+          ],
+          "procedure_steps": [
+            "Follow step 27 on page 17."
+          ]
+        },
+        "separates": [
+          "Insufficient wire feed pressure.",
+          "Incorrect wire feed roller size.",
+          "Damaged MIG Gun, cable, or liner assembly.",
+          "Feed Tensioner is too tight."
+        ]
+      },
+      "current_step": {
+        "type": "action",
+        "content": "Discriminating test: feed wire against wood 2-3 inches away; the wire should bend, not stop. What do you observe when you check the leading cause — Insufficient wire feed pressure.? Report the result and I will update the ranking.",
+        "rationale": "feed wire against wood 2-3 inches away; the wire should bend, not stop. splits 11 remaining hypotheses into 2 outcome groups (gain 0.52 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Insufficient wire feed pressure.; Incorrect wire feed roller size.; Damaged MIG Gun, cable, or liner assembly.; Feed Tensioner is too tight.; Gun liner is clogged or worn.; Incorrect Contact Tip size.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.; Damaged liner.; Incorrect Contact Tip or liner size or excessive wear.; Loose MIG Gun cable or ground cable.; Damaged MIG Gun or loose connection within Gun..",
+        "safety_notes": [
+          "Keep hands and face clear of the wire as it feeds; wear eye protection."
+        ],
+        "evidence_chunk_ids": [
+          "636f0cd1-904e-49f7-a916-7ca909bfac17"
+        ],
+        "procedure_steps": [
+          "Follow step 27 on page 17."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "omni-02-wire-stops": {
+      "session_id": "9fb54a85-f424-447d-8dc8-7840dad97ce2",
+      "status": "active",
+      "ranked_causes": [
+        "Gun cable is severely bent and Wire Feed mechanism cannot feed wire.",
+        "Gun liner is clogged or worn.",
+        "Gun liner is too small for welding wire being used.",
+        "Wire is tangled on the spool.",
+        "Wire is not making contact with Feed Rollers."
+      ],
+      "per_true_cause_top5": {
+        "Gun cable is severely bent and Wire Feed mechanism cannot feed wire.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun liner is clogged or worn.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun liner is too small for welding wire being used.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wire is tangled on the spool.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wire is not making contact with Feed Rollers.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Feed Roller is not making enough contact with wire or is crushing flux-cored wire.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: straighten the cable and check whether the wire feeds. What do you observe when you check the leading cause — Gun cable is severely bent and Wire Feed mechanism cannot feed wire.? Report the result and I will update the ranking.",
+          "rationale": "straighten the cable and check whether the wire feeds. splits 8 remaining hypotheses into 2 outcome groups (gain 0.61 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Damaged MIG Gun, cable, or liner assembly.; Gun cable is severely bent and Wire Feed mechanism cannot feed wire.; Gun liner is clogged or worn.; Gun liner is too small for welding wire being used.; Wire is tangled on the spool.; Wire is not making contact with Feed Rollers.; Feed Roller is not making enough contact with wire or is crushing flux-cored wire.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism..",
+          "safety_notes": [
+            "De-energize the welder before handling the gun cable or liner."
+          ],
+          "evidence_chunk_ids": [
+            "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Gun cable is severely bent and Wire Feed mechanism cannot feed wire.",
+          "Gun liner is clogged or worn.",
+          "Gun liner is too small for welding wire being used.",
+          "Wire is tangled on the spool.",
+          "Wire is not making contact with Feed Rollers."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: straighten the cable and check whether the wire feeds. What do you observe when you check the leading cause — Gun cable is severely bent and Wire Feed mechanism cannot feed wire.? Report the result and I will update the ranking.",
+        "rationale": "straighten the cable and check whether the wire feeds. splits 8 remaining hypotheses into 2 outcome groups (gain 0.61 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Damaged MIG Gun, cable, or liner assembly.; Gun cable is severely bent and Wire Feed mechanism cannot feed wire.; Gun liner is clogged or worn.; Gun liner is too small for welding wire being used.; Wire is tangled on the spool.; Wire is not making contact with Feed Rollers.; Feed Roller is not making enough contact with wire or is crushing flux-cored wire.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism..",
+        "safety_notes": [
+          "De-energize the welder before handling the gun cable or liner."
+        ],
+        "evidence_chunk_ids": [
+          "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 6,
+      "rows_in_top5": 5
+    },
+    "omni-03-birds-nest": {
+      "session_id": "7ad0986d-40ec-4dec-9d4d-ace14dd199b7",
+      "status": "active",
+      "ranked_causes": [
+        "Excess wire feed pressure.",
+        "Incorrect Contact Tip size.",
+        "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+        "Damaged liner."
+      ],
+      "per_true_cause_top5": {
+        "Excess wire feed pressure.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect Contact Tip size.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Damaged liner.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: feed wire against wood 2-3 inches away; the wire should bend, not stop. What do you observe when you check the leading cause — Excess wire feed pressure.? Report the result and I will update the ranking.",
+          "rationale": "feed wire against wood 2-3 inches away; the wire should bend, not stop. splits 12 remaining hypotheses into 2 outcome groups (gain 0.49 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Incorrect wire feed roller size.; Damaged MIG Gun, cable, or liner assembly.; Gun cable is severely bent and Wire Feed mechanism cannot feed wire.; Excess wire feed pressure.; Incorrect Contact Tip size.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.; Damaged liner.; Incorrect Contact Tip or liner size or excessive wear.; Loose MIG Gun cable or ground cable.; Improperly sized Contact Tip.; Excessively worn Contact Tip.; Dirty Contact Tip..",
+          "safety_notes": [
+            "De-energize the welder before adjusting feed pressure or changing the contact tip."
+          ],
+          "evidence_chunk_ids": [
+            "636f0cd1-904e-49f7-a916-7ca909bfac17"
+          ],
+          "procedure_steps": [
+            "Follow step 27 on page 17."
+          ]
+        },
+        "separates": [
+          "Excess wire feed pressure.",
+          "Incorrect Contact Tip size.",
+          "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+          "Damaged liner."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: feed wire against wood 2-3 inches away; the wire should bend, not stop. What do you observe when you check the leading cause — Excess wire feed pressure.? Report the result and I will update the ranking.",
+        "rationale": "feed wire against wood 2-3 inches away; the wire should bend, not stop. splits 12 remaining hypotheses into 2 outcome groups (gain 0.49 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Incorrect wire feed roller size.; Damaged MIG Gun, cable, or liner assembly.; Gun cable is severely bent and Wire Feed mechanism cannot feed wire.; Excess wire feed pressure.; Incorrect Contact Tip size.; MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.; Damaged liner.; Incorrect Contact Tip or liner size or excessive wear.; Loose MIG Gun cable or ground cable.; Improperly sized Contact Tip.; Excessively worn Contact Tip.; Dirty Contact Tip..",
+        "safety_notes": [
+          "De-energize the welder before adjusting feed pressure or changing the contact tip."
+        ],
+        "evidence_chunk_ids": [
+          "636f0cd1-904e-49f7-a916-7ca909bfac17"
+        ],
+        "procedure_steps": [
+          "Follow step 27 on page 17."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "omni-04-arc-not-stable": {
+      "session_id": "3bb05518-29d4-4b1f-b4fa-5618637f1b51",
+      "status": "active",
+      "ranked_causes": [
+        "Loose electrode cable or ground cable.",
+        "Damaged electrode holder or loose connection within electrode holder.",
+        "Adjust current setting.",
+        "Shielding gas getting low."
+      ],
+      "per_true_cause_top5": {
+        "Incorrect Contact Tip or liner size or excessive wear.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Loose MIG Gun cable or ground cable.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Damaged MIG Gun or loose connection within Gun.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Gas coverage may be insufficient or too high.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Poor connection with workpiece.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: check the gun and ground cable connections are tight. What do you observe when you check the leading cause — Loose electrode cable or ground cable.? Report the result and I will update the ranking.",
+          "rationale": "check the gun and ground cable connections are tight. splits 3 remaining hypotheses into 2 outcome groups (gain 0.96 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Loose MIG Gun cable or ground cable.; Damaged MIG Gun or loose connection within Gun.; Empty shielding-gas bottle..",
+          "safety_notes": [
+            "De-energize the welder before touching cable connections."
+          ],
+          "evidence_chunk_ids": [
+            "5868ead0-ab7a-42f5-994f-359f8c4dfa36"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Loose electrode cable or ground cable."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: check the gun and ground cable connections are tight. What do you observe when you check the leading cause — Loose electrode cable or ground cable.? Report the result and I will update the ranking.",
+        "rationale": "check the gun and ground cable connections are tight. splits 3 remaining hypotheses into 2 outcome groups (gain 0.96 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Loose MIG Gun cable or ground cable.; Damaged MIG Gun or loose connection within Gun.; Empty shielding-gas bottle..",
+        "safety_notes": [
+          "De-energize the welder before touching cable connections."
+        ],
+        "evidence_chunk_ids": [
+          "5868ead0-ab7a-42f5-994f-359f8c4dfa36"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 5,
+      "rows_in_top5": 0
+    },
+    "omni-05-does-not-function": {
+      "session_id": "765e83a3-9fde-4cfe-b271-ab48bf12c5f9",
+      "status": "active",
+      "ranked_causes": [
+        "Tripped thermal protection device.",
+        "Faulty or improperly connected Trigger.",
+        "Ground Clamp not attached to workpiece.",
+        "Shielding Gas not connected."
+      ],
+      "per_true_cause_top5": {
+        "Tripped thermal protection device.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Circuit supplies insufficient input voltage or amperage.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Faulty or improperly connected Trigger.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Machine is in low- or over-voltage protection.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: check the lcd for a thermal warning; let the unit cool with the power switch on. What do you observe when you check the leading cause — Tripped thermal protection device.? Report the result and I will update the ranking.",
+          "rationale": "check the lcd for a thermal warning; let the unit cool with the power switch on. splits 4 remaining hypotheses into 2 outcome groups (gain 0.88 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Tripped thermal protection device.; Faulty or improperly connected Trigger.; Unit not connected to outlet properly.; Empty shielding-gas bottle..",
+          "safety_notes": [
+            "Do not open the machine while it is powered; let it cool before touching internal parts."
+          ],
+          "evidence_chunk_ids": [
+            "5868ead0-ab7a-42f5-994f-359f8c4dfa36"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Tripped thermal protection device.",
+          "Faulty or improperly connected Trigger."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: check the lcd for a thermal warning; let the unit cool with the power switch on. What do you observe when you check the leading cause — Tripped thermal protection device.? Report the result and I will update the ranking.",
+        "rationale": "check the lcd for a thermal warning; let the unit cool with the power switch on. splits 4 remaining hypotheses into 2 outcome groups (gain 0.88 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Tripped thermal protection device.; Faulty or improperly connected Trigger.; Unit not connected to outlet properly.; Empty shielding-gas bottle..",
+        "safety_notes": [
+          "Do not open the machine while it is powered; let it cool before touching internal parts."
+        ],
+        "evidence_chunk_ids": [
+          "5868ead0-ab7a-42f5-994f-359f8c4dfa36"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 2
+    },
+    "omni-06-lcd-dark": {
+      "session_id": "a991b1cf-9ed1-46d7-a952-c9f6cc33b20f",
+      "status": "active",
+      "ranked_causes": [
+        "Unit is not connected to outlet properly.",
+        "Outlet is unpowered.",
+        "Plug does not have correct rating.",
+        "Circuit breaker has tripped due to high input amperage.",
+        "Input Power Cord is not seated properly."
+      ],
+      "per_true_cause_top5": {
+        "Unit is not connected to outlet properly.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Outlet is unpowered.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Plug does not have correct rating.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Circuit breaker has tripped due to high input amperage.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Input Power Cord is not seated properly.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: run the case 1 checks: pressure, roller size, tensioner. What do you observe when you check the leading cause — Unit is not connected to outlet properly.? Report the result and I will update the ranking.",
+          "rationale": "run the case 1 checks: pressure, roller size, tensioner. splits 6 remaining hypotheses into 2 outcome groups (gain 0.72 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Wire not feeding properly.; Unit not connected to outlet properly.; Outlet is unpowered; breaker or GFCI tripped.; Plug rating is wrong.; Circuit breaker tripped from high input amperage.; Input Power Cord is not seated..",
+          "safety_notes": [
+            "Do not reset a tripped breaker until you have determined and remedied the cause."
+          ],
+          "evidence_chunk_ids": [
+            "62b9f727-ae68-499c-a3b2-efa86d5d6edc"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Unit is not connected to outlet properly.",
+          "Outlet is unpowered."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: run the case 1 checks: pressure, roller size, tensioner. What do you observe when you check the leading cause — Unit is not connected to outlet properly.? Report the result and I will update the ranking.",
+        "rationale": "run the case 1 checks: pressure, roller size, tensioner. splits 6 remaining hypotheses into 2 outcome groups (gain 0.72 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Wire not feeding properly.; Unit not connected to outlet properly.; Outlet is unpowered; breaker or GFCI tripped.; Plug rating is wrong.; Circuit breaker tripped from high input amperage.; Input Power Cord is not seated..",
+        "safety_notes": [
+          "Do not reset a tripped breaker until you have determined and remedied the cause."
+        ],
+        "evidence_chunk_ids": [
+          "62b9f727-ae68-499c-a3b2-efa86d5d6edc"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 5,
+      "rows_in_top5": 5
+    },
+    "omni-07-no-arc": {
+      "session_id": "cb2c7ac8-632f-4fcd-bf0d-529a4e8f3c48",
+      "status": "active",
+      "ranked_causes": [
+        "Excessively worn Contact Tip.",
+        "Dirty Contact Tip.",
+        "Improperly sized Contact Tip."
+      ],
+      "per_true_cause_top5": {
+        "Improper ground connection.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Improperly sized Contact Tip.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Excessively worn Contact Tip.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: check the contact tip size against the wire diameter. What do you observe when you check the leading cause — Excessively worn Contact Tip.? Report the result and I will update the ranking.",
+          "rationale": "check the contact tip size against the wire diameter. splits 5 remaining hypotheses into 2 outcome groups (gain 0.72 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Incorrect Contact Tip size.; Incorrect Contact Tip or liner size or excessive wear.; Improperly sized Contact Tip.; Excessively worn Contact Tip.; Dirty Contact Tip..",
+          "safety_notes": [
+            "De-energize the welder before removing or inspecting the contact tip."
+          ],
+          "evidence_chunk_ids": [
+            "a454479e-5b76-4cf9-b484-f123d6bf8f93"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Excessively worn Contact Tip.",
+          "Dirty Contact Tip.",
+          "Improperly sized Contact Tip."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: check the contact tip size against the wire diameter. What do you observe when you check the leading cause — Excessively worn Contact Tip.? Report the result and I will update the ranking.",
+        "rationale": "check the contact tip size against the wire diameter. splits 5 remaining hypotheses into 2 outcome groups (gain 0.72 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Incorrect Contact Tip size.; Incorrect Contact Tip or liner size or excessive wear.; Improperly sized Contact Tip.; Excessively worn Contact Tip.; Dirty Contact Tip..",
+        "safety_notes": [
+          "De-energize the welder before removing or inspecting the contact tip."
+        ],
+        "evidence_chunk_ids": [
+          "a454479e-5b76-4cf9-b484-f123d6bf8f93"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 3,
+      "rows_in_top5": 2
+    },
+    "omni-08-porosity": {
+      "session_id": "f52112c3-3d25-4ee0-a0b4-c03067b724c5",
+      "status": "active",
+      "ranked_causes": [
+        "Dirty workpiece or fill material.",
+        "Inconsistent welding speed.",
+        "Dirty workpiece."
+      ],
+      "per_true_cause_top5": {
+        "Shielding gas bottle is empty.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Not enough or too much shielding gas.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: Run the manual's check for the leading cause — Dirty workpiece or fill material. — and report the result. What do you observe when you check the leading cause — Dirty workpiece or fill material.? Report the result and I will update the ranking.",
+          "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Dirty workpiece or fill material.; Inconsistent welding speed..",
+          "safety_notes": [
+            "Clean the workpiece only when the welder is off and the work has cooled."
+          ],
+          "evidence_chunk_ids": [
+            "c7ea718b-19b8-4c9a-8943-9110ab093cd0"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Dirty workpiece or fill material.",
+          "Inconsistent welding speed.",
+          "Dirty workpiece."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: Run the manual's check for the leading cause — Dirty workpiece or fill material. — and report the result. What do you observe when you check the leading cause — Dirty workpiece or fill material.? Report the result and I will update the ranking.",
+        "rationale": "No signature test splits this ranking, so check the leading not-yet-checked cause first. It separates: Dirty workpiece or fill material.; Inconsistent welding speed..",
+        "safety_notes": [
+          "Clean the workpiece only when the welder is off and the work has cooled."
+        ],
+        "evidence_chunk_ids": [
+          "c7ea718b-19b8-4c9a-8943-9110ab093cd0"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 2,
+      "rows_in_top5": 0
+    },
+    "omni-09-weak-arc": {
+      "session_id": "b38b2c83-3a62-45be-858f-0f39d8136abc",
+      "status": "active",
+      "ranked_causes": [
+        "Incorrect line voltage.",
+        "Improper gauge or length of cord.",
+        "Shielding gas getting low."
+      ],
+      "per_true_cause_top5": {
+        "Incorrect line voltage.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Improper gauge or length of cord.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3,
+        "page_verified": false
+      },
+      "discriminating_test": {
+        "score": 1.0,
+        "step": {
+          "type": "question",
+          "content": "Discriminating test: measure the line voltage. What do you observe when you check the leading cause — Incorrect line voltage.? Report the result and I will update the ranking.",
+          "rationale": "measure the line voltage. splits 3 remaining hypotheses into 2 outcome groups (gain 0.97 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Empty shielding-gas bottle.; Incorrect line voltage.; Improper gauge or length of cord..",
+          "safety_notes": [
+            "Measure voltage only with a proper meter and insulated probes; if the voltage is insufficient, have a licensed electrician remedy it."
+          ],
+          "evidence_chunk_ids": [
+            "a454479e-5b76-4cf9-b484-f123d6bf8f93"
+          ],
+          "procedure_steps": []
+        },
+        "separates": [
+          "Incorrect line voltage.",
+          "Improper gauge or length of cord."
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Discriminating test: measure the line voltage. What do you observe when you check the leading cause — Incorrect line voltage.? Report the result and I will update the ranking.",
+        "rationale": "measure the line voltage. splits 3 remaining hypotheses into 2 outcome groups (gain 0.97 bits, cost 2, safety 1); it separates 0 cause pair(s). It separates: Empty shielding-gas bottle.; Incorrect line voltage.; Improper gauge or length of cord..",
+        "safety_notes": [
+          "Measure voltage only with a proper meter and insulated probes; if the voltage is insufficient, have a licensed electrician remedy it."
+        ],
+        "evidence_chunk_ids": [
+          "a454479e-5b76-4cf9-b484-f123d6bf8f93"
+        ],
+        "procedure_steps": []
+      },
+      "rows_scored": 2,
+      "rows_in_top5": 2
+    }
+  },
+  "breakdown": {
+    "causes_top5": {
+      "in_top5": 24,
+      "rankable_rows": 35
+    },
+    "citations": {
+      "cited": 35,
+      "claims": 35,
+      "page_verified": false
+    },
+    "symptoms": {
+      "rankable": [
+        "omni-01-wire-not-feeding",
+        "omni-02-wire-stops",
+        "omni-03-birds-nest",
+        "omni-04-arc-not-stable",
+        "omni-05-does-not-function",
+        "omni-06-lcd-dark",
+        "omni-07-no-arc",
+        "omni-08-porosity",
+        "omni-09-weak-arc"
+      ],
+      "rankable_count": 9,
+      "zero_rows": [],
+      "zero_row_count": 0
+    },
+    "unrankable_rows": {
+      "total": 0,
+      "by_category": {},
+      "row_ids": []
+    },
+    "denominator": {
+      "total": 35,
+      "twin_expressible": 35,
+      "settings": 0,
+      "technique": 0,
+      "cross_reference": 0,
+      "unmappable": 0
+    }
+  },
+  "headline": "causes 24/35 rankable rows across 9 rankable symptoms (0 symptoms with 0 rankable rows: none); citations 35/35 claims (page NOT verified, chunk-id presence only when not page-verified); unrankable rows excluded from causes: 0/35 ()"
+}

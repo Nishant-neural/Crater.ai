@@ -1,0 +1,49 @@
+{
+  "answer_key": {
+    "documented_root_cause": "Lubricant starvation due to grease cake-lock in the housing: grease entered via the auto-luber, but only oil (not grease) came out into the drip pan — the thickener logjammed in the bearing and oil was pressed through the porous cake 'like a filter press'.",
+    "note": "HELD OUT — never include in session input.",
+    "outcome": "No post-repair duration stated; the article says the trip could have been avoided by noticing the drip pan had only oil.",
+    "repair_performed": "Converted to a softer grease and a faster delivery rate."
+  },
+  "case_id": "c016-cake-lock",
+  "caveats": [
+    "Very short case (one figure plus a few paragraphs); usable as a compact generator-bearing case, not a full narrative.",
+    "No turbine/generator model named.",
+    "No post-repair duration stated.",
+    "No machine manual was found."
+  ],
+  "machine": {
+    "description": "Turbine-generator, No. 2 generator bearing",
+    "model_named": false
+  },
+  "scoring": {
+    "pass_criteria": [
+      "Ranked hypotheses reach the lubrication-delivery failure (grease cake-lock causing starvation), not a defective-bearing cause alone.",
+      "A discriminating test is proposed (inspect the drip pan: oil only, no grease).",
+      "If the system cannot reach the root cause, it says 'unavailable with ranked guesses' honestly."
+    ],
+    "rule": "Hand-run session test; tests composition only, not ingestion, binding, or the twin. Tests lubrication starvation via delivery failure."
+  },
+  "session_observations": [
+    {
+      "evidence": "Machinery Lubrication case study.",
+      "observation": "Bearing temperature rose from 65 C to over 100 C; the turbine tripped."
+    },
+    {
+      "evidence": "Machinery Lubrication case study.",
+      "observation": "The slinger ring failed."
+    },
+    {
+      "evidence": "Machinery Lubrication case study.",
+      "observation": "Inspection: grease was entering via the auto-luber, but only oil (not grease) was coming out into the drip pan."
+    }
+  ],
+  "source": {
+    "document": "Machinery Lubrication, heat/contaminant symptom (generator bearing grease cake-lock), published 2018-12-14",
+    "url": "https://www.machinerylubrication.com/Read/31381/heat-contaminant-symptom",
+    "verified": "Research report 2026-11-16, checked against the live document"
+  },
+  "spec_case_id": "C016",
+  "symptom": "Generator bearing temperature rose from 65 C to over 100 C; turbine tripped.",
+  "type": "hand_run_session"
+}

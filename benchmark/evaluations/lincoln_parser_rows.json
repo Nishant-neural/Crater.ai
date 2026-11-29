@@ -1,0 +1,266 @@
+[
+  {
+    "row_id": "lincoln-01",
+    "case_id": "lincoln-01",
+    "symptom": "Major physical or electrical damage is evident.",
+    "cause": "“Do not Plug in machine or turn it on.” Contact your local Authorized Field Service Facility.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-02",
+    "case_id": "lincoln-02",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan does NOT operate.",
+    "cause": "Make sure correct voltage is applied to the machine.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-03",
+    "case_id": "lincoln-02",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan does NOT operate.",
+    "cause": "Make certain that power switch is in the ON position.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-04",
+    "case_id": "lincoln-02",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan does NOT operate.",
+    "cause": "Make sure circuit breaker is reset.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-05",
+    "case_id": "lincoln-03",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan operates normally.",
+    "cause": "The thermostat may be tripped due to overheating. Let machine cool. Weld at lower duty cycle.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-06",
+    "case_id": "lincoln-03",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan operates normally.",
+    "cause": "Check for obstructions in air flow. Check Gun Trigger connections. See installation section.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-07",
+    "case_id": "lincoln-03",
+    "symptom": "No wire feed, weld output or gas flow when gun trigger is pulled. Fan operates normally.",
+    "cause": "Gun trigger may be faulty.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-08",
+    "case_id": "lincoln-04",
+    "symptom": "No wire feed when gun trigger is pulled. Fan runs, gas flows and machine has correct open circuit voltage (33V) - weld output.",
+    "cause": "If the wire drive motor is running make sure that the correct drive rolls are installed in the machine.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-09",
+    "case_id": "lincoln-04",
+    "symptom": "No wire feed when gun trigger is pulled. Fan runs, gas flows and machine has correct open circuit voltage (33V) - weld output.",
+    "cause": "Check for clogged cable liner or contact tip.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-10",
+    "case_id": "lincoln-04",
+    "symptom": "No wire feed when gun trigger is pulled. Fan runs, gas flows and machine has correct open circuit voltage (33V) - weld output.",
+    "cause": "Check for proper size cable liner and contact tip.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-11",
+    "case_id": "lincoln-04",
+    "symptom": "No wire feed when gun trigger is pulled. Fan runs, gas flows and machine has correct open circuit voltage (33V) - weld output.",
+    "cause": "Check if the spool gun switch, located in the wire drive compartment, is set to the desired location.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-12",
+    "case_id": "lincoln-05",
+    "symptom": "Low or no gas flow when gun trigger is pulled. Wire feed, weld output and fan operate normally.",
+    "cause": "Check gas supply, flow regulator and gas hoses.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-13",
+    "case_id": "lincoln-05",
+    "symptom": "Low or no gas flow when gun trigger is pulled. Wire feed, weld output and fan operate normally.",
+    "cause": "Check gun connection to machine for obstruction or leaky machine.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "generic_footer",
+    "source_pages": [
+      26
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-14",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check for correct input voltage to machine.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-15",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check for proper electrode polarity for process.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-16",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check gun tip for wear or damage and proper size - Replace.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-17",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check for proper gas and flow rate for process. (For MIG only.)",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-18",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check work cable for loose or faulty connections.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-19",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check gun for damage or breaks.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-20",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check for proper drive roll orientation and alignment.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-21",
+    "case_id": "lincoln-06",
+    "symptom": "Arc is unstable - Poor starting.",
+    "cause": "Check liner for proper size.",
+    "remedy": "If all recommended possible areas of misadjustment have been checked and the problem persists, Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  },
+  {
+    "row_id": "lincoln-22",
+    "case_id": "lincoln-07",
+    "symptom": "Error Code 003,010,013 Is displayed on screen",
+    "cause": "Communication error between display P.C. board and power control board.",
+    "remedy": "1. Cycle power to machine 2. Contact your local Lincoln Authorized Field Service Facility.",
+    "remedy_source": "action_column",
+    "source_pages": [
+      27
+    ],
+    "source_table": "Troubleshooting, printed p. 27-28"
+  }
+]

@@ -1,0 +1,1516 @@
+{
+  "coverage": {
+    "component_resolves_unique": 27,
+    "component_unmapped": 11,
+    "expressible_against_current_twin": 0,
+    "injections": 38,
+    "rows_total": 38
+  },
+  "note": "One reviewed injection per twin-expressible oracle row (38/38). Fault, expected observables and expected tests are copied verbatim from the oracle row. twin_resolution is checked by unique normalized-name match against the compiled twin (same rule as oracle.resolve_component / expert_rules.py). 27/38 resolve to a unique twin component; 11/38 name no twin component. 0/38 are expressible: no transition in this twin responds to any faulted component (the only transition responds to entity:unit.overheated). The seed step must add a transition per faulted component before any row can score; this file says WHICH component each row needs one for. 27 Nov 2026 update (proof-twin measurement, 0/38 run): miller-01 fault is now fault/stuck_open (registry parameter/state -> fault_state/stuck_open), miller-02 fault is now fault/tripped (registry stays null: the live twin has no breaker component), miller-52 fault is now level/empty (registry fault_state/empty -> parameter/level/empty; empty is the storage level parameter, as in OMNIPRO), miller-15 expected_symptom fan stopped -> absent (motion_out domain). Fault/expected copies stay verbatim from the oracle row.",
+  "oracle": "crater-benchmarks/evaluations/c002b-miller.json (oracle-vocabulary-miller-v1, 38 twin-expressible rows)",
+  "product": {
+    "manual": "Owner's Manual OM-230 693C (2007-11), 52 pp, owners-manual-om-230-693c.pdf",
+    "manufacturer": "Miller Electric",
+    "model": "Millermatic 252"
+  },
+  "rows": {
+    "miller-01": {
+      "basis": "6-5 p31 remedy 1: 'Be sure line disconnect switch is On (see Section 4-13).' Section 6-5 has no cause column; the row key is the remedy text (see parser flags).",
+      "case_id": "miller-01",
+      "cause": "Be sure line disconnect switch is On (see Section 4-13).",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "ok",
+        "disconnect_check": "off",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Line Disconnect Switch",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "stuck_open"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "instance": "Line Disconnect Switch",
+        "fault_state": "stuck_open"
+      },
+      "row_id": "miller-01",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:line-disconnect-switch",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Line Disconnect Switch"
+      }
+    },
+    "miller-02": {
+      "basis": "6-5 p31 remedy 2: 'Replace building line fuse or reset circuit breaker if open (see Section 4-13).'",
+      "case_id": "miller-01",
+      "cause": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "tripped",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Building Circuit Breaker",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "tripped"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-02",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Manual 4-12/4-13: the building fuse / circuit breaker is the site's over-current protection for the dedicated branch circuit, external to the unit; the twin's 'disconnect box' is the disconnect device, not the building breaker.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-03": {
+      "basis": "6-5 p31 remedy 3: 'Secure gun trigger connections (see welding gun Owner's Manual).'",
+      "case_id": "miller-01",
+      "cause": "Secure gun trigger connections (see welding gun Owner\u2019s Manual).",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "loose"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Trigger",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "loose"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-03",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plug, p13; 5-1/5-3; Fig 7-1 p35 RC1 1 TRIG / 2 TRIG (RTN)), but ingestion produced no Trigger entity.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-04": {
+      "basis": "6-5 p31 remedy 4: 'HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.'",
+      "case_id": "miller-01",
+      "cause": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+      "expected_symptom": {
+        "meter_display": "HL.P 001",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "faulty",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "persists",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "HL.P 001"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "the manual does not define what HL.P 001 means; the fault value is the meter code itself, not a diagnosis",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-04",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board component. The main rectifier named in miller-11 is likewise absent.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-05": {
+      "basis": "6-5 p31 remedy 5: 'HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run.'",
+      "case_id": "miller-01",
+      "cause": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+      "expected_symptom": {
+        "meter_display": "HL.P 002",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "tripped",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score. Special case: the twin DOES have a thermal transition, but it is wired to entity:thermistor ('Thermistor', open=true) and entity:unit, while this row's fault component is entity:thermistor-t ('Thermistor T'). 6-2 p29 says 'Thermistor T in SCR1 protects the unit', and Figure 7-1 p34 shows RT1 in the SCR module \u2014 the transition names the wrong one of the twin's two thermistor components. Review item; not fixed here.",
+      "fault": {
+        "component": "Thermistor T",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "overheating"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "overheating",
+        "instance": "Thermistor T"
+      },
+      "row_id": "miller-05",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:thermistor-t",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Thermistor T"
+      }
+    },
+    "miller-06": {
+      "basis": "6-5 p31 remedy 6: 'HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2). If message remains, have Factory Authorized Service Agent check for shorted trigger leads.'",
+      "case_id": "miller-01",
+      "cause": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+      "expected_symptom": {
+        "meter_display": "HL.P 004",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "faulty"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Trigger",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "shorted"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "two directions in one remedy (stuck wire causing a short, or shorted trigger leads); the shorted-trigger direction is recorded",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-06",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plug, p13; 5-1/5-3; Fig 7-1 p35 RC1 1 TRIG / 2 TRIG (RTN)), but ingestion produced no Trigger entity.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-07": {
+      "basis": "6-5 p31 remedy 7: 'Have Factory Authorized Service Agent check Power switch.'",
+      "case_id": "miller-01",
+      "cause": "Have Factory Authorized Service Agent check Power switch.",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "faulty",
+        "thermal_check": "ok",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Power Switch",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "service-agent check: the operator cannot run this check; the twin has no Power Switch contract in v1, so this row fails as unmappable at run time",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "faulty",
+        "instance": "Power Switch"
+      },
+      "row_id": "miller-07",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:power-switch",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Power Switch"
+      }
+    },
+    "miller-08": {
+      "basis": "6-5 p31 remedy 8: 'Have Factory Authorized Service Agent check all board connections and main control board.'",
+      "case_id": "miller-01",
+      "cause": "Have Factory Authorized Service Agent check all board connections and main control board.",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "board_check": "faulty",
+        "breaker_check": "ok",
+        "disconnect_check": "on",
+        "power_cycle_check": "not_applicable",
+        "power_switch_check": "ok",
+        "thermal_check": "ok",
+        "trigger_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "service-agent check; the twin has no control-board contract in v1, so this row fails as unmappable at run time",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-08",
+      "symptom": "No weld output; wire does not feed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board component. The main rectifier named in miller-11 is likewise absent.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-09": {
+      "basis": "6-5 p31 remedy 1: 'Connect work clamp to get good metal to metal contact.' Wire feeds is the symptom premise, so wire_out@tip stays normal.",
+      "case_id": "miller-02",
+      "cause": "Connect work clamp to get good metal to metal contact.",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "ground_check": "poor",
+        "tip_condition_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Work Clamp",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "poor_connection"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "poor_connection",
+        "instance": "Work Clamp"
+      },
+      "row_id": "miller-09",
+      "symptom": "No Weld Output; wire feeds.",
+      "twin_resolution": {
+        "component_id": "entity:work-clamp",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "work clamp"
+      }
+    },
+    "miller-10": {
+      "basis": "6-5 p31 remedy 2: 'Replace contact tip (see welding gun Owner's Manual.' \u2014 the closing parenthesis is missing in the printed manual.",
+      "case_id": "miller-02",
+      "cause": "Replace contact tip (see welding gun Owner\u2019s Manual.",
+      "expected_symptom": {
+        "meter_display": "normal",
+        "weld_output": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "ground_check": "good",
+        "tip_condition_check": "worn"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Contact Tip",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "worn"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "inference: the manual states the fix (replace the tip), not the tip's condition; worn is the representative fault",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "worn",
+        "instance": "Contact Tip"
+      },
+      "row_id": "miller-10",
+      "symptom": "No Weld Output; wire feeds.",
+      "twin_resolution": {
+        "component_id": "entity:contact-tip",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "contact tip"
+      }
+    },
+    "miller-11": {
+      "basis": "6-5 p31 remedy 3: 'HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.'",
+      "case_id": "miller-02",
+      "cause": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+      "expected_symptom": {
+        "meter_display": "HL.P 003",
+        "weld_output": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "board_check": "faulty",
+        "ground_check": "good",
+        "tip_condition_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "HL.P 003"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "the remedy names both the main control board and the main rectifier; the board is recorded, the rectifier direction is not separately modelled",
+        "the manual does not define what HL.P 003 means; the fault value is the meter code itself",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-11",
+      "symptom": "No Weld Output; wire feeds.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board component. The main rectifier named in miller-11 is likewise absent.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-12": {
+      "basis": "6-5 p31 remedy 1: 'Connect unit to proper input voltage or check for low line voltage (see Section 4-13).'",
+      "case_id": "miller-03",
+      "cause": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+      "expected_symptom": {
+        "weld_output": "low"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "input_voltage_check": "low",
+        "jumper_link_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Input Power",
+        "field": "input_voltage",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-12",
+      "symptom": "Low weld output.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') are different components and are not merged on name alone.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-14": {
+      "basis": "6-5 p31 remedy 3: 'Have Factory Authorized Service Agent check main control board.'",
+      "case_id": "miller-03",
+      "cause": "Have Factory Authorized Service Agent check main control board.",
+      "expected_symptom": {
+        "weld_output": "low"
+      },
+      "expected_tests": {
+        "board_check": "faulty",
+        "input_voltage_check": "normal",
+        "jumper_link_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "service-agent check; no control-board contract in v1, so this row fails as unmappable at run time",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-14",
+      "symptom": "Low weld output.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board component. The main rectifier named in miller-11 is likewise absent.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-15": {
+      "basis": "6-5 p31 remedy 1: 'Have Factory Authorized Service Agent check fan-on-demand circuit.'",
+      "case_id": "miller-04",
+      "cause": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+      "expected_symptom": {
+        "fan": "absent"
+      },
+      "expected_tests": {
+        "fan_circuit_check": "faulty"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Fan-On-Demand Circuit",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "service-agent check; no fan-circuit contract in v1, so this row fails as unmappable at run time",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "faulty",
+        "instance": "Fan-On-Demand Circuit"
+      },
+      "row_id": "miller-15",
+      "symptom": "Fan motor does not run.",
+      "twin_resolution": {
+        "component_id": "entity:fan-on-demand-circuit",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Fan-On-Demand Circuit"
+      }
+    },
+    "miller-17": {
+      "basis": "6-5 p31 remedy 2: 'Change to correct size drive rolls (see Section 6-3).'",
+      "case_id": "miller-05",
+      "cause": "Change to correct size drive rolls (see Section 6-3).",
+      "expected_symptom": {
+        "wire_speed": "erratic"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "drive_roll_check": "wrong_size",
+        "jumper_link_check": "correct",
+        "liner_tip_check": "clear",
+        "panel_settings_check": "correct",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "groove_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "groove_matches",
+        "value": false
+      },
+      "row_id": "miller-17",
+      "symptom": "Low, high, or erratic wire speed.",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-18": {
+      "basis": "6-5 p31 remedy 3: 'Readjust drive roll pressure (see Section 4-14).'",
+      "case_id": "miller-05",
+      "cause": "Readjust drive roll pressure (see Section 4-14).",
+      "expected_symptom": {
+        "wire_speed": "erratic"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "drive_roll_check": "correct",
+        "jumper_link_check": "correct",
+        "liner_tip_check": "clear",
+        "panel_settings_check": "correct",
+        "tension_check": "low"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "two-direction cause (pressure too low or too high); low is recorded as the representative direction, as in the OMNIPRO vocabulary",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "tension",
+        "value": "low"
+      },
+      "row_id": "miller-18",
+      "symptom": "Low, high, or erratic wire speed.",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-19": {
+      "basis": "6-5 p31 remedy 4: 'Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner's Manual).'",
+      "case_id": "miller-05",
+      "cause": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner\u2019s Manual).",
+      "expected_symptom": {
+        "wire_speed": "erratic"
+      },
+      "expected_tests": {
+        "board_check": "ok",
+        "drive_roll_check": "correct",
+        "jumper_link_check": "correct",
+        "liner_tip_check": "clogged",
+        "panel_settings_check": "correct",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gun Liner",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "clogged"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "one remedy covering three parts (inlet guide, contact tip, liner); the liner direction is recorded, the other two are not separately modelled",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": {
+        "fault_state": "clogged",
+        "instance": "Gun Liner"
+      },
+      "row_id": "miller-19",
+      "symptom": "Low, high, or erratic wire speed.",
+      "twin_resolution": {
+        "component_id": "entity:gun-liner",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "gun liner"
+      }
+    },
+    "miller-21": {
+      "basis": "6-5 p31 remedy 6: 'Have Factory Authorized Service Agent check main control board.'",
+      "case_id": "miller-05",
+      "cause": "Have Factory Authorized Service Agent check main control board.",
+      "expected_symptom": {
+        "wire_speed": "erratic"
+      },
+      "expected_tests": {
+        "board_check": "faulty",
+        "drive_roll_check": "correct",
+        "jumper_link_check": "correct",
+        "liner_tip_check": "clear",
+        "panel_settings_check": "correct",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "cause_from_remedy: the cause is implied by the remedy, not stated",
+        "service-agent check; no control-board contract in v1, so this row fails as unmappable at run time",
+        "cause_from_remedy: section 6-5 has no cause column; the row key is the remedy text verbatim"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-21",
+      "symptom": "Low, high, or erratic wire speed.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board component. The main rectifier named in miller-11 is likewise absent.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-26": {
+      "basis": "8-8 p41: 'Insufficient shielding gas at welding arc.'",
+      "case_id": "miller-06",
+      "cause": "Insufficient shielding gas at welding arc.",
+      "expected_symptom": {
+        "gas_flow@gun": "low",
+        "weld_quality": "spatter"
+      },
+      "expected_tests": {
+        "gas_flow_check": "low",
+        "stickout_check": "ok",
+        "voltage_setting_check": "correct",
+        "wire_clean_check": "clean",
+        "wire_feed_speed_check": "correct",
+        "workpiece_clean_check": "clean"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "MIG Gun",
+        "parameter": "gas_flow",
+        "value": "low"
+      },
+      "row_id": "miller-26",
+      "symptom": "Excessive Spatter",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    },
+    "miller-28": {
+      "basis": "8-9 p41: 'Insufficient shielding gas at welding arc.' Corrective actions include raising gas flow, removing spatter from the nozzle, checking hoses for leaks, nozzle distance and holding the gun at the end of the weld.",
+      "case_id": "miller-07",
+      "cause": "Insufficient shielding gas at welding arc.",
+      "expected_symptom": {
+        "gas_flow@gun": "low",
+        "weld_quality": "porosity"
+      },
+      "expected_tests": {
+        "gas_flow_check": "low",
+        "gas_type_check": "correct",
+        "stickout_check": "ok",
+        "wire_clean_check": "clean",
+        "workpiece_clean_check": "clean"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "MIG Gun",
+        "parameter": "gas_flow",
+        "value": "low"
+      },
+      "row_id": "miller-28",
+      "symptom": "Porosity",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    },
+    "miller-44": {
+      "basis": "8-17 p44: 'Too little pressure on wire feed rolls.' Motor operates is the symptom premise, so motor_motion stays normal.",
+      "case_id": "miller-14",
+      "cause": "Too little pressure on wire feed rolls.",
+      "expected_symptom": {
+        "motor_motion": "normal",
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "drive_roll_check": "correct",
+        "gun_restriction_check": "clear",
+        "spool_brake_check": "ok",
+        "tension_check": "low"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [
+        "print_artifact_repaired: doubled-letter overprint in the Problem cell repaired ('Wire feed motor operates, but wwiirree ddooeess nnoott ffeeeedd..' -> 'Wire feed motor operates, but wire does not feed.')"
+      ],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "tension",
+        "value": "low"
+      },
+      "row_id": "miller-44",
+      "symptom": "Wire feed motor operates, but wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-45": {
+      "basis": "8-17 p44: 'Incorrect wire feed rolls.'",
+      "case_id": "miller-14",
+      "cause": "Incorrect wire feed rolls.",
+      "expected_symptom": {
+        "motor_motion": "normal",
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "drive_roll_check": "wrong_size",
+        "gun_restriction_check": "clear",
+        "spool_brake_check": "ok",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "groove_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "groove_matches",
+        "value": false
+      },
+      "row_id": "miller-45",
+      "symptom": "Wire feed motor operates, but wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-46": {
+      "basis": "8-17 p44: 'Wire spool brake pressure too high.'",
+      "case_id": "miller-14",
+      "cause": "Wire spool brake pressure too high.",
+      "expected_symptom": {
+        "motor_motion": "normal",
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "drive_roll_check": "correct",
+        "gun_restriction_check": "clear",
+        "spool_brake_check": "too_high",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Spool",
+        "field": "brake_pressure",
+        "kind": "parameter",
+        "value": "high"
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "Wire Spool",
+        "parameter": "brake_pressure",
+        "value": "high"
+      },
+      "row_id": "miller-46",
+      "symptom": "Wire feed motor operates, but wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:wire-spool",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Spool"
+      }
+    },
+    "miller-47": {
+      "basis": "8-17 p44: 'Restriction in the gun and/or assembly.' The feeder still feeds, so wire_out@feeder stays normal and the wire is absent only at the tip \u2014 the port-qualified observable that separates this cause from the roll/spool causes (OMNIPRO case-1 cause-c pattern).",
+      "case_id": "miller-14",
+      "cause": "Restriction in the gun and/or assembly.",
+      "expected_symptom": {
+        "motor_motion": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "drive_roll_check": "correct",
+        "gun_restriction_check": "restricted",
+        "spool_brake_check": "ok",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "restricted"
+      },
+      "flags": [],
+      "registry_injection": {
+        "fault_state": "restricted",
+        "instance": "MIG Gun"
+      },
+      "row_id": "miller-47",
+      "symptom": "Wire feed motor operates, but wire does not feed.",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    },
+    "miller-48": {
+      "basis": "8-17 p44: 'Too much pressure on wire feed rolls.'",
+      "case_id": "miller-15",
+      "cause": "Too much pressure on wire feed rolls.",
+      "expected_symptom": {
+        "wire_out@feeder": "high",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "connector_seated_check": "yes",
+        "liner_check": "clear",
+        "liner_tip_size_check": "correct",
+        "tension_check": "high"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "high"
+      },
+      "flags": [
+        "inference: the feeder output value (high) is the bird's-nest precursor \u2014 excess pressure drives wire faster than the tip passes it, so it piles up at the feeder (OMNIPRO case-3 pattern)",
+        "print_artifact_repaired: doubled-letter overprint in the Problem cell repaired ('Wire curling up in front of the wwiirree ffeeeedd rroollllss ((bbiirrdd nneessttiinngg))..' -> 'Wire curling up in front of the wire feed rolls (bird nesting).')"
+      ],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "tension",
+        "value": "high"
+      },
+      "row_id": "miller-48",
+      "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-49": {
+      "basis": "8-17 p44: 'Incorrect cable liner or gun contact tip size.'",
+      "case_id": "miller-15",
+      "cause": "Incorrect cable liner or gun contact tip size.",
+      "expected_symptom": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "connector_seated_check": "yes",
+        "liner_check": "wrong_size",
+        "liner_tip_size_check": "wrong_size",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Cable Liner",
+        "field": "size_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "flags": [
+        "two parts in one cause (liner or tip size); the liner direction is recorded, the tip direction would read the same size check"
+      ],
+      "registry_injection": {
+        "instance": "Cable Liner",
+        "parameter": "size_matches",
+        "value": false
+      },
+      "row_id": "miller-49",
+      "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+      "twin_resolution": {
+        "component_id": "entity:cable-liner",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "cable liner"
+      }
+    },
+    "miller-50": {
+      "basis": "8-17 p44: 'Gun end not inserted into drive housing properly.'",
+      "case_id": "miller-15",
+      "cause": "Gun end not inserted into drive housing properly.",
+      "expected_symptom": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "connector_seated_check": "no",
+        "liner_check": "clear",
+        "liner_tip_size_check": "correct",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "connector_seated",
+        "kind": "parameter",
+        "value": false
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "MIG Gun",
+        "parameter": "connector_seated",
+        "value": false
+      },
+      "row_id": "miller-50",
+      "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    },
+    "miller-51": {
+      "basis": "8-17 p44: 'Dirty or damaged (kinked) liner.'",
+      "case_id": "miller-15",
+      "cause": "Dirty or damaged (kinked) liner.",
+      "expected_symptom": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent"
+      },
+      "expected_tests": {
+        "connector_seated_check": "yes",
+        "liner_check": "damaged",
+        "liner_tip_size_check": "correct",
+        "tension_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gun Liner",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "damaged"
+      },
+      "flags": [
+        "two directions in one cause (dirty or damaged); damaged is recorded, dirty would read liner clogged"
+      ],
+      "registry_injection": {
+        "fault_state": "damaged",
+        "instance": "Gun Liner"
+      },
+      "row_id": "miller-51",
+      "symptom": "Wire curling up in front of the wire feed rolls (bird nesting).",
+      "twin_resolution": {
+        "component_id": "entity:gun-liner",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "gun liner"
+      }
+    },
+    "miller-52": {
+      "basis": "8-17 p44: 'Gas cylinder empty.'",
+      "case_id": "miller-16",
+      "cause": "Gas cylinder empty.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "empty",
+        "gas_line_check": "clear",
+        "gas_valve_check": "open",
+        "input_voltage_check": "normal",
+        "nozzle_check": "clear",
+        "solenoid_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gas Cylinder",
+        "field": "level",
+        "kind": "parameter",
+        "value": "empty"
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "Gas Cylinder",
+        "parameter": "level",
+        "value": "empty"
+      },
+      "row_id": "miller-52",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": "entity:gas-cylinder",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "gas cylinder"
+      }
+    },
+    "miller-53": {
+      "basis": "8-17 p44: 'Gas nozzle plugged.'",
+      "case_id": "miller-16",
+      "cause": "Gas nozzle plugged.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "ok",
+        "gas_line_check": "clear",
+        "gas_valve_check": "open",
+        "input_voltage_check": "normal",
+        "nozzle_check": "plugged",
+        "solenoid_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gas Nozzle",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "plugged"
+      },
+      "flags": [],
+      "registry_injection": {
+        "fault_state": "plugged",
+        "instance": "Gas Nozzle"
+      },
+      "row_id": "miller-53",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": "entity:gas-nozzle",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "gas nozzle"
+      }
+    },
+    "miller-55": {
+      "basis": "8-17 p44: 'Restriction in gas line.'",
+      "case_id": "miller-16",
+      "cause": "Restriction in gas line.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "ok",
+        "gas_line_check": "restricted",
+        "gas_valve_check": "open",
+        "input_voltage_check": "normal",
+        "nozzle_check": "clear",
+        "solenoid_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gas Hose",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "restricted"
+      },
+      "flags": [],
+      "registry_injection": null,
+      "row_id": "miller-55",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. The twin has only 'hoses' (plural, generic); 8-17 p44 names the gas hose between flowmeter and wire feeder and the gas hose in the gun and cable assembly.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-56": {
+      "basis": "8-17 p44: 'Loose or broken wires to gas solenoid.'",
+      "case_id": "miller-16",
+      "cause": "Loose or broken wires to gas solenoid.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "ok",
+        "gas_line_check": "clear",
+        "gas_valve_check": "open",
+        "input_voltage_check": "normal",
+        "nozzle_check": "clear",
+        "solenoid_check": "faulty"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gas Solenoid Valve",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "wiring_fault"
+      },
+      "flags": [
+        "indistinguishable from miller-57 on the modelled tests: both read solenoid faulty; they differ only in the fault injected (wiring vs valve) \u2014 recorded honestly, as in the OMNIPRO vocabulary case-6 note"
+      ],
+      "registry_injection": {
+        "fault_state": "wiring_fault",
+        "instance": "Gas Solenoid Valve"
+      },
+      "row_id": "miller-56",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": "entity:gas-solenoid-valve",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Gas Solenoid Valve"
+      }
+    },
+    "miller-57": {
+      "basis": "8-17 p44: 'Gas solenoid valve not operating.'",
+      "case_id": "miller-16",
+      "cause": "Gas solenoid valve not operating.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "ok",
+        "gas_line_check": "clear",
+        "gas_valve_check": "open",
+        "input_voltage_check": "normal",
+        "nozzle_check": "clear",
+        "solenoid_check": "faulty"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Gas Solenoid Valve",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "flags": [
+        "indistinguishable from miller-56 on the modelled tests: both read solenoid faulty; they differ only in the fault injected (wiring vs valve)"
+      ],
+      "registry_injection": {
+        "fault_state": "faulty",
+        "instance": "Gas Solenoid Valve"
+      },
+      "row_id": "miller-57",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": "entity:gas-solenoid-valve",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Gas Solenoid Valve"
+      }
+    },
+    "miller-58": {
+      "basis": "8-17 p44: 'Incorrect primary voltage connected to welding power source.'",
+      "case_id": "miller-16",
+      "cause": "Incorrect primary voltage connected to welding power source.",
+      "expected_symptom": {
+        "gas_flow@gun": "absent",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "bottle_level_check": "ok",
+        "gas_line_check": "clear",
+        "gas_valve_check": "open",
+        "input_voltage_check": "wrong",
+        "nozzle_check": "clear",
+        "solenoid_check": "ok"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Input Power",
+        "field": "input_voltage",
+        "kind": "parameter",
+        "value": "wrong"
+      },
+      "flags": [
+        "grouping_as_printed: the table groups this row under 'Wire feeds, but no gas flows.' (its Problem cell is empty); a primary-voltage cause under a no-gas-flow problem is surprising but is what the PDF prints \u2014 see parser flags",
+        "grouping_as_printed: this row's Problem cell is empty, so the table groups it under 'Wire feeds, but no gas flows.'; a primary-voltage cause under a no-gas-flow problem is surprising but is what the PDF prints"
+      ],
+      "registry_injection": null,
+      "row_id": "miller-58",
+      "symptom": "Wire feeds, but no gas flows.",
+      "twin_resolution": {
+        "component_id": null,
+        "oracle_flag_note": "The oracle row already flags this as a service-agent check or unmappable-at-run-time cause; see the row's flags.",
+        "reason": "No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') are different components and are not merged on name alone.",
+        "status": "unmapped_no_component"
+      }
+    },
+    "miller-59": {
+      "basis": "8-17 p45: 'Wire slipping in drive rolls.'",
+      "case_id": "miller-17",
+      "cause": "Wire slipping in drive rolls.",
+      "expected_symptom": {
+        "arc": "unstable",
+        "wire_out@tip": "low"
+      },
+      "expected_tests": {
+        "cable_connection_check": "tight",
+        "gun_condition_check": "ok",
+        "liner_tip_size_check": "correct",
+        "tension_check": "low",
+        "voltage_setting_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "flags": [],
+      "registry_injection": {
+        "instance": "Wire Feed Rolls",
+        "parameter": "tension",
+        "value": "low"
+      },
+      "row_id": "miller-59",
+      "symptom": "Welding arc not stable.",
+      "twin_resolution": {
+        "component_id": "entity:wire-feed-rolls",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "Wire Feed Rolls"
+      }
+    },
+    "miller-60": {
+      "basis": "8-17 p45: 'Wrong size gun liner or contact tip.'",
+      "case_id": "miller-17",
+      "cause": "Wrong size gun liner or contact tip.",
+      "expected_symptom": {
+        "arc": "unstable",
+        "wire_out@tip": "low"
+      },
+      "expected_tests": {
+        "cable_connection_check": "tight",
+        "gun_condition_check": "ok",
+        "liner_tip_size_check": "wrong_size",
+        "tension_check": "ok",
+        "voltage_setting_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "Cable Liner",
+        "field": "size_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "flags": [
+        "two parts in one cause (liner or tip size); the liner direction is recorded, the tip direction would read the same size check"
+      ],
+      "registry_injection": {
+        "instance": "Cable Liner",
+        "parameter": "size_matches",
+        "value": false
+      },
+      "row_id": "miller-60",
+      "symptom": "Welding arc not stable.",
+      "twin_resolution": {
+        "component_id": "entity:cable-liner",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "cable liner"
+      }
+    },
+    "miller-62": {
+      "basis": "8-17 p45: 'Loose connections at the gun weld cable or work cable.'",
+      "case_id": "miller-17",
+      "cause": "Loose connections at the gun weld cable or work cable.",
+      "expected_symptom": {
+        "arc": "unstable",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "cable_connection_check": "loose",
+        "gun_condition_check": "ok",
+        "liner_tip_size_check": "correct",
+        "tension_check": "ok",
+        "voltage_setting_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "loose"
+      },
+      "flags": [
+        "two cables in one cause (gun weld cable or work cable); the gun-cable direction is recorded \u2014 the work-cable direction would read as a ground fault, and this case carries no ground observable"
+      ],
+      "registry_injection": {
+        "fault_state": "loose",
+        "instance": "MIG Gun"
+      },
+      "row_id": "miller-62",
+      "symptom": "Welding arc not stable.",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    },
+    "miller-63": {
+      "basis": "8-17 p45: 'Gun in poor shape or loose connection inside gun.'",
+      "case_id": "miller-17",
+      "cause": "Gun in poor shape or loose connection inside gun.",
+      "expected_symptom": {
+        "arc": "unstable",
+        "wire_out@tip": "normal"
+      },
+      "expected_tests": {
+        "cable_connection_check": "tight",
+        "gun_condition_check": "damaged",
+        "liner_tip_size_check": "correct",
+        "tension_check": "ok",
+        "voltage_setting_check": "correct"
+      },
+      "expressible_against_current_twin": false,
+      "expressible_note": "No transition in this twin has a condition on this component; the only transition (rule:unit-overheat) conditions on entity:unit.overheated. Seed rule needed for this component before the row can score.",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "damaged"
+      },
+      "flags": [
+        "two directions in one cause (poor shape or loose connection inside); damaged is recorded, loose would read gun_condition loose"
+      ],
+      "registry_injection": {
+        "fault_state": "damaged",
+        "instance": "MIG Gun"
+      },
+      "row_id": "miller-63",
+      "symptom": "Welding arc not stable.",
+      "twin_resolution": {
+        "component_id": "entity:mig-gun",
+        "reason": null,
+        "status": "resolves_unique",
+        "twin_name": "MIG Gun"
+      }
+    }
+  },
+  "twin": {
+    "components": 96,
+    "id": "a7a67556-495f-488e-8742-1040b7397229",
+    "only_transition_conditions": {
+      "entity:unit.overheated": true
+    },
+    "transitions": [
+      "rule:unit-overheat"
+    ]
+  },
+  "version": "miller-fault-injections-v1"
+}

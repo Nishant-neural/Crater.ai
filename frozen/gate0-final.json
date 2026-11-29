@@ -1,0 +1,1319 @@
+{
+ "session_id": "9b58f871-72f7-4698-b889-839fbe9f1760",
+ "product_id": "ccc3bae7-edff-42ce-8366-900d4a6523d5",
+ "revision_id": "3c246c9a-3f0b-4760-9d9b-e5811751c49f",
+ "status": "active",
+ "state": {
+  "symptoms": [
+   "Wire Feed Motor Runs but Wire Does Not Feed Properly"
+  ],
+  "observations": [
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now.",
+   "I don't know \u2014 I cannot check this right now."
+  ],
+  "measurements": [],
+  "hypotheses": [
+   {
+    "cause": "Insufficient wire feed pressure",
+    "rationale": "Manual lists this first for this exact symptom; the motor runs, so power is present and the wire is most likely slipping at the roller because pressure is too low.",
+    "confidence": 0.3,
+    "supporting_evidence_chunk_ids": [
+     "636f0cd1-904e-49f7-a916-7ca909bfac17",
+     "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+    ]
+   },
+   {
+    "cause": "Feed Tensioner is too tight",
+    "rationale": "Manual lists this for the same symptom; an over-tight tensioner can bind the wire so the motor runs but the wire does not feed.",
+    "confidence": 0.25,
+    "supporting_evidence_chunk_ids": [
+     "636f0cd1-904e-49f7-a916-7ca909bfac17",
+     "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+    ]
+   },
+   {
+    "cause": "Incorrect wire feed roller size",
+    "rationale": "Manual lists this for the same symptom; a roller groove that does not match the wire diameter will not grip the wire.",
+    "confidence": 0.25,
+    "supporting_evidence_chunk_ids": [
+     "636f0cd1-904e-49f7-a916-7ca909bfac17",
+     "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+    ]
+   },
+   {
+    "cause": "Damaged MIG Gun, cable, or liner assembly",
+    "rationale": "Manual lists this for the same symptom; a damaged or kinked liner can jam the wire downstream even though the motor and roller work.",
+    "confidence": 0.2,
+    "supporting_evidence_chunk_ids": [
+     "636f0cd1-904e-49f7-a916-7ca909bfac17",
+     "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb"
+    ]
+   }
+  ],
+  "eliminated_hypotheses": [],
+  "evidence": [
+   {
+    "chunk_id": "636f0cd1-904e-49f7-a916-7ca909bfac17",
+    "content": "[Section: Troubleshooting\u200a\u2013\u200aMIG\u200a/\u200aFlux-Cored Welding | Page kind: troubleshooting]\n| problem | possible causes | likely Solutions |\n| --- | --- | --- |\n| Wire Feed Motor\nRuns but Wire Does\nNot Feed Properly | 1. Insufficient wire feed pressure.\n2. Incorrect wire feed roller size.\n3. Damaged MIG Gun, cable, or liner assembly.\n4. Feed Tensioner is too tight. | 1. Increase wire feed pressure properly.\nFollow step 27 on page 17.\n2. Flip roll to correct size. Follow the Feed\nRoller instructions on page 12.\n3. Have a qualified technician inspect these\nparts and replace as necessary.\n4. Loosen Feed Tensioner so it applies only\nenough pressure to prevent continued\nspinning after the Gun Trigger is released. |\n| Wire Creates a\nBird\u2019s Nest During\nOperation | 1. Excess wire feed pressure.\n2. Incorrect Contact Tip size.\n3. MIG Gun Cable Connector not fully\ninserted into Wire Feed mechanism.\n4. Damaged liner. | 1. Adjust wire feed pressure properly.\nFollow step 27 on page 17.\n2. Replace with the proper tip for wire used.\n3. Insert Gun Cable Connector properly.\nFollow steps 13 and 14 on page 13.\n4. Have a qualified technician inspect\nand repair/replace as necessary. |\n| Wire Stops\nDuring Welding | 1. Gun cable is severely bent and Wire\nFeed mechanism cannot feed wire.\n2. Gun liner is clogged or worn.\n3. Gun liner is too small for\nwelding wire being used.\n4. Wire is tangled on the spool.\n5. Wire is not making contact with Feed Rollers.\n6. Feed Roller is not making enough contact\nwith wire or is crushing flux-cored wire. | 1. Straighten Gun cable.\n2. Check gun liner for obstruction.\nReplace if necessary.\n3. Check that gun liner is correct size for wire.\n4. Check wire for cross winding or tangled spool.\n5. Check Feed Rollers and ensure correct\ngroove for wire diameter is being used.\n6. Check Feed Tensioner and ensure it is set properly. |\n| Welding Arc\nNot Stable | 1. Wire not feeding properly.\n2. Incorrect Contact Tip or liner\nsize or excessive wear.\n3. Incorrect wire feed speed.\n4. Loose MIG Gun cable or ground cable.\n5. Damaged MIG Gun or loose\nconnection within Gun.\n6. Incorrect polarity for process being run.\n7. Gas coverage may be insufficient or too high.\n8. Poor connection with workpiece. | 1. See first Troubleshooting section above.\n2. Replace with the proper tip or\nliner size for wire used.\n3. Adjust wire feed speed to achieve\na more stable arc.\n4. Check to ensure that all connections are tight.\n5. Have a qualified technician inspect\nand repair/replace as necessary.\n6. Ensure polarity is correct for operation:\nDCEP for MIG welding and DCEN for\nFlux-Cored self-shielded welding.\n7. Ensure gas flow rate is set according to\nSettings Chart. Make sure MIG Gun Cable\nConnector is fully inserted into Wire Feed\nmechanism with no O-Rings exposed.\n8. Check the ground clamp connection to\nthe workpiece and machine. Ensure\nthe MIG Gun is properly secured. |\n| Weak Arc Strength | 1. Incorrect line voltage.\n2. Improper gauge or length of cord.\n3. Not enough current. | 1. Check the line voltage and, if insufficient, have\na licensed electrician remedy the situation.\n2. Do not use an extension cord on this Welder.\nUse only one of the supplied power cords for\nthis Welder or an identical replacement cord.\n3. Switch current to proper setting for metal thickness. |",
+    "source_document": "owner-manual.pdf",
+    "page_number": 42
+   },
+   {
+    "chunk_id": "e5b6a293-2721-42ff-85c2-4ddb41fb3bbb",
+    "content": "Problem Possible Causes Likely Solutions 1.\t Insufficient wire feed pressure. 1.\t Increase wire feed pressure properly. Follow step 27 on page 17. 2.\t Flip roll to correct size.  Follow the Feed Roller instructions on page 12. 3.\t Have a qualified technician inspect these parts and replace as necessary. 4.\t Loosen Feed Tensioner so it applies only enough pressure to prevent continued spinning after the Gun Trigger is released. 2.\t Incorrect wire feed roller size. Wire Feed Motor Runs but Wire Does Not Feed Properly 3.\t Damaged MIG Gun, cable, or liner assembly. 4.\t Feed Tensioner is too tight. 1.\t Excess wire feed pressure. 1.\t Adjust wire feed pressure properly. Follow step 27 on page 17. 2.\t Replace with the proper tip for wire used. 3.\t Insert Gun Cable Connector properly. Follow steps 13 and 14 on page 13. 4.\t Have a qualified technician inspect and repair/replace as necessary. 2.\t Incorrect Contact Tip size. 3.\t MIG Gun Cable Connector not fully inserted into Wire Feed mechanism. 4.\t Damaged liner. Wire Creates a Bird\u2019s Nest During Operation 1.\t Gun cable is severely bent and Wire Feed mechanism cannot feed wire. 2.\t Gun liner is clogged or worn. 1.\t Straighten Gun cable. 2.\t Check gun liner for obstruction. Replace if necessary. 3.\t Check that gun liner is correct size for wire. 3.\t Gun liner is too small for welding wire being used. 4.\t Wire is tangled on the spool. 5.\t Wire is not making contact with Feed Rollers. Wire Stops During Welding 4.\t Check wire for cross winding or tangled spool. 5.\t Check Feed Rollers and ensure correct groove for wire diameter is being used. 6.\t Check Feed Tensioner and ensure it is set properly. 6.\t Feed Roller is not making enough contact with wire or is crushing flux-cored wire. 1.\t Wire not feeding properly. 2.\t Incorrect Contact Tip or liner size or excessive wear. 3.\t Incorrect wire feed speed. 1.\t See first Troubleshooting section above. 2.\t Replace with the proper tip or liner size for wire used. 3.\t Adjust wire feed speed to achieve a more stable arc. 4.\t Check to ensure that all connections are tight. 5.\t Have a qualified technician inspect and repair/replace as necessary. 6.\t Ensure polarity is correct for operation: DCEP for MIG welding and DCEN for Flux-Cored self-shielded welding. 7.\t Ensure gas flow rate is set according to Settings Chart.  Make sure MIG Gun Cable Connector is fully inserted into Wire Feed mechanism with no O-Rings exposed. 8.\t Check the ground clamp connection to the workpiece and machine.  Ensure the MIG Gun is properly secured. 4.\t Loose MIG Gun cable or ground cable. 5.\t Damaged MIG Gun or loose connection within Gun. 6.\t Incorrect polarity for process being run. Welding Arc Not Stable 7.\t Gas coverage may be insufficient or too high. 8.\t Poor connection with workpiece. 1.\t Incorrect line voltage. 1.\t Check the line voltage and, if insufficient, have a licensed electrician remedy the situation. 2.\t Do not use an extension cord on this Welder. Use only one of the supplied power cords for this Welder or an identical replacement cord. 3.\t Switch current to proper setting for metal thickness. 2.\t Improper gauge or length of cord. Weak Arc Strength 3.\t Not enough current. Follow all safety precautions whenever diagnosing or servicing the equipment. Problem Possible Causes Likely Solutions 1.\t Tripped thermal protection device. 1.\t If a warning screen appears in the LCD Display window, Welder may have overheated and shut down.  Stop and wait with the Power Switch ON for the Welder to cool.  The Welder automatically returns to service after cooling off.  Reduce duration or frequency of welding periods to help reduce wear on the Welder.  Refer to Duty Cycle (Duration of Use) on page\u00a019. 2.\t Circuit supplies insufficient input voltage or amperage. 2.\t Verify that the circuit is designed to supply the required input voltage and amperage as detailed on the Specifications table.  If a warning screen appears in the LCD Display window, check the input voltage to ensure it is within specified range. Welder Does Not Function When Switched On 3.\t Faulty or improperly connected Trigger. 3.\t Ensure the gun connection is properly seated on machine.  Qualified technician must check and secure/replace Trigger. 4.\t Machine is in low- or over-voltage protection. 4.\t Check input voltage and ensure it falls within the specified range.  If input voltage is correct, press Reset Button on back of machine. 5.\t Machine is in the incorrect mode. 5.\t Ensure the correct process has been selected. 1.\t Unit is not connected to outlet properly. 1.\t Verify the voltage at the outlet and the connection to the outlet. 2.\t Outlet is unpowered. 2.\t Check circuit breaker/GFCI devices; if any are tripped, determine and remedy cause before resetting. LCD Display Does Not Light When Welder is Switched On 3.\t Plug does not have correct rating. 3.\t Make sure installed plug is correct rating. See Specifications on page 7. 4.\t Circuit breaker has tripped due to high input amperage. 4.\t Press Reset Button on back of machine to reset circuit breaker. 5.\t Input Power Cord is not seated properly. 5.\t Ensure the twist lock input Power Cord is fully secured. 1.\t Improper ground connection. 1.\t Make certain that the workpiece is contacted properly by the Ground Clamp and that the workpiece is properly cleaned near the ground clamp and the welding location. 2.\t Improperly sized Contact Tip. 2.\t Verify that Contact Tip is the proper size for welding wire.  If needed, replace Contact Tip with proper size and type. Wire Feeds, but Arc Does Not Ignite 3.\t Excessively worn Contact Tip. 3.\t Check that the hole in the tip is not deformed or enlarged.  If needed, replace Contact Tip with proper size and type. 4.\t Dirty Contact Tip. 4.\t Properly clean Contact Tip. 1.\t Shielding gas bottle is empty. 1.\t Check gas bottle and replenish as necessary. 2.\t Not enough or too much shielding gas. 2.\t Check gas regulator to ensure proper flow. 3.\t Dirty workpiece. 3.\t Clean workpiece down to bare metal.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 42
+   },
+   {
+    "chunk_id": "ccabbc96-59cd-419c-810e-5f81e1a7b843",
+    "content": "Wingnut 1-2 lb Wire Spool Spacer Spool Spindle 4.\t Place the new Wire Spool over the Spool Spindle and against the Spool Brake Pad as illustrated. To prevent wire feed problems, set the Spool so that it will unwind clockwise. Spool Brake Pad Welder Wall 5.\t Replace the Spacer over the Spool Spindle and secure Spool in place with the Wingnut. 1-2 lb Spool Loading Notice: If Wire Spool can spin freely, Wingnut is too loose.  This will cause the welding wire to unravel and unspool which can cause tangling and feeding problems. Spool Knob 6.\t 10-12 Pound Wire Spool Installation: Remove the Wingnut and Spacer.  If replacing a Spool, remove the old Spool and all remaining wire from the liners. Wingnut Spacer 7.\t Place the Spool Adapter over the Spool Spindle and against the Spool Brake Pad as illustrated. 10-12 lb Wire Spool Spool Spindle 10-12 lb Spool Adapter Spool Brake Pad 8.\t Place the new Wire Spool over the Adapter and line\u00a0up pin on Adapter with hole in Spool. To prevent wire feed problems, set the Spool so that it will unwind clockwise. Welder Wall 10-12 lb Spool Loading 9.\t Replace the Spacer over the Spool Spindle and secure Spool in place with the Wingnut. Notice: If Wire Spool can spin freely, Wingnut is too loose.  This will cause the welding wire to unravel and unspool which can cause tangling and feeding problems. must unwind in this direction 10.\tScrew the Spool Knob into the Spool Adapter. Feed Tensioner Idler Arm 11.\t Turn the Feed Tensioner knob counterclockwise to loosen it enough to pull it down to remove tension. The spring-loaded Idler Arm will move up as shown. Feed Roller Knob 12.\tFeed Roller Instructions: Check that the Feed Roller is correct for the type of wire being used (solid core or flux- cored) and that it is turned to properly match the wire size marked on the Wire Spool: A a.\t Unscrew the Feed Roller Knob Solid Core counterclockwise. V-Groove Feed Roller 0.030\u2009/\u20090.035 groove 0.025 groove B b.\t Remove the Feed Roller Knob to expose the Feed Roller. 0.030\u2009/\u20090.035 groove 0.045 groove C Flux-Cored Knurled Groove c.\t Flip or replace the Feed Roller as needed and confirm that it is the correct Roller for the type of wire being used and that the number showing is the same as the wire diameter on the Spool. D d.\t Screw the Feed Roller Knob back into place to secure the Feed Roller. Wire Feed Mechanism 13.\tLoosen the Knob on the Wire Feed mechanism, then insert the Gun Cable Connector through the hole on the Welder front and into the socket on the Wire Feed. Gun Cable Connector Knob 14.\tEnsure that the Gun Cable Connector is fully inserted into the socket on the Wire Feed mechanism as shown, then tighten the Knob securely. If Connector is not fully inserted, the gas connection will leak, preventing shielding gas from reaching the welding arc. Incorrect\u200a\u2013\u200aConnector not fully inserted Incorrect\u200a\u2013\u200aConnector not fully inserted NOTICE: To prevent damage, do not overtighten the Knob. Feed Control Cable 15.\tInsert the Wire Feed Control Cable through the hole on the Welder front and connect it to the Wire Feed Control Socket inside the machine, then tighten the lock ring on the Cable plug.  Note that the plug on the Cable fits into the Socket in one specific orientation only. Correct\u200a\u2013\u200aConnector fully inserted Correct\u200a\u2013\u200aConnector fully inserted DCEN Flux-Cored (Gasless) Polarity Setup Wire Feed Power Cable in Negative Socket 16.\tDCEN Direct\u00a0Current\u00a0Electrode Negative Wire Setup for Flux-Cored (gasless) welding: Plug Ground Clamp Cable into Positive\u00a0(+) Socket.  Plug Wire Feed Power Cable into Negative\u00a0(\u2013) Socket.  Twist cables clockwise all the way to lock in place. Ground Clamp Cable in Positive Socket DCEP Solid Core (Gas Shielded) Polarity Setup 17.\tDCEP Direct\u00a0Current\u00a0Electrode Positive Wire Setup for Solid Core (gas shielded) welding: Ground Clamp Cable in Negative Socket a.\t Plug Ground Clamp Cable into Negative\u00a0(\u2013) Socket.  Plug Wire Feed Power Cable into Positive\u00a0(+) Socket.  Twist cables clockwise all the way to lock in place. b.\t Determine which type of shielding gas would be appropriate for the welding you will do.  Refer to the Settings Chart on the inside of the Welder door. Wire Feed Power Cable in Positive Socket c.\t With assistance, set the cylinder (not included) onto a cabinet or cart near the Welder and secure the cylinder in place with two straps (not included) to prevent tipping. c d.\t Remove the cylinder\u2019s cap.  Stand to the Briefly open valve side of the valve opening, then open the valve briefly to blow dust and dirt from the valve opening.  Close the cylinder valve. d to clean, then close valve. e.\t Locate the Regulator (included) and\u00a0close its valve until it is loose, then thread Regulator onto cylinder and wrench-tighten connection. Note: When using C100 shielding gas, connect the enclosed CGA 580/320 adapter to the inlet connection of the Regulator and wrench-tighten.  Thread the adapter onto the gas cylinder and wrench-tighten. f e f.\t Attach the Gas Hose (included) to the Regulator\u2019s outlet and the Welder\u2019s gas\u00a0inlet.  Wrench- tighten both connections. Date: Vulcan OMNIPRO 220 Conforms to ANSI/IEC Std. 60974-1 57812    25d 264149 UPC 193175422590 30A/15.5V to 220A/25V X 25% 60% 100% I2 200A 130A 115A U0\u200a=\u200a86V U2 24V 20.5V 19.75V 10A/20.4V to 175A/27V Power Input X 25% 60% 100% I2 175A 115A 100A U0\u200a=\u200a86V U2 27V 24.6V 24V 10A/10.4V to 175A/17V X 30% 60% 100% I2 175A 125A 105A U0\u200a=\u200a86V U2 17V 15V 14.2V I1eff = 12.8A 11.9A 8.5A I1max = 25.5A 23.7A 15.6A 1~50/60Hz U1 = 240V 30A/15.5V to 140A/21V X 40% 60% 100% I2 100A 85A 75A U0\u200a=\u200a86V U2 19V 18.25V 17.75V 10A/20.4V to 80A/23.2V X 40% 60% 100% I2 80A 70A 60A U0\u200a=\u200a86V U2 23.2V 22.8V 22.4V 10A/10.4V to 125A/15V X 40% 60% 100% I2 125A 105A 90A U0\u200a=\u200a86V Reset U2 15V 14.2V 13.6V I1eff = 13.1A 12.3A 13A I1max = 20.8A 19.5A 20.6A 1~50/60Hz U1 = 120V Gas Inlet IP21S S 1 f1 f2 IMPORTANT Securely hold onto the end of the welding wire and keep tension on it during the following steps. If this is not done, the welding wire will unravel and unspool which can cause tangling and feeding problems.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 10
+   },
+   {
+    "chunk_id": "ef858d50-74e0-4cf2-9b7e-df64cd901d94",
+    "content": "23.7A 15.6A 1~50/60Hz U1 = 240V 30A/15.5V to 140A/21V X 40% 60% 100% I2 100A 85A 75A U0\u200a=\u200a86V U2 19V 18.25V 17.75V 10A/20.4V to 80A/23.2V X 40% 60% 100% I2 80A 70A 60A U0\u200a=\u200a86V U2 23.2V 22.8V 22.4V 10A/10.4V to 125A/15V X 40% 60% 100% I2 125A 105A 90A U0\u200a=\u200a86V Reset U2 15V 14.2V 13.6V I1eff = 13.1A 12.3A 13A I1max = 20.8A 19.5A 20.6A 1~50/60Hz U1 = 120V Gas Inlet IP21S S 1 f1 f2 IMPORTANT Securely hold onto the end of the welding wire and keep tension on it during the following steps. If this is not done, the welding wire will unravel and unspool which can cause tangling and feeding problems. HOLD WIRE Feed Guide SECURELY 18.\tCut off all bent and crimped wire. The\u00a0cut\u00a0end must\u00a0have no burrs or sharp edges; cut again if needed. Welding 19.\tKeep tension on the wire and guide at least 12\u00a0inches of wire into the Wire Inlet Liner and Feed Guide. Spool Spool Wire Inlet Liner Idler Arm Feed Tensioner 20.\tMake sure the welding wire is resting in the groove of the Feed Roller, then push the wire Idler\u00a0Arm down, and swing the Feed Tensioner up\u00a0to latch it across the tip of the\u00a0arm. After the wire is held by the\u00a0Tensioner, you may release it. Note: The tension should be 3\u200a\u2013\u200a5 for solid wire and 2\u200a\u2013\u200a3 for flux-cored wire.  Too much force on flux-cored wire will crush it and may cause feeding issues. MIG Gun 21.\tPull the Nozzle to remove it. 22.\tUnscrew the Contact Tip counterclockwise and remove. Nozzle Contact Tip 23.\tLay the MIG Gun Cable out in a straight line so that the welding wire moves through it easily.  Leave the cover open, so that the feed mechanism can be observed. IMPORTANT Stainless steel wire is less flexible than other welding wire.  Therefore, it is more difficult to feed through the liner and gun. It\u00a0is\u00a0especially important to keep the gun cable straight while feeding stainless steel wire. DANGER PARTS MAY BE AT WELDING VOLTAGE TO PREVENT ELECTRIC SHOCK AND DEATH: 1.\t Keep hands away from Wire Feed mechanism. 2.\t Close door before plugging in, unless using Cold Wire Feed to feed wire through to gun. 3.\t Do not touch Trigger while feeding wire through to gun. UPC 193175422590 Power Date: Vulcan OMNIPRO 220 Conforms to ANSI/IEC Std. 60974-1 57812    25d 264149 30A/15.5V to 220A/25V Input X 25% 60% 100% I2 200A 130A 115A U0\u200a=\u200a86V 24.\tPlug either 120\u200aVAC or 240\u200aVAC Power Cord into Power Input Socket. U2 24V 20.5V 19.75V 10A/20.4V to 175A/27V Power Input X 25% 60% 100% I2 175A 115A 100A U0\u200a=\u200a86V U2 27V 24.6V 24V 10A/10.4V to 175A/17V X 30% 60% 100% I2 175A 125A 105A U0\u200a=\u200a86V U2 17V 15V 14.2V I1max = 25.5A 23.7A 15.6A I1eff = 12.8A 11.9A 8.5A 1~50/60Hz U1 = 240V 30A/15.5V to 140A/21V X 40% 60% 100% I2 100A 85A 75A U0\u200a=\u200a86V U2 19V 18.25V 17.75V 10A/20.4V to 80A/23.2V X 40% 60% 100% I2 80A 70A 60A U0\u200a=\u200a86V U2 23.2V 22.8V 22.4V 10A/10.4V to 125A/15V X 40% 60% 100% I2 125A 105A 90A U0\u200a=\u200a86V Reset U2 15V 14.2V 13.6V I1max = 20.8A 19.5A 20.6A I1eff = 13.1A 12.3A 1~50/60Hz U1 = 120V Gas Inlet Note: Plug will only fit one way. 13A IP21S S 1 f1 f2 Power Switch 25.\tDo not touch the Gun\u2019s Trigger.  Plug the Power Cord into a properly grounded, GFCI protected 120\u200aVAC (20 amp rated) or 240\u200aVAC receptacle that matches the plug and turn the Power Switch ON. The circuit must be equipped with delayed action-type circuit breaker or fuses. 26.\tPoint the Gun away from all objects.  Press and hold the Cold Wire Feed Switch until the wire feeds through two inches. Cold Wire Feed Switch MIG Gun 2\" The wire liner may come out with the welding wire.  This is normal, just push the\u00a0wire liner back into the Gun. Welding If the wire does not feed properly and the Spool is stationary, turn OFF and unplug the Welder and slightly tighten the Feed Tensioner clockwise before retrying. 27.\tTo check the wire\u2019s drive tension, press and hold Trigger to feed the wire against a piece of wood from\u00a02\u00a0to 3 inches\u00a0away. Note:  After pressing Trigger, wire will stop feeding after 3 seconds if there is no arc. Check tension for less than 3 seconds. If\u00a0the wire stops instead of bending, unplug the Welder, slightly tighten the Feed\u00a0Tensioner clockwise, and try again.  If the wire bends from the feed pressure, then the tension is set properly.  Before proceeding, turn OFF the Power Switch and unplug the Power Cord from its electrical outlet. Incrementally increase tension until wire bends. 2\u20133\" 28.\tTurn OFF the Power Switch and unplug the Power Cord from its electrical outlet. 29.\tClose the Door.  Make sure Door is securely latched. MIG Gun 30.\tSelect a Contact Tip that is compatible with the welding wire used.  Slide the Contact Tip over the wire and thread it clockwise into the MIG\u00a0Gun.  Tighten\u00a0the\u00a0Contact\u00a0Tip. Nozzle Contact Tip 31.\tReplace the Nozzle and cut the wire off at 1/2\" from tip (1/2\" stickout). Optional Spool Gun Setup 1.\t To set up optional Spool Gun (sold separately), plug Ground Clamp Cable into Negative\u00a0(\u2013) Socket.  Plug Wire Feed Power Cable into Positive\u00a0(+) Socket.  Twist cables clockwise all the way to lock in place. 2.\t Loosen the Knob on the Wire Feed mechanism, then insert the Spool Gun Cable Connector through the hole on the Welder front and into the socket on the Wire Feed. Spool Gun Cable Connector Spool Gun Wire Feed Wire Feed 3.\t Ensure Cable Connector is fully inserted and tighten the Knob securely.  If Connector is not fully inserted, the gas connection will leak, preventing shielding gas from reaching the welding arc. Control Control Cable Cable NOTICE: To prevent damage, do not overtighten the Knob. Spool Gun Spool Gun Gas Outlet Gas Outlet 4.\t Insert the Wire Feed Control Cable through hole on Welder front and connect to the Wire Feed Control Socket inside the machine, then tighten lock ring on the Cable plug.  Note that the plug on the Cable fits into the Socket in one specific orientation only. Gas Hose Ground Clamp Cable Wire Feed Power Cable in Positive Socket in Negative 5.\t Connect Gas Hose on Spool Gun Cable Connector to Spool Gun Gas Outlet on front of\u00a0Welder.  Refer to paragraph 17 on page 14 for further shielding gas setup information. Socket 6.\t Refer to Spool Gun manual for operational information.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 15
+   },
+   {
+    "chunk_id": "f535d94e-5703-4487-8133-fcd60a8349bd",
+    "content": "Be sure to securely hold wire as it is being respooled because the end of wire has a tendency to quickly unravel once it clears the wire feeder. 12.\tMIG ONLY: Close shielding gas cylinder valve securely.  Remove Regulator and replace cap.  Disconnect Gas Hose from Welder.  Store and secure gas cylinder. TIG\u200a/\u200aStick Welding Read the ENTIRE IMPORTANT SAFETY INFORMATION section at the beginning of this manual including all text under subheadings therein before set up or use of this product. TO PREVENT SERIOUS INJURY FROM ACCIDENTAL OPERATION: Turn the Power Switch off and unplug the Welder before setup. Note: Remove the protective foam and cardboard from the Welder before setup.  Place the Welder on a level surface that can bear its weight near the work area.  Leave space around the Welder for proper air flow. TIG Setup Connect Cables Foot Pedal Socket (inside Welder) Foot Pedal (sold separately) Foot Pedal Cable TIG Torch TIG Torch Cable in Cable in Negative Negative Shielding Gas Hose Socket Socket Ground Clamp Cable in Positive Socket Ground TIG Torch (sold separately) Clamp 1.\t Plug Ground Clamp Cable into Positive Socket. Twist clockwise all the way to lock in place. 3.\t Insert the Foot Pedal Cable (Foot Pedal sold separately) through hole on Welder front and connect to the Foot Pedal Socket inside the machine.  Secure by turning collar clockwise until tight. 2.\t Plug TIG Torch Cable (TIG Torch sold separately) into Negative Socket.  Twist clockwise all the way to lock in place. 4.\t For connecting Shielding Gas Hose, refer to Connect Shielding Gas section on next page. Connect Shielding Gas 1 1.\t With assistance, place an 100%\u00a0Argon\u00a0cylinder (not\u00a0included) onto a cabinet or cart near the Welder and secure the cylinder in place with two straps (not included) to prevent tipping. Briefly open valve 2 to clean, then close 2.\t Remove the cylinder\u2019s cap.  Stand to the side of the valve opening, then open the valve briefly to blow dust and dirt from the valve opening.  Close the cylinder valve. valve. 3.\t Locate the Regulator (included) and\u00a0close its valve until it is loose, then thread Regulator onto cylinder and wrench-tighten connection. 4 3 4.\t Connect Shielding Gas Hose on TIG Torch Cable Connector to the Regulator\u2019s Outlet and wrench-tighten connection. Connect Power Cord UPC 193175422590 Power Plug either 120\u200aVAC or 240\u200aVAC Power Cord into Power Input Socket. Date: Vulcan OMNIPRO 220 Conforms to ANSI/IEC Std. 60974-1 57812    25d 264149 30A/15.5V to 220A/25V X 25% 60% 100% Input I2 200A 130A 115A U0\u200a=\u200a86V U2 24V 20.5V 19.75V 10A/20.4V to 175A/27V Power Input X 25% 60% 100% I2 175A 115A 100A U0\u200a=\u200a86V U2 27V 24.6V 24V 10A/10.4V to 175A/17V X 30% 60% 100% I2 175A 125A 105A U0\u200a=\u200a86V U2 17V 15V 14.2V I1max = 25.5A 23.7A 15.6A I1eff = 12.8A 11.9A 8.5A 1~50/60Hz U1 = 240V 30A/15.5V to 140A/21V X 40% 60% 100% Note: Plug will only fit one way. I2 100A 85A 75A U0\u200a=\u200a86V U2 19V 18.25V 17.75V 10A/20.4V to 80A/23.2V X 40% 60% 100% I2 80A 70A 60A U0\u200a=\u200a86V U2 23.2V 22.8V 22.4V 10A/10.4V to 125A/15V X 40% 60% 100% I2 125A 105A 90A U0\u200a=\u200a86V Reset U2 15V 14.2V 13.6V I1max = 20.8A 19.5A 20.6A I1eff = 13.1A 12.3A 1~50/60Hz U1 = 120V Gas Inlet 13A IP21S S 1 f1 f2 WARNING!  TO PREVENT SERIOUS INJURY FROM\u00a0ACCIDENTAL\u00a0OPERATION: Do not plug cord into wall outlet at this time. Sharpen Tungsten Electrode (sold separately) To avoid Electrode contamination, dedicate a fine grit grinding wheel exclusively to Electrode grinding. WARNING!  TO PREVENT SERIOUS INJURY:  Some Electrodes may have materials added to them that are hazardous to breathe.  Wear a respirator and ANSI- approved Safety goggles when grinding an Electrode. 4.\t Lightly press Electrode tip against the\u00a0surface of the\u00a0grinding wheel at an angle. Rotate Electrode tip until a blunt point is formed. Electrode 1.\t Shut off the welder and wait until Electrode and Torch have cooled enough to handle. Note:  Grinding direction must be parallel to length of Electrode. Grinding Wheel 2.\t Remove Back Cap. Pull Electrode from front of Torch. (Pulling it from rear will damage Collet and create burrs on Electrode). 5.\t The conical portion of the ideal tip will be 2-1/2 times as long as the Electrode diameter. 3.\t If Electrode has dulled or been otherwise contaminated, use pliers or a suitable tool to grip the Electrode above the contaminated section and snap off the end of the Electrode. 6.\t Re-insert Electrode into Collet with tip protruding 1/8\"-1/4\" beyond the Ceramic Nozzle, then re-tighten the Back Cap. Assemble TIG Torch (sold separately) 1.\t Consult Settings Chart, on top of Welder, to determine proper Tungsten\u00a0Electrode size to be used with thickness of material to be welded. 8.\t Lock Electrode in place with Back Cap. Electrode should protrude 1/8\" to 1/4\" beyond the Ceramic Nozzle. 2.\t Match Collet and Collet Body sizes to Tungsten Electrode size. Back Cap 3.\t Thread Collet Body into the front of the Torch. 4.\t Make sure Ceramic Nozzle size is appropriate for application. Collet Insert tungsten Electrode\u00a0here. 5.\t Thread Ceramic Nozzle onto Collet Body. 6.\t Insert Collet into back of Torch and into Collet Body. Collet Body 7.\t Insert Tungsten Electrode into Collet on front of Torch. Ceramic Nozzle Stick Setup Connect Cables Ground Clamp Cable in Negative Socket Ground Clamp Electrode Holder Cable in Positive Socket Electrode Holder 1.\t Plug Ground Clamp Cable into Negative Socket. Twist clockwise all the way to lock in place. 2.\t Plug Electrode Holder Cable into Positive Socket. Twist clockwise all the way to lock in place. Connect Power Cord UPC 193175422590 Power Plug either 120\u200aVAC or 240\u200aVAC Power Cord into Power Input Socket. Date: Vulcan OMNIPRO 220 Conforms to ANSI/IEC Std. 60974-1 57812    25d 264149 30A/15.5V to 220A/25V X 25% 60% 100% Input I2 200A 130A 115A U0\u200a=\u200a86V U2 24V 20.5V 19.75V 10A/20.4V to 175A/27V Power Input X 25% 60% 100% I2 175A 115A 100A U0\u200a=\u200a86V U2 27V 24.6V 24V 10A/10.4V to 175A/17V X 30% 60% 100% I2 175A 125A 105A U0\u200a=\u200a86V U2 17V 15V 14.2V I1max = 25.5A 23.7A 15.6A I1eff = 12.8A 11.9A 8.5A 1~50/60Hz U1 = 240V 30A/15.5V to 140A/21V X 40% 60% 100% Note: Plug will only fit one way. I2 100A 85A 75A U0\u200a=\u200a86V U2 19V 18.25V 17.75V 10A/20.4V to 80A/23.2V X 40% 60% 100% I2 80A 70A 60A U0\u200a=\u200a86V U2 23.2V 22.8V 22.4V 10A/10.4V to 125A/15V X 40% 60% 100% I2 125A 105A 90A U0\u200a=\u200a86V Reset U2 15V 14.2V 13.6V I1eff = 13.1A 12.3A I1max = 20.8A 19.5A 20.6A 1~50/60Hz U1 = 120V Gas Inlet 13A IP21S S 1 f1 f2 WARNING!  TO PREVENT SERIOUS INJURY FROM\u00a0ACCIDENTAL\u00a0OPERATION: Do not plug cord into wall outlet at this time.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 24
+   },
+   {
+    "chunk_id": "a454479e-5b76-4cf9-b484-f123d6bf8f93",
+    "content": "If needed, replace Contact Tip with proper size and type. Wire Feeds, but Arc Does Not Ignite 3.\t Excessively worn Contact Tip. 3.\t Check that the hole in the tip is not deformed or enlarged.  If needed, replace Contact Tip with proper size and type. 4.\t Dirty Contact Tip. 4.\t Properly clean Contact Tip. 1.\t Shielding gas bottle is empty. 1.\t Check gas bottle and replenish as necessary. 2.\t Not enough or too much shielding gas. 2.\t Check gas regulator to ensure proper flow. 3.\t Dirty workpiece. 3.\t Clean workpiece down to bare metal. 4.\t Gun is being used too far away from workpiece. 4.\t Check CTWD (contact tip to work distance) for the proper procedure. Porosity in the Weld Metal 5.\t Polarity is incorrect for the application. 5.\t Check the polarity and ensure it is DCEP for MIG and DCEN for Flux-Cored. 6.\t Dirty welding wire is introducing contamination into the weld. 6.\t Make certain that welding wire is clean and free of rust and residues. Follow all safety precautions whenever diagnosing or servicing the equipment. Troubleshooting\u200a\u2013\u200aTIG\u200a/\u200aStick Welding IMPORTANT! Be CERTAIN to shut off the Welder, disconnect it from power, and discharge the electrode to ground before adjusting, cleaning, or repairing the unit. Problem Possible Causes Likely Solutions Welder Does Not Function When Switched On 1.\t Tripped thermal protection device. 1.\t Reduce duration or frequency of welding periods to help reduce wear on the welder.  Refer to Duty\u00a0Cycle (Duration\u00a0of\u00a0Use) on page\u00a029. 2.\t Faulty or improperly connected Trigger. 2.\t Qualified technician must check and secure/replace Trigger. 3.\t Ground Clamp not attached to workpiece. 3.\t Attach Ground Clamp to workpiece. 4.\t Shielding Gas not connected. 4.\t Connect shielding gas to Welder. LCD Display Does Not Light When Welder is Switched On 1.\t Unit is not connected to outlet properly. 1.\t Verify the voltage at the outlet and the connection to the outlet. 2.\t Outlet is unpowered. 2.\t Check circuit breaker/GFCI devices; if any are tripped, determine and remedy cause before resetting.  Verify that the circuit is designed to supply the required input amperage as detailed in Specifications on page\u00a07. Weak Arc Strength 1.\t Incorrect line voltage. 1.\t Check the line voltage and, if insufficient, have a licensed electrician remedy the situation. 2.\t Improper gauge or length of cord. 2.\t Do not use an extension cord on this Welder.  Use only one of the supplied power cords for this Welder or an identical replacement cord. Welding Arc Not Stable. 1.\t Loose electrode cable or ground cable. 1.\t Check to ensure that all connections are tight. 2.\t Damaged electrode holder or loose connection within electrode holder. 2.\t Have a qualified technician inspect and repair/replace as necessary. 3.\t Adjust current setting. 3.\t Make sure setting matches recommended setting on chart. 4.\t Shielding gas getting low. 4.\t Replace shielding gas cylinder. Follow all safety precautions whenever diagnosing or servicing the equipment. Wiring Schematic OUT+ OUT- Hall OUT+ 1 2 3 4 CN1 LCD SCREEN 2 1 4 1 T60*30*28 5 6 T1 3 4 1 2 3 4 1 2 3 4 CN5 29 30 31 32 33 34 29 30 31 32 33 34 3 28 28 4 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 2 1 5 MCU BOARD 3 4 2 1 5 3 4 2 1 5 IGBT PFC CN5 CN7 SOLENOID VALVE + 2 \uff5e 3 - 4 \uff5e 3 - 4 + 2 RECITIFIER 1 2 CN6 3 4 \uff5e 1 \uff5e 1 SOLENOID VALVE FAST WIRE FEED SWITCH 1 2 3 4 CN3 -T 1 2 3 4 5 WIRE FEEDER 3 4 M CN4 24V 2 1 J 1 2 3 CN7 v AVIATION PLUG 1 2 CN3 1 2 3 4 5 6 7 1 2 3 4 5 6 7 REMOTE BOARD 1 2 3 4 5 6 AVIATION CN8 CN1 PLUG CN2 1/4 1/4 1/4 1/4 FAN FAN2 1 2 1 2 K1 AC 120-240V/50/60HZ AC1 AC2 G Parts List and Diagram PLEASE READ THE FOLLOWING CAREFULLY THE MANUFACTURER AND/OR DISTRIBUTOR HAS PROVIDED THE PARTS LIST AND ASSEMBLY DIAGRAM IN THIS MANUAL AS A REFERENCE TOOL ONLY.  NEITHER THE MANUFACTURER OR DISTRIBUTOR MAKES ANY REPRESENTATION OR WARRANTY OF ANY KIND TO THE BUYER THAT HE OR SHE IS QUALIFIED TO MAKE ANY REPAIRS TO THE PRODUCT, OR THAT HE OR SHE IS QUALIFIED TO REPLACE ANY PARTS OF THE PRODUCT.  IN FACT, THE MANUFACTURER AND/OR DISTRIBUTOR EXPRESSLY STATES THAT ALL REPAIRS AND PARTS REPLACEMENTS SHOULD BE UNDERTAKEN BY CERTIFIED AND LICENSED TECHNICIANS, AND NOT BY THE BUYER.  THE BUYER ASSUMES ALL RISK AND LIABILITY ARISING OUT OF HIS OR HER REPAIRS TO THE ORIGINAL PRODUCT OR REPLACEMENT PARTS THERETO, OR ARISING OUT OF HIS OR HER INSTALLATION OF REPLACEMENT PARTS\u00a0THERETO. Parts List Part Description Qty 1 Right Cover 1 2 Handle Base 1 3 Handle Cover 1 4 Hinge-Right 2 5 Hinge-left 2 6 Left Cover 1 7 Latch 1 8 Middle Bracket 1 9 PFC Inductance 1 10 Spool 1 11 Remote Control PCB 1 12 Wire Feeder 1 13 Aviation Plug Wire 1 14 Miller Plug Connector 1 15 Protective Cover 1 16 Display PCB 1 17 Screen Cover 1 18 Screen Frame 1 19 MIG Welding Torch 1 20 Front Handle Cover 1 21 Front Panel 1 22 Display 1 23 Knob 2 24 Knob 1 25 Storage Door 1 26 Switch 1 27 American Air Fitting 2 28 Air Connector 3 29 Quick Connector 2 30 Grounding Clamp Assembly 1 31 Welding Clamp Assembly 1 Part Description Qty 32 Polarity Cable 1 33 Output Inductor 1 34 Air Connector 2 35 Solenoid Valve 2 36 Bottom Housing 1 37 Board Insulation Paper 1 38 Main PCB 1 39 Control PCB 1 40 Fast Recovery Diode 6 41 Metal Case Air Way 1 42 Rectifier Radiator Support Bar 1 43 Rectifier Radiator 1 44 Fan 1 45 Transformer 1 46 IGBT 6 47 Bridge Rectifier Heatsink 1 48 Fast Recovery Diode 2 49 IGBT Heat Sink Support Bar 1 50 IGBT Radiator 1 51 Bridge Rectifiers 2 52 IGBT Radiator 2 53 Fan 1 54 Y-Type Threaded Tee 1 55 120 VAC Power Cord 1 56 Rear Panel 1 57 Rear Handle Cover 1 58 American Power Socket 1 59 Overload Protector 1 60 Rear Panel 1 61 240 VAC Power Cord 1 Record Product\u2019s Date Code Here:\b Note: If product has no Date Code, record month and year of purchase instead. Note: Some parts are listed and shown for illustration purposes only, and are not available individually as replacement parts.  Parts may not be interchangeable.    Specify\u00a0UPC\u00a0193175422590 when ordering parts.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 43
+   },
+   {
+    "chunk_id": "62b9f727-ae68-499c-a3b2-efa86d5d6edc",
+    "content": "[Section: Problem | Page kind: maintenance]\n| problem | possible causes | likely Solutions |\n| --- | --- | --- |\n| Welder Does Not\nFunction When\nSwitched On | 1. Tripped thermal protection device.\n2. Circuit supplies insufficient input voltage or\namperage.\n3. Faulty or improperly connected Trigger.\n4. Machine is in low- or\nover-voltage protection.\n5. Machine is in the incorrect mode. | 1. If a warning screen appears in the LCD Display\nwindow, Welder may have overheated and shut\ndown. Stop and wait with the Power Switch ON\nfor the Welder to cool. The Welder automatically\nreturns to service after cooling off. Reduce\nduration or frequency of welding periods to\nhelp reduce wear on the Welder. Refer to\nDuty Cycle (Duration of Use) on page 19.\n2. Verify that the circuit is designed to supply the\nrequired input voltage and amperage as detailed\non the Specifications table. If a warning screen\nappears in the LCD Display window, check the\ninput voltage to ensure it is within specified range.\n3. Ensure the gun connection is properly\nseated on machine. Qualified technician\nmust check and secure/replace Trigger.\n4. Check input voltage and ensure it falls within\nthe specified range. If input voltage is correct,\npress Reset Button on back of machine.\n5. Ensure the correct process has been selected. |\n| LCD Display\nDoes Not Light\nWhen Welder is\nSwitched On | 1. Unit is not connected to outlet properly.\n2. Outlet is unpowered.\n3. Plug does not have correct rating.\n4. Circuit breaker has tripped due\nto high input amperage.\n5. Input Power Cord is not seated properly. | 1. Verify the voltage at the outlet and\nthe connection to the outlet.\n2. Check circuit breaker/GFCI devices;\nif any are tripped, determine and\nremedy cause before resetting.\n3. Make sure installed plug is correct rating.\nSee Specifications on page 7.\n4. Press Reset Button on back of\nmachine to reset circuit breaker.\n5. Ensure the twist lock input Power\nCord is fully secured. |\n| Wire Feeds, but Arc\nDoes Not Ignite | 1. Improper ground connection.\n2. Improperly sized Contact Tip.\n3. Excessively worn Contact Tip.\n4. Dirty Contact Tip. | 1. Make certain that the workpiece is contacted\nproperly by the Ground Clamp and that\nthe workpiece is properly cleaned near the\nground clamp and the welding location.\n2. Verify that Contact Tip is the proper size\nfor welding wire. If needed, replace\nContact Tip with proper size and type.\n3. Check that the hole in the tip is not\ndeformed or enlarged. If needed, replace\nContact Tip with proper size and type.\n4. Properly clean Contact Tip. |\n| Porosity in the\nWeld Metal | 1. Shielding gas bottle is empty.\n2. Not enough or too much shielding gas.\n3. Dirty workpiece.\n4. Gun is being used too far\naway from workpiece.\n5. Polarity is incorrect for the application.\n6. Dirty welding wire is introducing\ncontamination into the weld. | 1. Check gas bottle and replenish as necessary.\n2. Check gas regulator to ensure proper flow.\n3. Clean workpiece down to bare metal.\n4. Check CTWD (contact tip to work\ndistance) for the proper procedure.\n5. Check the polarity and ensure it is DCEP\nfor MIG and DCEN for Flux-Cored.\n6. Make certain that welding wire is clean\nand free of rust and residues. |",
+    "source_document": "owner-manual.pdf",
+    "page_number": 43
+   },
+   {
+    "chunk_id": "af9a7738-131a-428a-a4ba-095bba3218e1",
+    "content": "2.\t Turn Main Control Knob until desired process appears on LCD display screen. \u2022\t Turn Right\u00a0Knob to adjust Voltage. 3.\t Press Main Control Knob to select process. 121 13.8 Note: Press Main Control Knob to go to next screen. Press Back Button to return to the previous screen. 0.0 0 4.\t Adjust settings for the selected process. Diameter .030\" 24Ga Process a.\t Polarity and Gas Settings: Material Thickness Gas Type \u2022\t Plug cables in according to screen. 0.0 25 5 \u2022\t Connect gas according to screen. Run-In WFS Inductance Spot Timer \u2022\t Set SCFH between 20-30. Note: If the Wire Feed Speed or Voltage settings are adjusted manually, the white mark on the line shows the\u00a0recommended setting for your wire/electrode diameter and workpiece thickness. d.\t Optional Settings: \u2022\t Press Main Control Knob to enter Optional Settings. \u2022\t Turn Main Control Knob until desired setting appears on screen. \u2022\t Press Main Control Knob to select desired setting. \u2022\t Turn Main Control Knob to adjust setting. Available Optional Settings: \u2022\t Run-In WFS\u200a\u2013\u200aAdjust wire speed before it contacts workpiece.  This setting represents a % of the pre-set wire feed speed (WFS). \u2022\t Inductance\u200a\u2013\u200aAdjust length of arc. Increase for more fluid puddle and flatter bead.  Decrease for colder puddle. \u2022\t Spot Timer\u200a\u2013\u200aSet timer for spot welding. \u2022\t Recall Setting\u200a\u2013\u200aRetrieve saved settings. \u2022\t Save Setting\u200a\u2013\u200aProgram up to 5\u00a0different configurations.  Turn Main Control Knob to scroll between 5 available slots.  Press Main Control Knob to access OVERWRITE MEMORY SETTING screen and turn Main Control Knob to choose YES selection.  Press Main Control Knob to save current Welder settings. Note: The initial settings may need to be adjusted after stopping and carefully inspecting the weld.  Proper welding takes experience. Gas Shielded, Solid-Core Wire Only DANGER!  TO PREVENT DEATH FROM ASPHYXIATION: Do not open gas without proper ventilation.  Fix gas leaks immediately. Shielding gas can displace air and cause rapid loss of consciousness and death. Shielding gas without carbon dioxide can be even more hazardous because asphyxiation can start without feeling shortness of breath. 1.\t Open gas cylinder valve all the way. 2.\t Set Flow Gauge to SCFH value indicated on Settings Chart. Basic Wire Welding Technique 1. Press (and hold) Trigger and contact the area to be welded with electrode wire to ignite arc. stringer bead weave bead 2.\t For a narrow weld, you can usually draw the wire in a steady straight line. This is called a stringer bead. For a wider weld, draw the wire back and forth across the joint. This is called a weave bead and takes practice to perform properly. Weld MIG Gun angles, viewed from front of weld joint. 3.\t Direct the welding wire straight into the joint. This gives an angle of 90\u00b0 (straight up and down) for butt (end to end) welds, and an angle of 45\u00b0 for fillet (T-shaped) welds. 90\u00b0 45\u00b0 fillet weld joint butt weld joint Drag Angle Drag Angle Push Angle Push Angle 0-15\u00b0 0-15\u00b0 0-15\u00b0 0-15\u00b0 4.\t For MIG welding using solid wire and shielding gas, the end of the MIG Gun should be tilted so that wire is angled anywhere in-between straight on and 15\u00b0 away from the direction you are welding.  The amount of tilt is called the push angle. Weld Direction Weld Direction Solid Wire with Shielding Gas Flux-Cored Wire without Gas 5.\t When using flux-cored wire without shielding gas, the end of the MIG Gun should be tilted so that wire is angled anywhere in-between straight on and 15\u00b0 in the direction you are welding.  The amount of tilt is called the drag angle. CTWD (up to 1/2\") 6.\t The Contact Tip should remain within 1/2\u2033 of the work surface.  This distance is called CTWD - Contact Tip to Work Distance. Note:  If Welder is used too long, a warning screen appears in the LCD Display window and the unit automatically shuts down.  The Welder automatically returns to service after cooling off. Should this occur, rest the MIG Gun on an electrically non-conductive, heat\u2011proof surface, such as a concrete slab, away from the ground clamp. LCD Display Warning Screen \u00ae Allow the Welder to cool with the Power Switch on, so that the internal Fan will help cool the Welder. Power Switch When normal operation resumes, use shorter welding periods and longer rest periods to help prevent needless wear. After practice welding for a few seconds, STOP and examine your weld using the 7.\t After welding the test weld on a piece of scrap for a few seconds, stop, and check\u00a0your\u00a0progress.  Clean, then compare your weld\u2019s appearance with the diagrams and descriptions in the Welding Tips section starting on the next page.  After\u00a0making any necessary adjustments, continue to weld while carefully following the DUTY CYCLE guidelines as explained on page 19. guidelines starting on the next page. FOLLOW DUTY CYCLE! 120\u200aVAC 40% Use at 100\u200aA For 10 Continuous Minutes 240\u200aVAC 25% Use at 200\u200aA For 10 Continuous Minutes 4 4 Minutes Minutes Welding Welding 6 6 Minutes Minutes Resting Resting 2-1/2 2-1/2 Minutes Minutes Welding Welding 7-1/2 7-1/2 Minutes Minutes Resting Resting CAUTION!  Weld will be hot, do not touch. 100% Continuous Use at 75\u200aA 100% Continuous Use at 115\u200aA MIG Gun 8.\t When welding is complete, set the MIG Gun down on a heat-proof, electrically non\u2011conductive surface. Turn the Power Switch OFF. 9.\t Allow Welder to cool down, then unplug the Power Cord. concrete slab (or other heat-proof, non-conductive surface) 10.\tRemove Ground Clamp from workpiece or table and disconnect MIG Gun. Power Switch 11.\t Respool wire by clipping wire, removing gas nozzle/contact tip on MIG gun, releasing Idler Arm on Wire Feed mechanism, and rotating the Wire Spool counterclockwise.  Be sure to securely hold wire as it is being respooled because the end of wire has a tendency to quickly unravel once it clears the wire feeder. 12.\tMIG ONLY: Close shielding gas cylinder valve securely.  Remove Regulator and replace cap.  Disconnect Gas Hose from Welder.  Store and secure gas cylinder. TIG\u200a/\u200aStick Welding Read the ENTIRE IMPORTANT SAFETY INFORMATION section at the beginning of this manual including all text under subheadings therein before set up or use of this product.",
+    "source_document": "owner-manual.pdf",
+    "page_number": 20
+   }
+  ],
+  "current_step": {
+   "type": "question",
+   "content": "Discriminating test: ground_check -- ground_check splits 11 remaining hypotheses into 3 outcome groups (gain 1.06 bits, cost 1, safety 1); it separates 2 cause pair(s). What do you observe?",
+   "rationale": "ground_check splits 11 remaining hypotheses into 3 outcome groups (gain 1.06 bits, cost 1, safety 1); it separates 2 cause pair(s).",
+   "safety_notes": [],
+   "evidence_chunk_ids": [],
+   "procedure_steps": []
+  },
+  "safety_constraints": [],
+  "confidence": 0.25,
+  "turns_taken": 9,
+  "timeline": [
+   {
+    "turn": 1,
+    "kind": "symptom",
+    "input": "Wire Feed Motor Runs but Wire Does Not Feed Properly",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "When you pull the trigger, watch the feed roller closely: does the feed roller turn while the wire slips and stays still at the roller, or does the wire move through the roller but then stop or jam further along in the gun cable or liner?"
+   },
+   {
+    "turn": 2,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 2,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "With the welder switched OFF and unplugged, open the wire feed cover and look at the feed roller: is the welding wire sitting in the groove of the feed roller, and does the size stamped on the roller match your wire diameter (for example 0.030 inch)? Please note: the diagnostic twin cannot verify any of these four causes, so this is a manual visual check rather than a twin-validated test."
+   },
+   {
+    "turn": 2,
+    "kind": "early_tournament",
+    "input": "With the welder switched OFF and unplugged, open the wire feed cover and look at the feed roller: is the welding wire sitting in the groove of the feed roller, and does the size stamped on the roller match your wire diameter (for example 0.030 inch)? Please note: the diagnostic twin cannot verify any of these four causes, so this is a manual visual check rather than a twin-validated test.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "step27_wood_test",
+     "information_gain_bits": 1.537,
+     "score": 1.437,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "stops": 2,
+      "no_wire": 5,
+      "uninformative": 4
+     },
+     "pairs_separated": 10,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "step27_wood_test splits 11 remaining hypotheses into 3 outcome groups (gain 1.54 bits, cost 1, safety 0); it separates 10 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 3,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 3,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "What do you observe when you check the next untested cause \u2014 Feed Tensioner is too tight? Report the result and I will update the ranking."
+   },
+   {
+    "turn": 3,
+    "kind": "early_tournament",
+    "input": "What do you observe when you check the next untested cause \u2014 Feed Tensioner is too tight? Report the result and I will update the ranking.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "tip_size_check",
+     "information_gain_bits": 1.499,
+     "score": 1.399,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "uninformative": 5,
+      "mismatch": 2,
+      "matches": 4
+     },
+     "pairs_separated": 8,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "tip_size_check splits 11 remaining hypotheses into 3 outcome groups (gain 1.50 bits, cost 1, safety 0); it separates 8 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 4,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 4,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "Try adjusting the Feed Tensioner: loosen it a little at a time and pull the trigger after each small adjustment \u2014 does the wire start feeding? Loosen it only until it applies just enough pressure to prevent continued spinning after the gun trigger is released. Please note: the diagnostic twin cannot verify any of these four causes, so this is a manual test rather than a twin-validated one."
+   },
+   {
+    "turn": 4,
+    "kind": "early_tournament",
+    "input": "Try adjusting the Feed Tensioner: loosen it a little at a time and pull the trigger after each small adjustment \u2014 does the wire start feeding? Loosen it only until it applies just enough pressure to prevent continued spinning after the gun trigger is released. Please note: the diagnostic twin cannot verify any of these four causes, so this is a manual test rather than a twin-validated one.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "cable_check",
+     "information_gain_bits": 1.424,
+     "score": 1.324,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "uninformative": 7,
+      "straight": 2,
+      "loose": 1,
+      "damaged": 1
+     },
+     "pairs_separated": 5,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "cable_check splits 11 remaining hypotheses into 4 outcome groups (gain 1.42 bits, cost 1, safety 0); it separates 5 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 5,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 5,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "One check has not been tried yet: look at the wire spool itself. With the welder switched OFF, can the spool spin freely on its spindle, is the wingnut loose enough that the spool wobbles or spins on its own, and is the wire tangled, unspooled, or crossed over itself on the spool? Please note: the diagnostic twin cannot verify any of these four causes, and no check so far has been possible, so confidence in any single cause is still low \u2014 this spool check is the remaining untested observation that could separate a spool-side feed fault from the roller and liner causes."
+   },
+   {
+    "turn": 5,
+    "kind": "early_tournament",
+    "input": "One check has not been tried yet: look at the wire spool itself. With the welder switched OFF, can the spool spin freely on its spindle, is the wingnut loose enough that the spool wobbles or spins on its own, and is the wire tangled, unspooled, or crossed over itself on the spool? Please note: the diagnostic twin cannot verify any of these four causes, and no check so far has been possible, so confidence in any single cause is still low \u2014 this spool check is the remaining untested observation that could separate a spool-side feed fault from the roller and liner causes.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "groove_check",
+     "information_gain_bits": 1.353,
+     "score": 1.253,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "matches": 4,
+      "mismatch": 1,
+      "uninformative": 6
+     },
+     "pairs_separated": 4,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "groove_check splits 11 remaining hypotheses into 3 outcome groups (gain 1.35 bits, cost 1, safety 0); it separates 4 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 6,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 6,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "You already checked Damaged MIG Gun, cable, or liner assembly; Feed Tensioner is too tight; Incorrect wire feed roller size; Insufficient wire feed pressure and the fault is still present \u2014 what changed since those checks? Report what is different now, or what exactly the last test showed, and I will update the ranking instead of re-asking the same question."
+   },
+   {
+    "turn": 6,
+    "kind": "early_tournament",
+    "input": "You already checked Damaged MIG Gun, cable, or liner assembly; Feed Tensioner is too tight; Incorrect wire feed roller size; Insufficient wire feed pressure and the fault is still present \u2014 what changed since those checks? Report what is different now, or what exactly the last test showed, and I will update the ranking instead of re-asking the same question.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "liner_check",
+     "information_gain_bits": 1.424,
+     "score": 1.224,
+     "cost": 2,
+     "safety": 0,
+     "splits": {
+      "uninformative": 7,
+      "clogged": 1,
+      "clear": 2,
+      "damaged": 1
+     },
+     "pairs_separated": 5,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "liner_check splits 11 remaining hypotheses into 4 outcome groups (gain 1.42 bits, cost 2, safety 0); it separates 5 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 7,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 7,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "After six turns no check has been possible, so I must say plainly that confidence in any single cause is still low and the diagnostic twin cannot verify any of these four causes, so no repair can be concluded. The single most informative observation left is this: press and hold the Cold Wire Feed Switch, which feeds wire without energizing the welding circuit \u2014 does the wire feed through the gun then?"
+   },
+   {
+    "turn": 7,
+    "kind": "early_tournament",
+    "input": "After six turns no check has been possible, so I must say plainly that confidence in any single cause is still low and the diagnostic twin cannot verify any of these four causes, so no repair can be concluded. The single most informative observation left is this: press and hold the Cold Wire Feed Switch, which feeds wire without energizing the welding circuit \u2014 does the wire feed through the gun then?",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "connector_seated",
+     "information_gain_bits": 1.058,
+     "score": 0.958,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "uninformative": 8,
+      "yes": 2,
+      "no": 1
+     },
+     "pairs_separated": 2,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "connector_seated splits 11 remaining hypotheses into 3 outcome groups (gain 1.06 bits, cost 1, safety 0); it separates 2 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 8,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 8,
+    "kind": "diagnosis_unavailable",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "available": false,
+    "verdict": null,
+    "reason": "Turn limit reached without a twin-validated conclusion",
+    "step_type": "diagnosis_unavailable",
+    "step": "Diagnosis ended without a twin-validated conclusion: ranked best guesses and what is missing were given instead."
+   },
+   {
+    "turn": 8,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "The diagnosis cannot be concluded from the evidence so far \u2014 the turn limit was reached without a twin-validated conclusion. Best guesses, ranked:\n1. Insufficient wire feed pressure (confidence 0.30) \u2014 Manual lists this first for this exact symptom; the motor runs, so power is present and the wire is most likely slipping at the roller because pressure is too low.\n2. Feed Tensioner is too tight (confidence 0.25) \u2014 Manual lists this for the same symptom; an over-tight tensioner can bind the wire so the motor runs but the wire does not feed.\n3. Incorrect wire feed roller size (confidence 0.25) \u2014 Manual lists this for the same symptom; a roller groove that does not match the wire diameter will not grip the wire.\n4. Damaged MIG Gun, cable, or liner assembly (confidence 0.20) \u2014 Manual lists this for the same symptom; a damaged or kinked liner can jam the wire downstream even though the motor and roller work.\nWhat is missing: a twin-validated conclusion within 8 turns; the outcome of the discriminating test for the leading cause\nWhat do you observe when you run the discriminating test above, or which of these guesses matches what you see? Report it and the ranking will update."
+   },
+   {
+    "turn": 8,
+    "kind": "early_tournament",
+    "input": "The diagnosis cannot be concluded from the evidence so far \u2014 the turn limit was reached without a twin-validated conclusion. Best guesses, ranked:\n1. Insufficient wire feed pressure (confidence 0.30) \u2014 Manual lists this first for this exact symptom; the motor runs, so power is present and the wire is most likely slipping at the roller because pressure is too low.\n2. Feed Tensioner is too tight (confidence 0.25) \u2014 Manual lists this for the same symptom; an over-tight tensioner can bind the wire so the motor runs but the wire does not feed.\n3. Incorrect wire feed roller size (confidence 0.25) \u2014 Manual lists this for the same symptom; a roller groove that does not match the wire diameter will not grip the wire.\n4. Damaged MIG Gun, cable, or liner assembly (confidence 0.20) \u2014 Manual lists this for the same symptom; a damaged or kinked liner can jam the wire downstream even though the motor and roller work.\nWhat is missing: a twin-validated conclusion within 8 turns; the outcome of the discriminating test for the leading cause\nWhat do you observe when you run the discriminating test above, or which of these guesses matches what you see? Report it and the ranking will update.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "post_release_spin",
+     "information_gain_bits": 0.979,
+     "score": 0.879,
+     "cost": 1,
+     "safety": 0,
+     "splits": {
+      "spins": 1,
+      "uninformative": 9,
+      "no_spin": 1
+     },
+     "pairs_separated": 1,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "post_release_spin splits 11 remaining hypotheses into 3 outcome groups (gain 0.98 bits, cost 1, safety 0); it separates 1 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   },
+   {
+    "turn": 9,
+    "kind": "early_tournament",
+    "input": "hypothesis tournament (early, pre-turn)",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early, pre-turn): unavailable 4"
+   },
+   {
+    "turn": 9,
+    "kind": "diagnosis_unavailable",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "available": false,
+    "verdict": null,
+    "reason": "Turn limit reached without a twin-validated conclusion",
+    "step_type": "diagnosis_unavailable",
+    "step": "Diagnosis ended without a twin-validated conclusion: ranked best guesses and what is missing were given instead."
+   },
+   {
+    "turn": 9,
+    "kind": "observation",
+    "input": "I don't know \u2014 I cannot check this right now.",
+    "hypotheses": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "confidence": 0.3,
+      "status": "active"
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "confidence": 0.25,
+      "status": "active"
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "confidence": 0.2,
+      "status": "active"
+     }
+    ],
+    "step_type": "question",
+    "step": "The diagnosis cannot be concluded from the evidence so far \u2014 the turn limit was reached without a twin-validated conclusion. Best guesses, ranked:\n1. Insufficient wire feed pressure (confidence 0.30) \u2014 Manual lists this first for this exact symptom; the motor runs, so power is present and the wire is most likely slipping at the roller because pressure is too low.\n2. Feed Tensioner is too tight (confidence 0.25) \u2014 Manual lists this for the same symptom; an over-tight tensioner can bind the wire so the motor runs but the wire does not feed.\n3. Incorrect wire feed roller size (confidence 0.25) \u2014 Manual lists this for the same symptom; a roller groove that does not match the wire diameter will not grip the wire.\n4. Damaged MIG Gun, cable, or liner assembly (confidence 0.20) \u2014 Manual lists this for the same symptom; a damaged or kinked liner can jam the wire downstream even though the motor and roller work.\nWhat is missing: a twin-validated conclusion within 8 turns; the outcome of the discriminating test for the leading cause\nWhat do you observe when you run the discriminating test above, or which of these guesses matches what you see? Report it and the ranking will update."
+   },
+   {
+    "turn": 9,
+    "kind": "early_tournament",
+    "input": "The diagnosis cannot be concluded from the evidence so far \u2014 the turn limit was reached without a twin-validated conclusion. Best guesses, ranked:\n1. Insufficient wire feed pressure (confidence 0.30) \u2014 Manual lists this first for this exact symptom; the motor runs, so power is present and the wire is most likely slipping at the roller because pressure is too low.\n2. Feed Tensioner is too tight (confidence 0.25) \u2014 Manual lists this for the same symptom; an over-tight tensioner can bind the wire so the motor runs but the wire does not feed.\n3. Incorrect wire feed roller size (confidence 0.25) \u2014 Manual lists this for the same symptom; a roller groove that does not match the wire diameter will not grip the wire.\n4. Damaged MIG Gun, cable, or liner assembly (confidence 0.20) \u2014 Manual lists this for the same symptom; a damaged or kinked liner can jam the wire downstream even though the motor and roller work.\nWhat is missing: a twin-validated conclusion within 8 turns; the outcome of the discriminating test for the leading cause\nWhat do you observe when you run the discriminating test above, or which of these guesses matches what you see? Report it and the ranking will update.",
+    "available": true,
+    "counts": {
+     "validated": 0,
+     "rejected": 0,
+     "unavailable": 4
+    },
+    "cause": "Insufficient wire feed pressure",
+    "discriminating_test": {
+     "test": "ground_check",
+     "information_gain_bits": 1.058,
+     "score": 0.758,
+     "cost": 1,
+     "safety": 1,
+     "splits": {
+      "uninformative": 8,
+      "good": 2,
+      "poor": 1
+     },
+     "pairs_separated": 2,
+     "separates": [
+      "Insufficient wire feed pressure.",
+      "Incorrect wire feed roller size.",
+      "Damaged MIG Gun, cable, or liner assembly.",
+      "Feed Tensioner is too tight.",
+      "Gun liner is clogged or worn.",
+      "Incorrect Contact Tip size.",
+      "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "Damaged liner.",
+      "Incorrect Contact Tip or liner size or excessive wear.",
+      "Loose MIG Gun cable or ground cable.",
+      "Damaged MIG Gun or loose connection within Gun."
+     ],
+     "rationale": "ground_check splits 11 remaining hypotheses into 3 outcome groups (gain 1.06 bits, cost 1, safety 1); it separates 2 cause pair(s)."
+    },
+    "results": [
+     {
+      "cause": "Insufficient wire feed pressure",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Feed Tensioner is too tight",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.tension': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Incorrect wire feed roller size",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: state_effects 'Wire Feed Mechanism.groove_matches': 6 twin components named 'Wire Feed Mechanism'; ambiguous; postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     },
+     {
+      "cause": "Damaged MIG Gun, cable, or liner assembly",
+      "status": "unavailable",
+      "verdict": null,
+      "reason": "The RepairAction does not resolve in this twin: postconditions 'Welder.arc': 3 twin components named 'Welder'; ambiguous; postconditions 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'Wire Feed Mechanism.material_out': 6 twin components named 'Wire Feed Mechanism'; ambiguous; expected trace required step 'liner assembly.material_out': no twin component named 'liner assembly'; expected trace required step 'Welder.arc': 3 twin components named 'Welder'; ambiguous; expected trace forbidden step 'Wire Feed Motor.motion_out': no twin component named 'Wire Feed Motor'; expected trace terminal condition 'Welder.arc': 3 twin components named 'Welder'; ambiguous",
+      "cannot_express": true
+     }
+    ],
+    "step_type": "early_tournament",
+    "step": "Hypothesis tournament (early): unavailable 4"
+   }
+  ]
+ }
+}

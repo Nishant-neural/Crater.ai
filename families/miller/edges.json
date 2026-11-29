@@ -1,0 +1,753 @@
+{
+  "edges": [
+    {
+      "cases": [
+        "miller-01",
+        "miller-02"
+      ],
+      "id": "edge:receptacle-to-cord",
+      "note": "Site receptacle supplies the input power cord.",
+      "source_component": "receptacle outlet",
+      "source_id": "entity:receptacle-outlet",
+      "source_port": "power_out",
+      "sources": [
+        "4-13 Selecting A Location And Connecting Input Power, p19: items 2 Plug (NEMA Type 6-50P), 3 Receptacle [NEMA Type 6-50R], 4 Input Power Cord; 'Connect plug to receptacle if hard wiring is not used'"
+      ],
+      "target_component": "input power cord",
+      "target_id": "entity:input-power-cord",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01"
+      ],
+      "id": "edge:cord-to-disconnect",
+      "note": "Cord feeds the line disconnect switch. The twin's 'disconnect box' is the same disconnect device's housing and is NOT used as the node (see warnings).",
+      "source_component": "input power cord",
+      "source_id": "entity:input-power-cord",
+      "source_port": "power_out",
+      "sources": [
+        "4-13 Selecting A Location And Connecting Input Power, p19: items 4 Input Power Cord, 7 Disconnect Device, 9 Disconnect Device Line Terminals; 'Connect input conductors L1 and L2 to disconnect device line terminals'",
+        "6-5 Troubleshooting, p31: 'Be sure line disconnect switch is On (see Section 4-13)'"
+      ],
+      "target_component": "Line Disconnect Switch",
+      "target_id": "entity:line-disconnect-switch",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-07"
+      ],
+      "id": "edge:disconnect-to-power-switch",
+      "note": "Series order read from the 4-13 procedure sequence plus Figure 7-1 (S1 first). The twin has no transformer/rectifier components between the switches, so no intermediate node is claimed.",
+      "source_component": "Line Disconnect Switch",
+      "source_id": "entity:line-disconnect-switch",
+      "source_port": "power_out",
+      "sources": [
+        "4-13 Selecting A Location And Connecting Input Power, p19: 'Remove lockout/tagout device, and place switch in the On position' (the disconnect switch)",
+        "Figure 7-1 Circuit Diagram, p34: S1 is the first switch after the input (WHT/BLK), feeding the TE1 jumper links and the T1 primary"
+      ],
+      "target_component": "Power Switch",
+      "target_id": "entity:power-switch",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-07"
+      ],
+      "id": "edge:power-switch-to-unit",
+      "note": "The power switch (S1 in Figure 7-1) energises the unit.",
+      "source_component": "Power Switch",
+      "source_id": "entity:power-switch",
+      "source_port": "power_out",
+      "sources": [
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: 'Both meters display 888 at unit power up' (after the power switch is turned on)",
+        "6-5 Troubleshooting, p31: 'Turn power switch off and back on, if HL.P 001 appears on meters again...'"
+      ],
+      "target_component": "Millermatic 252",
+      "target_id": "entity:millermatic-252",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02"
+      ],
+      "id": "edge:unit-to-voltmeter",
+      "note": "Mirrors the OMNIPRO welder->lcd edge: no unit power, no meter display.",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "power_out",
+      "sources": [
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: 'Both meters display 888 at unit power up'"
+      ],
+      "target_component": "Voltmeter",
+      "target_id": "entity:voltmeter",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02",
+        "miller-05"
+      ],
+      "id": "edge:unit-to-wire-feed-speed-meter",
+      "note": "Mirrors the OMNIPRO welder->lcd edge.",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "power_out",
+      "sources": [
+        "5-2 Voltmeter And Wire Feed Speed Meter Operation, p26: 'Both meters display 888 at unit power up'; 'The wire feed speed meter always displays preset wire feed speed (IPM)'"
+      ],
+      "target_component": "Wire Feed Speed Meter",
+      "target_id": "entity:wire-feed-speed-meter",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-05",
+        "miller-14",
+        "miller-15"
+      ],
+      "id": "edge:unit-to-drive-motor",
+      "note": "Unit power feeds the drive (wire feed) motor; the board drives it. No separate board node exists in the twin (PC1 is absent).",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "power_out",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: 'Wire feed motor operates, but wire does not feed' (the motor runs on unit power)",
+        "Figure 7-1 Circuit Diagram, p34: drive motor M wired to Process Control Board PC1 (RC2-5/RC2-9)"
+      ],
+      "target_component": "Drive Motor",
+      "target_id": "entity:drive-motor",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-04",
+        "miller-15"
+      ],
+      "id": "edge:unit-to-fan-motor",
+      "note": "Fan motor runs on unit power.",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "power_out",
+      "sources": [
+        "6-2 Unit Overload, p29: 'wait for unit to cool allowing fan motor to run'",
+        "Figure 7-1 Circuit Diagram, p34: fan motor FM wired across the T1 primary"
+      ],
+      "target_component": "Fan Motor",
+      "target_id": "entity:fan-motor",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-04",
+        "miller-15"
+      ],
+      "id": "edge:fan-circuit-to-fan-motor",
+      "note": "The fan-on-demand circuit enables the fan motor. Procedure-sourced: Figure 7-1 labels FM but no separate fan-on-demand block is identifiable in the diagram, so the enable relation rests on the 6-5 remedy alone.",
+      "source_component": "Fan-On-Demand Circuit",
+      "source_id": "entity:fan-on-demand-circuit",
+      "source_port": "power_out",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'Fan motor does not run. Have Factory Authorized Service Agent check fan-on-demand circuit.'"
+      ],
+      "target_component": "Fan Motor",
+      "target_id": "entity:fan-motor",
+      "target_port": "enable_in",
+      "value_map": "switch_to_enable"
+    },
+    {
+      "cases": [
+        "miller-04"
+      ],
+      "id": "edge:fan-motor-to-cooling-fan",
+      "note": "The fan motor drives the cooling fan.",
+      "source_component": "Fan Motor",
+      "source_id": "entity:fan-motor",
+      "source_port": "motion_out",
+      "sources": [
+        "6-2 Unit Overload, p29: 'wait for unit to cool allowing the fan to run' / 'allowing fan motor to run' (fan and fan motor named together)"
+      ],
+      "target_component": "Cooling Fan",
+      "target_id": "entity:cooling-fan",
+      "target_port": "motion_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-05",
+        "miller-14",
+        "miller-15"
+      ],
+      "id": "edge:spool-to-rolls",
+      "note": "The spool supplies wire to the feed rolls.",
+      "source_component": "Wire Spool",
+      "source_id": "entity:wire-spool",
+      "source_port": "material_out",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: items 1 Wire Spool, 2 Welding Wire, 5 Drive Roll \u2014 wire is pulled from the spool through the rolls",
+        "8-17 Troubleshooting Guide, p44: 'Wire spool brake pressure too high' starves the feed"
+      ],
+      "target_component": "Wire Feed Rolls",
+      "target_id": "entity:wire-feed-rolls",
+      "target_port": "material_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-05",
+        "miller-14",
+        "miller-15"
+      ],
+      "id": "edge:motor-to-rolls",
+      "note": "First link of the wire-feed chain (cf. OMNIPRO motor->feeder).",
+      "source_component": "Drive Motor",
+      "source_id": "entity:drive-motor",
+      "source_port": "motion_out",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: symptom premise 'Wire feed motor operates, but wire does not feed' \u2014 the motor drives the feed; the symptom is a transmission failure, not a motor failure",
+        "6-4 Aligning Drive Rolls and Wire Guide, p30: item 5 Drive Gear drives the rolls"
+      ],
+      "target_component": "Wire Feed Rolls",
+      "target_id": "entity:wire-feed-rolls",
+      "target_port": "motion_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-05",
+        "miller-14",
+        "miller-15",
+        "miller-17"
+      ],
+      "id": "edge:rolls-to-wire-guide",
+      "note": "Wire leaves the rolls through the wire guide.",
+      "source_component": "Wire Feed Rolls",
+      "source_id": "entity:wire-feed-rolls",
+      "source_port": "material_out",
+      "sources": [
+        "6-4 Aligning Drive Rolls and Wire Guide, p30: 'Insert screwdriver, and turn screw in or out until drive roll groove lines up with wire guide'"
+      ],
+      "target_component": "Wire Guide",
+      "target_id": "entity:wire-guide",
+      "target_port": "material_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-05",
+        "miller-14",
+        "miller-15",
+        "miller-17"
+      ],
+      "id": "edge:wire-guide-to-liner",
+      "note": "Wire enters the cable liner from the guide. Carries the material_to_liner threshold (see value_map_notes): a low or high feeder output does not enter the liner \u2014 low = the wire slips and never reaches the tip (miller-44/45/46), high = excess pressure piles the wire up at the feeder (miller-48 bird nesting). The liner node is 'cable liner', not 'gun liner' \u2014 see the liner-duplicate warning.",
+      "source_component": "Wire Guide",
+      "source_id": "entity:wire-guide",
+      "source_port": "material_out",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: 'Push wire thru guides into gun'",
+        "8-17 Troubleshooting Guide, p44: 'Check size of contact tip and cable liner, replace if necessary'"
+      ],
+      "target_component": "cable liner",
+      "target_id": "entity:cable-liner",
+      "target_port": "material_in",
+      "value_map": "material_to_liner"
+    },
+    {
+      "cases": [
+        "miller-05",
+        "miller-14",
+        "miller-15",
+        "miller-17"
+      ],
+      "id": "edge:liner-to-gun",
+      "note": "The liner (inside the gun cable) delivers wire to the MIG Gun.",
+      "source_component": "cable liner",
+      "source_id": "entity:cable-liner",
+      "source_port": "material_out",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: 'Push wire thru guides into gun'",
+        "6-5 Troubleshooting, p31: 'Replace inlet guide, contact tip, and/or liner if necessary'"
+      ],
+      "target_component": "MIG Gun",
+      "target_id": "entity:mig-gun",
+      "target_port": "material_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02",
+        "miller-14",
+        "miller-15",
+        "miller-17"
+      ],
+      "id": "edge:gun-to-tip",
+      "note": "The gun delivers wire to the contact tip. RE-PROPOSED here: the compiled twin's metadata quarantined this edge ('source port material_out is not declared on MIG Gun') because the twin declares no ports; the quarantine is a property of the compiled twin, not of the manual.",
+      "source_component": "MIG Gun",
+      "source_id": "entity:mig-gun",
+      "source_port": "material_out",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: 'Press gun trigger until wire comes out of gun. Reinstall contact tip and nozzle'",
+        "8-17 Troubleshooting Guide, p44: 'Check size of contact tip and cable liner'"
+      ],
+      "target_component": "contact tip",
+      "target_id": "entity:contact-tip",
+      "target_port": "material_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02",
+        "miller-03"
+      ],
+      "id": "edge:unit-to-weld-output-terminal",
+      "note": "Unit weld output reaches the weld output terminal.",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "energy_out",
+      "sources": [
+        "4-4 Connecting To Weld Output Terminals, p13: 'Slide weld cable terminal onto weld output terminal and secure with nut so that weld cable terminal is tight against copper bar'",
+        "Figure 7-1 Circuit Diagram, p35: wire 46 POS is the weld output line"
+      ],
+      "target_component": "Weld Output Terminal",
+      "target_id": "entity:weld-output-terminal",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02",
+        "miller-03",
+        "miller-15"
+      ],
+      "id": "edge:weld-output-terminal-to-drive-housing",
+      "note": "The diagram's POS weld output connects to the motor drive housing (not to a separate cable node). The weld cable terminal + copper bar (4-4 p13) are the terminal hardware at this same node.",
+      "source_component": "Weld Output Terminal",
+      "source_id": "entity:weld-output-terminal",
+      "source_port": "energy_out",
+      "sources": [
+        "Figure 7-1 Circuit Diagram, p35: wire 46 POS terminates at MOTOR DRIVE HOUSING"
+      ],
+      "target_component": "drive housing",
+      "target_id": "entity:drive-housing",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-01",
+        "miller-02",
+        "miller-17"
+      ],
+      "id": "edge:drive-housing-to-gun-energy",
+      "note": "The gun receives weld current through its seating in the drive housing (the diagram's POS connection).",
+      "source_component": "drive housing",
+      "source_id": "entity:drive-housing",
+      "source_port": "energy_out",
+      "sources": [
+        "Figure 7-1 Circuit Diagram, p35: wire 46 POS -> MOTOR DRIVE HOUSING",
+        "8-17 Troubleshooting Guide, p44: 'Gun end not inserted into drive housing properly' \u2014 the gun seats in the drive housing"
+      ],
+      "target_component": "MIG Gun",
+      "target_id": "entity:mig-gun",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02",
+        "miller-17"
+      ],
+      "id": "edge:gun-to-tip-energy",
+      "note": "The gun carries welding current to the contact tip. RE-PROPOSED here: the compiled twin's metadata quarantined this edge too ('source port energy_out is not declared on MIG Gun').",
+      "source_component": "MIG Gun",
+      "source_id": "entity:mig-gun",
+      "source_port": "energy_out",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'No Weld Output; wire feeds. Replace contact tip' \u2014 the tip conducts the welding current",
+        "4-14 Threading Welding Wire, p20: contact tip reinstalled on the gun before welding"
+      ],
+      "target_component": "contact tip",
+      "target_id": "entity:contact-tip",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02"
+      ],
+      "id": "edge:unit-to-work-cable",
+      "note": "The work cable connects the unit's negative output terminal to the clamp (the arc return path).",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "energy_out",
+      "sources": [
+        "4-5 Installing Work Cable And Clamp, p13: item 3 Negative (-) Output Terminal \u2014 'Connect cable to terminal and cover connection with boot'",
+        "Figure 7-1 Circuit Diagram, p35: wire 43 NEG runs to the WORK CLAMP"
+      ],
+      "target_component": "work cable",
+      "target_id": "entity:work-cable",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02"
+      ],
+      "id": "edge:work-cable-to-work-clamp",
+      "note": "Work cable to work clamp.",
+      "source_component": "work cable",
+      "source_id": "entity:work-cable",
+      "source_port": "energy_out",
+      "sources": [
+        "4-5 Installing Work Cable And Clamp, p13 (procedure title and steps)",
+        "8-1 Typical MIG Process Connections, p36: Work Clamp in the process diagram"
+      ],
+      "target_component": "work clamp",
+      "target_id": "entity:work-clamp",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02"
+      ],
+      "id": "edge:work-clamp-to-workpiece",
+      "note": "The clamp is the return path to the workpiece. No workpiece->arc edge exists: the twin has no arc component (see warnings).",
+      "source_component": "work clamp",
+      "source_id": "entity:work-clamp",
+      "source_port": "energy_out",
+      "sources": [
+        "8-1 Typical MIG Process Connections, p36: Work Clamp -> Workpiece in the process diagram",
+        "6-5 Troubleshooting, p31: 'Connect work clamp to get good metal to metal contact'"
+      ],
+      "target_component": "workpiece",
+      "target_id": "entity:workpiece",
+      "target_port": "energy_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-06",
+        "miller-07",
+        "miller-16"
+      ],
+      "id": "edge:cylinder-to-regulator",
+      "note": "The gas cylinder supplies the regulator/flowmeter.",
+      "source_component": "gas cylinder",
+      "source_id": "entity:gas-cylinder",
+      "source_port": "supply_out",
+      "sources": [
+        "8-1 Typical MIG Process Connections, p36: Shielding Gas -> Regulator/Flowmeter",
+        "8-17 Troubleshooting Guide, p44: 'Open gas valve at cylinder and adjust flow rate'"
+      ],
+      "target_component": "Regulator/Flowmeter",
+      "target_id": "entity:regulator-flowmeter",
+      "target_port": "fluid_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-16"
+      ],
+      "id": "edge:regulator-to-feeder",
+      "note": "Gas hose from the flowmeter to the wire feeder. NOTE: 'Wire Feeder/Power Source' is the 8-1 diagram's label for the unit's feeder box; it duplicates the Millermatic 252 root (see warnings). The edge uses the diagram's label because 8-17 names the wire feeder as the hose endpoint.",
+      "source_component": "Regulator/Flowmeter",
+      "source_id": "entity:regulator-flowmeter",
+      "source_port": "fluid_out",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: 'Check gas hose between flowmeter and wire feeder'"
+      ],
+      "target_component": "Wire Feeder/Power Source",
+      "target_id": "entity:wire-feeder-power-source",
+      "target_port": "gas_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-16"
+      ],
+      "id": "edge:feeder-to-solenoid",
+      "note": "The solenoid is the feeder's gas valve, board-driven. In-series position read from the 8-17 hose endpoint + 5-3 gas shutoff + Figure 7-1 GS1; the diagram is electrical only and shows no gas hoses, so this edge is procedure-sourced.",
+      "source_component": "Wire Feeder/Power Source",
+      "source_id": "entity:wire-feeder-power-source",
+      "source_port": "gas_out",
+      "sources": [
+        "5-3 Jog Mode, p26: 'gas will shut off after 1 minute' \u2014 the unit shuts the shielding gas",
+        "Figure 7-1 Circuit Diagram, p34: gas solenoid GS1 wired to Process Control Board PC1 (wires 9/10, RC2-4/RC2-8)"
+      ],
+      "target_component": "Gas Solenoid Valve",
+      "target_id": "entity:gas-solenoid-valve",
+      "target_port": "fluid_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-06",
+        "miller-07",
+        "miller-16"
+      ],
+      "id": "edge:solenoid-to-gun",
+      "note": "The solenoid admits shielding gas to the gun.",
+      "source_component": "Gas Solenoid Valve",
+      "source_id": "entity:gas-solenoid-valve",
+      "source_port": "fluid_out",
+      "sources": [
+        "8-17 Troubleshooting Guide, p44: 'Gas solenoid valve not operating' -> 'Wire feeds, but no gas flows'",
+        "5-3 Jog Mode, p26: 'shielding gas output on MIG gun'"
+      ],
+      "target_component": "MIG Gun",
+      "target_id": "entity:mig-gun",
+      "target_port": "gas_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-07",
+        "miller-16"
+      ],
+      "id": "edge:gun-to-nozzle-gas",
+      "note": "Gas leaves the gun through the nozzle. The gas_flow@gun observable reads the gun's gas_out (upstream of the nozzle), so a plugged nozzle must drive that port absent via the seed rule \u2014 see the miller-53 open question in MAPPING_NOTES.md.",
+      "source_component": "MIG Gun",
+      "source_id": "entity:mig-gun",
+      "source_port": "gas_out",
+      "sources": [
+        "4-14 Threading Welding Wire, p20: 'Remove gun nozzle and contact tip'",
+        "8-9 Troubleshooting - Porosity, p41: 'Remove spatter from gun nozzle' (a gas-flow corrective action)",
+        "8-17 Troubleshooting Guide, p44: 'Gas nozzle plugged. Clean or replace gas nozzle.'"
+      ],
+      "target_component": "gas nozzle",
+      "target_id": "entity:gas-nozzle",
+      "target_port": "gas_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02",
+        "miller-12",
+        "miller-58"
+      ],
+      "id": "edge:input-power-to-breaker",
+      "note": "Mains input power feeds the building circuit breaker (the site's over-current protection for the receptacle circuit). Added 27 Nov 2026 (v2): the proof twin added Input Power as a component but the v1 list wired nothing to it, so the input-low / input-wrong seed effects had no topological path and O4 flagged them spurious.",
+      "source_component": "Input Power",
+      "source_id": "entity:input-power",
+      "source_port": "power_out",
+      "sources": [
+        "4-13 Selecting A Location And Connecting Input Power, p19: 'Connect unit to proper input voltage'",
+        "6-5 Troubleshooting, p31: 'Replace building line fuse or reset circuit breaker if open (see Section 4-13)'"
+      ],
+      "target_component": "Building Circuit Breaker",
+      "target_id": "entity:building-circuit-breaker",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-02"
+      ],
+      "id": "edge:breaker-to-receptacle",
+      "note": "The building circuit breaker feeds the receptacle outlet. Added 27 Nov 2026 (v2): the seed rule already asserts this mechanism (breaker tripped cuts receptacle power_out); the v1 list had no edge for it because the live twin has no breaker component.",
+      "source_component": "Building Circuit Breaker",
+      "source_id": "entity:building-circuit-breaker",
+      "source_port": "power_out",
+      "sources": [
+        "6-5 Troubleshooting, p31: 'Replace building line fuse or reset circuit breaker if open (see Section 4-13)'",
+        "4-13 Selecting A Location And Connecting Input Power, p19: items 2 Plug (NEMA Type 6-50P), 3 Receptacle [NEMA Type 6-50R], 4 Input Power Cord"
+      ],
+      "target_component": "receptacle outlet",
+      "target_id": "entity:receptacle-outlet",
+      "target_port": "power_in",
+      "value_map": "identity"
+    },
+    {
+      "cases": [
+        "miller-58"
+      ],
+      "id": "edge:unit-to-board",
+      "note": "The unit powers its internal control board PC1. Added 27 Nov 2026 (v2) so the input-wrong -> no-gas path has a topology: input power -> breaker -> receptacle -> cord -> disconnect -> power switch -> unit -> board -> solenoid -> gun -> nozzle. WEAKEST new link: PC1 runs on unit power is read from Figure 7-1 (PC1 in the unit's control circuit), not a procedure step \u2014 reviewer to confirm or overturn.",
+      "source_component": "Millermatic 252",
+      "source_id": "entity:millermatic-252",
+      "source_port": "power_out",
+      "sources": [
+        "Figure 7-1 Circuit Diagram, pp34-35: PROCESS CONTROL BOARD PC1 in the unit's control circuit",
+        "Figure 7-1 Circuit Diagram, p34: drive motor M wired to Process Control Board PC1 (RC2-5/RC2-9); gas solenoid GS1 wired to PC1 (wires 9/10, RC2-4/RC2-8)"
+      ],
+      "target_component": "Main Control Board",
+      "target_id": "entity:main-control-board",
+      "target_port": "signal_in",
+      "value_map": "switch_to_enable"
+    }
+  ],
+  "product": {
+    "manual": "Owner's Manual OM-230 693C (2007-11), 52 pp, owners-manual-om-230-693c.pdf",
+    "manufacturer": "Miller Electric",
+    "model": "Millermatic 252"
+  },
+  "required_chains": {
+    "miller-01": [
+      "Line Disconnect Switch",
+      "Power Switch",
+      "Millermatic 252",
+      "Drive Motor",
+      "Wire Feed Rolls",
+      "Wire Guide",
+      "cable liner",
+      "MIG Gun",
+      "contact tip"
+    ],
+    "miller-02": [
+      "Millermatic 252",
+      "Weld Output Terminal",
+      "drive housing",
+      "MIG Gun",
+      "contact tip"
+    ],
+    "miller-03": [
+      "receptacle outlet",
+      "input power cord",
+      "Line Disconnect Switch",
+      "Power Switch",
+      "Millermatic 252"
+    ],
+    "miller-04": [
+      "Fan-On-Demand Circuit",
+      "Fan Motor",
+      "Cooling Fan"
+    ],
+    "miller-05": [
+      "Drive Motor",
+      "Wire Feed Rolls",
+      "Wire Guide",
+      "cable liner",
+      "MIG Gun",
+      "contact tip"
+    ],
+    "miller-06": [
+      "gas cylinder",
+      "Regulator/Flowmeter",
+      "Wire Feeder/Power Source",
+      "Gas Solenoid Valve",
+      "MIG Gun",
+      "gas nozzle"
+    ],
+    "miller-07": [
+      "gas cylinder",
+      "Regulator/Flowmeter",
+      "Wire Feeder/Power Source",
+      "Gas Solenoid Valve",
+      "MIG Gun",
+      "gas nozzle"
+    ],
+    "miller-08": [],
+    "miller-09": [],
+    "miller-10": [],
+    "miller-11": [],
+    "miller-12": [],
+    "miller-13": [],
+    "miller-14": [
+      "Drive Motor",
+      "Wire Feed Rolls",
+      "Wire Guide",
+      "cable liner",
+      "MIG Gun",
+      "contact tip"
+    ],
+    "miller-15": [
+      "Drive Motor",
+      "Wire Feed Rolls",
+      "Wire Guide",
+      "cable liner",
+      "MIG Gun",
+      "contact tip"
+    ],
+    "miller-16": [
+      "gas cylinder",
+      "Regulator/Flowmeter",
+      "Wire Feeder/Power Source",
+      "Gas Solenoid Valve",
+      "MIG Gun",
+      "gas nozzle"
+    ],
+    "miller-17": [
+      "Millermatic 252",
+      "Weld Output Terminal",
+      "drive housing",
+      "MIG Gun",
+      "contact tip"
+    ]
+  },
+  "required_chains_note": "Proposed O5 required chains for the Test 1/1b run prep (the oracle ships required_chain: [] for Miller). miller-08..miller-13 have no chain: their observable is weld_quality, which has no twin component to chain through. miller-02's chain is the weld-current path; its ground-return path (Millermatic 252 -> work cable -> work clamp -> workpiece) is a secondary chain, not the required one. miller-17's chain is the weld-current path; its wire-slip causes (miller-59/60) follow the miller-14 wire chain.",
+  "review": {
+    "note": "Hand-confirmed edges: each edge is recorded here with its manual source (procedure page, process diagram 8-1, or Figure 7-1 circuit diagram read visually from the rendered PDF). Invent NO edges: an edge not in this list does not exist for the compiler. 28 edges in v1 \u2014 power chain, wire chain, weld-current chain (to the tip; no arc node exists), ground return (to the workpiece; no arc node exists), gas chain, fan chain, meter power. Nothing is copied from the OMNIPRO edge list; where a value_map or port convention matches OMNIPRO it is noted as such and re-sourced to the Miller manual. 27 Nov 2026 (v2): 3 edges added after the 9/38 proof-twin run \u2014 input-power-to-breaker, breaker-to-receptacle, unit-to-board. The v1 list was written for the live twin, which has no Input Power / Building Circuit Breaker / Main Control Board components, so those seed effects had no topological path and O4 flagged them spurious. The three board CONTROL relations (board -> drive motor, board -> solenoid, board -> unit) live ONLY in backend/simulation/miller_proof.py relations, not here: the board's control_out carries no nominal value and the unit has no control port, so no link edge can carry them.",
+    "reviewed_at": null,
+    "reviewer": null,
+    "status": "draft-for-review"
+  },
+  "scope_note": "The twin has no Welding Arc component, so the weld-current chain ends at the contact tip and the ground return ends at the workpiece; the arc itself (and weld_quality) cannot be edged. The twin declares no ports at all, so source/target ports are reviewed TARGET ports for the seed step. The compiled twin's metadata quarantined edge:gun-to-tip and edge:gun-to-tip-energy for undeclared ports; both are re-proposed here with their manual sources. Control ancestry is split: the three power links above are real edges; the board's control of the drive motor, the solenoid and the unit's weld output is relations-only in miller_proof.py (27 Nov 2026) \u2014 see the review note.",
+  "status": "reviewed-edge-list",
+  "twin": {
+    "components": 96,
+    "id": "a7a67556-495f-488e-8742-1040b7397229"
+  },
+  "value_map_notes": {
+    "material_to_liner": "As OMNIPRO v3 (restored threshold): a low or high feeder output does not reach the liner. Low = the wire slips / feeds too little to advance (miller-44/45/46: feeder low, tip absent); high = excess pressure piles the wire up at the feeder (miller-48 bird nesting: feeder high, tip absent). Only a normal feed enters the liner.",
+    "switch_to_enable": "As OMNIPRO v3: a closed switch passes power (electrical normal); the motor's enable input is a signal (high = asserted)."
+  },
+  "value_maps": {
+    "identity": {
+      "absent": "absent",
+      "high": "high",
+      "low": "low",
+      "normal": "normal",
+      "unknown": "unknown"
+    },
+    "material_to_liner": {
+      "absent": "absent",
+      "high": "absent",
+      "low": "absent",
+      "normal": "normal",
+      "unknown": "unknown"
+    },
+    "switch_to_enable": {
+      "absent": "absent",
+      "low": "low",
+      "normal": "high",
+      "unknown": "unknown"
+    }
+  },
+  "version": "miller-edge-list-v2",
+  "warnings": [
+    "LINER DUPLICATE: the twin carries both 'cable liner' (entity:cable-liner) and 'gun liner' (entity:gun-liner). The manual uses 'cable liner' when it sizes the liner (8-17 miller-47/49/60) and bare 'liner' elsewhere (6-5 p31; 8-17 miller-51 'Dirty or damaged (kinked) liner'); the oracle splits liner faults between the two (miller-19/51 Gun Liner; miller-49/60 Cable Liner). Edges use 'cable liner' only. Do NOT merge the two on name alone (standing rule) \u2014 the reviewer must decide whether they are one part or two.",
+    "WELDING WIRE AMBIGUOUS: two twin components normalise to 'welding wire' (entity:welding-wire-extends-from-nozzle-feed-system, entity:welding-wire-extends-out-of-nozzle). No edge uses a Welding Wire node; the wire is carried by the material flow itself.",
+    "UNIT DUPLICATES: 'Millermatic 252', 'Wire Feeder/Power Source', 'welding power source', 'Unit' and 'Welding Unit' all denote the unit. Edges use Millermatic 252 as the root, except edge:regulator-to-feeder / edge:feeder-to-solenoid, which use 'Wire Feeder/Power Source' because 8-17 names the wire feeder as the gas-hose endpoint and 8-1 labels the box that way. If the reviewer merges them, re-point those two edges to the root.",
+    "INLET WIRE GUIDE AMBIGUOUS: two twin components, 'Inlet Wire Guide (056 192)' and '(056 193)' (Section 9-1, p46: different wire sizes). No edge uses either; the wire-guide node is the generic 'Wire Guide' from 6-4 p30.",
+    "DISCONNECT BOX: 'disconnect box' and 'Line Disconnect Switch' both cover the 4-13 disconnect device. Edges use the Line Disconnect Switch (the name the oracle's fault uses).",
+    "DRIVE ROLL VARIANTS: generic 'Drive Roll' plus five part-numbered Drive Rolls (053 695, 053 697, 053 700, 087 130, 203 526 \u2014 Section 9-1, p46) are the interchangeable parts (6-3 p29); the feeder node is 'Wire Feed Rolls' (8-17 wording). No edge uses a Drive Roll component.",
+    "NO ARC NODE: no Welding Arc component exists in the twin, so no tip->arc, gun->arc-gas, ground->arc or workpiece->arc edge can be written. Weld output is read at the Millermatic 252 root instead.",
+    "NO TRIGGER NODE: no Trigger component exists in the twin (Figure 7-1 p35 shows RC1 1 TRIG / 2 TRIG (RTN) lines to PC1; 4-6 p13 names the Gun Trigger Plug). No trigger edge exists; miller-03 and miller-06 cannot be edged.",
+    "NO BOARD NODE: the main control board is PROCESS CONTROL BOARD PC1 (Figure 7-1, pp34-35); the meters live on USER INTERFACE DISPLAY BOARD PC2. Neither is a twin component, so no board edges exist; miller-04/08/11/14/21 cannot be edged. The main rectifier (miller-11) and transformer T1 / SCR module SR1 are likewise absent (the twin's 'inverter' is not T1 \u2014 do not conflate).",
+    "NO JUMPER-LINK NODE: the input voltage jumper links (TE1 in Figure 7-1 p34; 4-11 p17) have no twin component. miller-13 and miller-20 are settings rows and are not scored.",
+    "GAS HOSE: no 'Gas Hose' twin component ('hoses' only). The gas-hose segments named in miller-55 (flowmeter-to-feeder; in the gun and cable assembly) are carried by edge:regulator-to-feeder and the gun/cable assembly edges, not by a hose node.",
+    "TERMINAL HARDWARE: 'Weld Cable Terminal', 'Copper Bar' (4-4 p13) and 'gun weld cable' are hardware on the weld-output path, not separate flow nodes; no edges use them. The weld-output path runs unit -> Weld Output Terminal -> drive housing -> gun.",
+    "ACCESSORY GUNS: Spoolmatic 15A/30A, XR Aluma-Pro, XR Edge, XR-A, XR-A Python and Spool Gun components are accessory guns (4-6/4-7); the scored path uses the MIG Gun only.",
+    "FAN-ON-DEMAND CIRCUIT: Figure 7-1 labels the fan motor FM but no separate fan-on-demand block is identifiable in the diagram; edge:fan-circuit-to-fan-motor rests on the 6-5 remedy alone (flagged on the edge).",
+    "OUT OF ORACLE SCOPE: 6-5 continues on printed p32 with a second table ('No wire feed.', 10 remedies including HL.P 005). The oracle's 63 parser rows do not cover p32, so no edges, injections or repair actions are written for it here; that is oracle work, not twin work."
+  ]
+}

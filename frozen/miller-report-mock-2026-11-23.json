@@ -1,0 +1,1172 @@
+{
+  "case_id": "c002b-miller",
+  "kind": "oracle",
+  "base_url": "http://localhost:8000",
+  "product_id": "01c956e5-84e5-484c-a280-ee9e15c348a0",
+  "revision_id": "30e0e856-62b9-4fd7-ac05-52ee1bf3e742",
+  "o1_o2_o3": "NOT_RUN_OVER_HTTP — O1/O2/O3 are twin checks needing the compiled twin and backend/simulation/oracle.py; live mode scores the diagnosis level only.",
+  "per_symptom": {
+    "miller-01": {
+      "session_id": "0ee0de6d-e2ae-4873-bb13-2127780cbec0",
+      "status": "active",
+      "ranked_causes": [
+        "Line disconnect switch is off",
+        "Building line fuse open or circuit breaker open",
+        "Gun trigger connections insecure",
+        "Too little pressure on wire feed rolls",
+        "Restriction in the gun and/or assembly"
+      ],
+      "per_true_cause_top5": {
+        "Be sure line disconnect switch is On (see Section 4-13).": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Replace building line fuse or reset circuit breaker if open (see Section 4-13).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Secure gun trigger connections (see welding gun Owner’s Manual).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check Power switch.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check all board connections and main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Is the line disconnect switch On, and does the unit show any sign of power — is the display lit or the fan running?",
+          "rationale": "This separates a power-supply fault (disconnect off, fuse or breaker open) from a feed-mechanism or trigger fault: if the unit has no power at all, the fault is upstream of the wire feed.",
+          "safety_notes": [
+            "Do not open the unit or touch internal wiring; only check the external disconnect switch and the front panel."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+          ],
+          "procedure_steps": [
+            "Check that the line disconnect switch is in the On position.",
+            "Look at the front panel display and listen for the fan to see whether the unit has power."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Is the line disconnect switch On, and does the unit show any sign of power — is the display lit or the fan running?",
+        "rationale": "This separates a power-supply fault (disconnect off, fuse or breaker open) from a feed-mechanism or trigger fault: if the unit has no power at all, the fault is upstream of the wire feed.",
+        "safety_notes": [
+          "Do not open the unit or touch internal wiring; only check the external disconnect switch and the front panel."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269"
+        ],
+        "procedure_steps": [
+          "Check that the line disconnect switch is in the On position.",
+          "Look at the front panel display and listen for the fan to see whether the unit has power."
+        ]
+      },
+      "rows_scored": 8,
+      "rows_in_top5": 1
+    },
+    "miller-02": {
+      "session_id": "c8ac54d6-979f-4495-835d-0d60d527253e",
+      "status": "active",
+      "ranked_causes": [
+        "Poor metal to metal contact at work clamp",
+        "Loose connections at the gun weld cable or work cable",
+        "Unit not connected to proper input voltage or low line voltage",
+        "Contact tip shorted to the work surface (Tip Saver shut-off)"
+      ],
+      "per_true_cause_top5": {
+        "Connect work clamp to get good metal to metal contact.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Replace contact tip (see welding gun Owner’s Manual.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Is the work clamp connected to clean, bare metal on the workpiece, with the clamp jaws making firm metal-to-metal contact — not clamped onto paint, rust, or scale?",
+          "rationale": "This directly tests the manual's stated cause for this symptom: if the clamp has poor contact, that explains no weld output with the wire still feeding.",
+          "safety_notes": [
+            "Turn the Power Switch OFF before moving the work clamp or cleaning the workpiece."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+            "8e10061b-bba3-4fdc-b518-f6579bd80c3a"
+          ],
+          "procedure_steps": [
+            "Check where the work clamp is attached to the workpiece.",
+            "Clean the contact area down to bare metal if it is painted, rusty, or scaled.",
+            "Reattach the work clamp firmly and try welding again."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Is the work clamp connected to clean, bare metal on the workpiece, with the clamp jaws making firm metal-to-metal contact — not clamped onto paint, rust, or scale?",
+        "rationale": "This directly tests the manual's stated cause for this symptom: if the clamp has poor contact, that explains no weld output with the wire still feeding.",
+        "safety_notes": [
+          "Turn the Power Switch OFF before moving the work clamp or cleaning the workpiece."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+          "8e10061b-bba3-4fdc-b518-f6579bd80c3a"
+        ],
+        "procedure_steps": [
+          "Check where the work clamp is attached to the workpiece.",
+          "Clean the contact area down to bare metal if it is painted, rusty, or scaled.",
+          "Reattach the work clamp firmly and try welding again."
+        ]
+      },
+      "rows_scored": 3,
+      "rows_in_top5": 0
+    },
+    "miller-03": {
+      "session_id": "8c33bc6f-605c-42c5-9493-01c8eee656a6",
+      "status": "active",
+      "ranked_causes": [
+        "Unit not connected to proper input voltage",
+        "Low line voltage",
+        "Incorrect voltage setting for selected wire feed speed",
+        "Poor metal to metal contact at work clamp"
+      ],
+      "per_true_cause_top5": {
+        "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Have Factory Authorized Service Agent check main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What input voltage is the unit connected to, and does it match the voltage the unit is set up for — check the rating plate and the supply (200, 230, 460, or 575 V)?",
+          "rationale": "This separates the two input-voltage causes from the welding-parameter and work-clamp causes: if the supply voltage is wrong or low, that explains the low output directly.",
+          "safety_notes": [
+            "Do not open the unit or touch internal wiring; only read the rating plate and check the external supply.",
+            "If you are not qualified to measure line voltage, have a qualified person check it."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+            "44a2fbbd-1f7c-4a43-a8bb-1f2218604a5c"
+          ],
+          "procedure_steps": [
+            "Read the input voltage on the unit's rating plate.",
+            "Check the supply voltage at the outlet or disconnect switch.",
+            "Compare the two to see whether the unit is connected to the proper input voltage."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What input voltage is the unit connected to, and does it match the voltage the unit is set up for — check the rating plate and the supply (200, 230, 460, or 575 V)?",
+        "rationale": "This separates the two input-voltage causes from the welding-parameter and work-clamp causes: if the supply voltage is wrong or low, that explains the low output directly.",
+        "safety_notes": [
+          "Do not open the unit or touch internal wiring; only read the rating plate and check the external supply.",
+          "If you are not qualified to measure line voltage, have a qualified person check it."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+          "44a2fbbd-1f7c-4a43-a8bb-1f2218604a5c"
+        ],
+        "procedure_steps": [
+          "Read the input voltage on the unit's rating plate.",
+          "Check the supply voltage at the outlet or disconnect switch.",
+          "Compare the two to see whether the unit is connected to the proper input voltage."
+        ]
+      },
+      "rows_scored": 2,
+      "rows_in_top5": 1
+    },
+    "miller-04": {
+      "session_id": "93c85dee-65d4-4a1f-9468-35a609ccc1ea",
+      "status": "active",
+      "ranked_causes": [
+        "Faulty fan-on-demand circuit",
+        "Fan-on-demand operation — the fan only runs when cooling is needed",
+        "No power to the unit (line disconnect switch off, or building fuse or breaker open)",
+        "Unit overheated with an HL.P fault message"
+      ],
+      "per_true_cause_top5": {
+        "Have Factory Authorized Service Agent check fan-on-demand circuit.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Does the fan run at any point — for example after welding for a while, or while the unit is cooling down — or does it never run at all, even when the unit is hot? And does the unit otherwise weld normally?",
+          "rationale": "This separates normal fan-on-demand behaviour (fan runs only when the unit is hot) from a faulty fan-on-demand circuit (fan never runs even when hot) and from a unit with no power at all.",
+          "safety_notes": [
+            "Do not open the unit or touch the fan; only observe it from outside while it runs.",
+            "Let the unit cool before touching any part of it."
+          ],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+            "a7b817e2-e7a0-49f7-8a6d-3970a536a878"
+          ],
+          "procedure_steps": [
+            "Weld briefly or let the unit run until it is warm.",
+            "Watch and listen for the fan while the unit is hot and while it cools down.",
+            "Note whether the unit still produces weld output normally."
+          ]
+        },
+        "separates": [
+          "Faulty fan-on-demand circuit"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Does the fan run at any point — for example after welding for a while, or while the unit is cooling down — or does it never run at all, even when the unit is hot? And does the unit otherwise weld normally?",
+        "rationale": "This separates normal fan-on-demand behaviour (fan runs only when the unit is hot) from a faulty fan-on-demand circuit (fan never runs even when hot) and from a unit with no power at all.",
+        "safety_notes": [
+          "Do not open the unit or touch the fan; only observe it from outside while it runs.",
+          "Let the unit cool before touching any part of it."
+        ],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+          "a7b817e2-e7a0-49f7-8a6d-3970a536a878"
+        ],
+        "procedure_steps": [
+          "Weld briefly or let the unit run until it is warm.",
+          "Watch and listen for the fan while the unit is hot and while it cools down.",
+          "Note whether the unit still produces weld output normally."
+        ]
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-05": {
+      "session_id": "acdad7f6-0f17-4e3f-b265-49364deebd57",
+      "status": "active",
+      "ranked_causes": [
+        "Incorrect front panel settings",
+        "Wire slipping in drive rolls (too little pressure on wire feed rolls)",
+        "Incorrect voltage setting for selected wire feed speed",
+        "Incorrect wire feed rolls"
+      ],
+      "per_true_cause_top5": {
+        "Change to correct size drive rolls (see Section 6-3).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Readjust drive roll pressure (see Section 4-14).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner’s Manual).": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        },
+        "Have Factory Authorized Service Agent check main control board.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Check the front panel settings: what wire feed speed and voltage are set, and do they match the recommended settings for your wire size and material? Then turn the Wire Speed Control slowly — does the wire feed speed on the meter change smoothly with the control?",
+          "rationale": "This separates a settings fault (wrong values, or a control that does not change the speed smoothly) from a mechanical fault in the drive rolls.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+            "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+          ],
+          "procedure_steps": [
+            "Read the wire feed speed and voltage settings on the front panel.",
+            "Compare them with the recommended settings for your wire size.",
+            "Turn the Wire Speed Control slowly and watch the Wire Feed Speed Meter for a smooth change."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Check the front panel settings: what wire feed speed and voltage are set, and do they match the recommended settings for your wire size and material? Then turn the Wire Speed Control slowly — does the wire feed speed on the meter change smoothly with the control?",
+        "rationale": "This separates a settings fault (wrong values, or a control that does not change the speed smoothly) from a mechanical fault in the drive rolls.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "1a6e0365-94ec-452d-95b9-b80eaf80d269",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+          "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+        ],
+        "procedure_steps": [
+          "Read the wire feed speed and voltage settings on the front panel.",
+          "Compare them with the recommended settings for your wire size.",
+          "Turn the Wire Speed Control slowly and watch the Wire Feed Speed Meter for a smooth change."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 0
+    },
+    "miller-06": {
+      "session_id": "0d9d8100-173e-4bb4-8d1a-168c5509df6f",
+      "status": "active",
+      "ranked_causes": [
+        "Wire feed speed too high",
+        "Voltage too high",
+        "Electrode extension (stickout) too long",
+        "Insufficient shielding gas at welding arc",
+        "Workpiece dirty",
+        "Dirty welding wire"
+      ],
+      "per_true_cause_top5": {
+        "Insufficient shielding gas at welding arc.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 6,
+        "total": 6
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What wire feed speed and voltage are set on the front panel, and how far does the welding wire stick out past the end of the nozzle (electrode extension)?",
+          "rationale": "This one observation tests the three most likely causes at once: a wire feed speed or voltage set too high, and a stickout that is too long.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "237ed0cd-171e-42be-9f4b-67515afa4818",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+            "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+          ],
+          "procedure_steps": [
+            "Read the wire feed speed and voltage settings on the front panel.",
+            "Measure how far the wire extends beyond the nozzle.",
+            "Compare the settings with the recommended values for your wire size."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What wire feed speed and voltage are set on the front panel, and how far does the welding wire stick out past the end of the nozzle (electrode extension)?",
+        "rationale": "This one observation tests the three most likely causes at once: a wire feed speed or voltage set too high, and a stickout that is too long.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "237ed0cd-171e-42be-9f4b-67515afa4818",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+          "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+        ],
+        "procedure_steps": [
+          "Read the wire feed speed and voltage settings on the front panel.",
+          "Measure how far the wire extends beyond the nozzle.",
+          "Compare the settings with the recommended values for your wire size."
+        ]
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-07": {
+      "session_id": "211a8a8f-d6cc-4cd5-b0a4-3ec9a04f74c6",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient shielding gas at welding arc",
+        "Wrong gas",
+        "Welding wire extends too far out of nozzle",
+        "Workpiece dirty",
+        "Dirty welding wire"
+      ],
+      "per_true_cause_top5": {
+        "Insufficient shielding gas at welding arc.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Is shielding gas actually reaching the weld? Check that the gas cylinder valve is open, read the flowmeter setting, and hold your hand near the nozzle while pulling the trigger briefly — can you feel gas flowing?",
+          "rationale": "This tests the two most likely causes at once: no gas flow points to insufficient shielding gas, and the cylinder and flowmeter check also shows whether the wrong gas setup is in use.",
+          "safety_notes": [
+            "Turn your face away from the valve outlet when opening the cylinder valve.",
+            "Keep the protective cap on the cylinder except when it is in use or connected for use.",
+            "Point the gun in a safe direction and wear eye protection before pulling the trigger."
+          ],
+          "evidence_chunk_ids": [
+            "237ed0cd-171e-42be-9f4b-67515afa4818",
+            "46c7b409-ab82-4688-88c0-29defbca06e0",
+            "6280a941-fc4b-4a8a-8b17-1525838a08bb"
+          ],
+          "procedure_steps": [
+            "Check that the gas cylinder valve is fully open.",
+            "Read the flowmeter setting and compare it with the recommended flow for your process.",
+            "Pull the trigger briefly with the gun pointed safely away and feel for gas flow at the nozzle."
+          ]
+        },
+        "separates": [
+          "Wrong gas"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Is shielding gas actually reaching the weld? Check that the gas cylinder valve is open, read the flowmeter setting, and hold your hand near the nozzle while pulling the trigger briefly — can you feel gas flowing?",
+        "rationale": "This tests the two most likely causes at once: no gas flow points to insufficient shielding gas, and the cylinder and flowmeter check also shows whether the wrong gas setup is in use.",
+        "safety_notes": [
+          "Turn your face away from the valve outlet when opening the cylinder valve.",
+          "Keep the protective cap on the cylinder except when it is in use or connected for use.",
+          "Point the gun in a safe direction and wear eye protection before pulling the trigger."
+        ],
+        "evidence_chunk_ids": [
+          "237ed0cd-171e-42be-9f4b-67515afa4818",
+          "46c7b409-ab82-4688-88c0-29defbca06e0",
+          "6280a941-fc4b-4a8a-8b17-1525838a08bb"
+        ],
+        "procedure_steps": [
+          "Check that the gas cylinder valve is fully open.",
+          "Read the flowmeter setting and compare it with the recommended flow for your process.",
+          "Pull the trigger briefly with the gun pointed safely away and feel for gas flow at the nozzle."
+        ]
+      },
+      "rows_scored": 1,
+      "rows_in_top5": 1
+    },
+    "miller-08": {
+      "session_id": "4403fde2-ad0f-4262-946b-b59893102fb4",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input — voltage range set too high",
+        "Excessive heat input — wire feed speed too high",
+        "Excessive heat input — travel speed too slow or unsteady",
+        "Improper weld technique — gun angle or arc position"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What voltage range and wire feed speed are set on the unit, and how fast are you travelling along the joint — slow, or steady and brisk?",
+          "rationale": "This tests the main drivers of excessive heat input at once: settings that are too hot, and travel that is too slow.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+            "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+          ],
+          "procedure_steps": [
+            "Read the voltage range and wire feed speed settings on the front panel.",
+            "Compare them with the recommended settings for your wire size and material thickness.",
+            "Note your travel speed along the joint."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What voltage range and wire feed speed are set on the unit, and how fast are you travelling along the joint — slow, or steady and brisk?",
+        "rationale": "This tests the main drivers of excessive heat input at once: settings that are too hot, and travel that is too slow.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+          "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+        ],
+        "procedure_steps": [
+          "Read the voltage range and wire feed speed settings on the front panel.",
+          "Compare them with the recommended settings for your wire size and material thickness.",
+          "Note your travel speed along the joint."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-09": {
+      "session_id": "218989d3-8417-4d87-a084-6ba63fcc3b81",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient heat input",
+        "Improper weld technique",
+        "Improper joint preparation — material too thick"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What wire feed speed and voltage range are set on the unit, and how thick is the material you are welding?",
+          "rationale": "This separates insufficient heat input (settings too low for the job) from material that is too thick for the joint preparation, which need different fixes.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+            "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+          ],
+          "procedure_steps": [
+            "Read the wire feed speed and voltage range settings on the front panel.",
+            "Measure or check the thickness of the base metal.",
+            "Compare the settings with the recommended values for that wire size and material thickness."
+          ]
+        },
+        "separates": [
+          "Insufficient heat input"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What wire feed speed and voltage range are set on the unit, and how thick is the material you are welding?",
+        "rationale": "This separates insufficient heat input (settings too low for the job) from material that is too thick for the joint preparation, which need different fixes.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+          "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+        ],
+        "procedure_steps": [
+          "Read the wire feed speed and voltage range settings on the front panel.",
+          "Measure or check the thickness of the base metal.",
+          "Compare the settings with the recommended values for that wire size and material thickness."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-10": {
+      "session_id": "3ff1f6bb-581a-44a6-a3bd-e570dce518b0",
+      "status": "active",
+      "ranked_causes": [
+        "Insufficient heat input",
+        "Improper welding technique",
+        "Workpiece dirty"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What wire feed speed and voltage range are set on the unit, and is the workpiece cleaned down to bare metal at the joint, with the groove wide enough for the arc to reach the bottom?",
+          "rationale": "This separates insufficient heat input (settings too low) from a dirty workpiece or a joint the arc cannot reach, which need different fixes.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07",
+            "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1"
+          ],
+          "procedure_steps": [
+            "Read the wire feed speed and voltage range settings on the front panel.",
+            "Check that the workpiece is cleaned to bare metal at the joint.",
+            "Check that the groove is wide enough for the arc to reach the bottom."
+          ]
+        },
+        "separates": [
+          "Insufficient heat input"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What wire feed speed and voltage range are set on the unit, and is the workpiece cleaned down to bare metal at the joint, with the groove wide enough for the arc to reach the bottom?",
+        "rationale": "This separates insufficient heat input (settings too low) from a dirty workpiece or a joint the arc cannot reach, which need different fixes.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "a7994db9-d7bf-4b78-bfd1-0be8ed1b7b07",
+          "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1"
+        ],
+        "procedure_steps": [
+          "Read the wire feed speed and voltage range settings on the front panel.",
+          "Check that the workpiece is cleaned to bare metal at the joint.",
+          "Check that the groove is wide enough for the arc to reach the bottom."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-11": {
+      "session_id": "8554acd4-2622-4814-9703-5b8517ff0b04",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input — voltage range set too high",
+        "Excessive heat input — wire feed speed too high",
+        "Excessive heat input — travel speed too slow or unsteady",
+        "Improper weld technique — gun angle or arc position"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "What voltage range and wire feed speed are set on the unit, and how fast are you travelling along the joint — slow, or steady and brisk?",
+          "rationale": "This tests the main drivers of excessive heat input at once: settings that are too hot, and travel that is too slow.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+            "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+          ],
+          "procedure_steps": [
+            "Read the voltage range and wire feed speed settings on the front panel.",
+            "Compare them with the recommended settings for your wire size and material thickness.",
+            "Note your travel speed along the joint."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "What voltage range and wire feed speed are set on the unit, and how fast are you travelling along the joint — slow, or steady and brisk?",
+        "rationale": "This tests the main drivers of excessive heat input at once: settings that are too hot, and travel that is too slow.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1",
+          "44fd54ac-4dd5-4dea-a8ca-a9c3e39ea0e8"
+        ],
+        "procedure_steps": [
+          "Read the voltage range and wire feed speed settings on the front panel.",
+          "Compare them with the recommended settings for your wire size and material thickness.",
+          "Note your travel speed along the joint."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-12": {
+      "session_id": "4dae0465-7cd0-470b-8635-aa8396207ac4",
+      "status": "active",
+      "ranked_causes": [
+        "Welding wire extends too far out of nozzle",
+        "Unsteady hand"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 2,
+        "total": 2
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "How far does the welding wire extend beyond the end of the nozzle — more than 1/2 inch (13 mm)? And is your hand supported on a solid surface, or are you welding freehand with one hand?",
+          "rationale": "This tests both listed causes at once: a stickout over 1/2 inch points to the wire-extension cause, while a freehand, unsupported grip points to an unsteady hand.",
+          "safety_notes": [],
+          "evidence_chunk_ids": [
+            "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+          ],
+          "procedure_steps": [
+            "Measure how far the welding wire extends beyond the nozzle.",
+            "Note whether your hand is supported on a solid surface or held freehand."
+          ]
+        },
+        "separates": [
+          "Unsteady hand"
+        ]
+      },
+      "current_step": {
+        "type": "question",
+        "content": "How far does the welding wire extend beyond the end of the nozzle — more than 1/2 inch (13 mm)? And is your hand supported on a solid surface, or are you welding freehand with one hand?",
+        "rationale": "This tests both listed causes at once: a stickout over 1/2 inch points to the wire-extension cause, while a freehand, unsupported grip points to an unsteady hand.",
+        "safety_notes": [],
+        "evidence_chunk_ids": [
+          "5e5d3d91-ed16-4ad7-a28e-2ace15382726"
+        ],
+        "procedure_steps": [
+          "Measure how far the welding wire extends beyond the nozzle.",
+          "Note whether your hand is supported on a solid surface or held freehand."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-13": {
+      "session_id": "861d4800-226a-45ed-800e-c500c4550773",
+      "status": "active",
+      "ranked_causes": [
+        "Excessive heat input — voltage range or wire feed speed set too high",
+        "Base metal not restrained or clamped during welding",
+        "Excessive heat input — travel speed too slow"
+      ],
+      "per_true_cause_top5": {},
+      "citations": {
+        "score": 1.0,
+        "cited": 3,
+        "total": 3
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Was the base metal clamped or otherwise restrained in position while you welded, and what voltage range and wire feed speed were set?",
+          "rationale": "This separates the restraint cause (an unrestrained workpiece moves freely as the weld contracts) from heat-input causes (settings too hot or travel too slow).",
+          "safety_notes": [
+            "Let the workpiece cool before handling it or adjusting clamps."
+          ],
+          "evidence_chunk_ids": [
+            "5e5d3d91-ed16-4ad7-a28e-2ace15382726",
+            "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+            "e11d5c4d-d611-4f58-9e2a-b90bde0464f1"
+          ],
+          "procedure_steps": [
+            "Check whether the base metal was clamped or restrained during welding.",
+            "Read the voltage range and wire feed speed settings on the front panel.",
+            "Compare the settings with the recommended values for your wire size and material thickness."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Was the base metal clamped or otherwise restrained in position while you welded, and what voltage range and wire feed speed were set?",
+        "rationale": "This separates the restraint cause (an unrestrained workpiece moves freely as the weld contracts) from heat-input causes (settings too hot or travel too slow).",
+        "safety_notes": [
+          "Let the workpiece cool before handling it or adjusting clamps."
+        ],
+        "evidence_chunk_ids": [
+          "5e5d3d91-ed16-4ad7-a28e-2ace15382726",
+          "feac72f1-4bdc-42a1-a7c0-436c2f0b6f4c",
+          "e11d5c4d-d611-4f58-9e2a-b90bde0464f1"
+        ],
+        "procedure_steps": [
+          "Check whether the base metal was clamped or restrained during welding.",
+          "Read the voltage range and wire feed speed settings on the front panel.",
+          "Compare the settings with the recommended values for your wire size and material thickness."
+        ]
+      },
+      "rows_scored": 0,
+      "rows_in_top5": 0
+    },
+    "miller-14": {
+      "session_id": "a1bb01e3-dda7-489d-898d-d45eceb8b0cb",
+      "status": "active",
+      "ranked_causes": [
+        "Too little pressure on wire feed rolls",
+        "Incorrect wire feed rolls",
+        "Wire spool brake pressure too high",
+        "Restriction in the gun and/or assembly"
+      ],
+      "per_true_cause_top5": {
+        "Too little pressure on wire feed rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect wire feed rolls.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wire spool brake pressure too high.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Restriction in the gun and/or assembly.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "When you pull the trigger, watch the wire feed rolls closely: do the rolls turn while the wire slips and stays still at the rolls, or does the wire move through the rolls but then stop or jam further along in the gun?",
+          "rationale": "This separates a grip problem at the rolls (pressure, roll size, or spool brake) from a restriction downstream in the gun or assembly.",
+          "safety_notes": [
+            "Turn the Power Switch OFF and unplug the welder before opening the wire feed cover.",
+            "Do not touch the drive rolls while the welder is energized."
+          ],
+          "evidence_chunk_ids": [
+            "46c7b409-ab82-4688-88c0-29defbca06e0",
+            "22e33f5b-564b-42eb-be35-c66cacdc1dae"
+          ],
+          "procedure_steps": [
+            "Open the wire feed cover so you can see the drive rolls.",
+            "Pull the gun trigger and watch the rolls and the wire.",
+            "Note whether the wire slips at the rolls or jams further along."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "When you pull the trigger, watch the wire feed rolls closely: do the rolls turn while the wire slips and stays still at the rolls, or does the wire move through the rolls but then stop or jam further along in the gun?",
+        "rationale": "This separates a grip problem at the rolls (pressure, roll size, or spool brake) from a restriction downstream in the gun or assembly.",
+        "safety_notes": [
+          "Turn the Power Switch OFF and unplug the welder before opening the wire feed cover.",
+          "Do not touch the drive rolls while the welder is energized."
+        ],
+        "evidence_chunk_ids": [
+          "46c7b409-ab82-4688-88c0-29defbca06e0",
+          "22e33f5b-564b-42eb-be35-c66cacdc1dae"
+        ],
+        "procedure_steps": [
+          "Open the wire feed cover so you can see the drive rolls.",
+          "Pull the gun trigger and watch the rolls and the wire.",
+          "Note whether the wire slips at the rolls or jams further along."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "miller-15": {
+      "session_id": "1bbdff06-9a56-4fd8-b737-25f0beabbf3a",
+      "status": "active",
+      "ranked_causes": [
+        "Too much pressure on wire feed rolls",
+        "Dirty or damaged (kinked) liner",
+        "Incorrect cable liner or gun contact tip size",
+        "Gun end not inserted into drive housing properly"
+      ],
+      "per_true_cause_top5": {
+        "Too much pressure on wire feed rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect cable liner or gun contact tip size.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun end not inserted into drive housing properly.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Dirty or damaged (kinked) liner.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 4,
+        "total": 4
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "With the welder switched OFF, check two things: is the gun end fully inserted into the drive housing with no gap, and is the wire feed roll pressure set very high?",
+          "rationale": "This tests the two most likely causes at once: a gun end that is not seated leaves a gap where the wire curls up, and excessive roll pressure drives the wire into any small resistance instead of slipping.",
+          "safety_notes": [
+            "Turn the Power Switch OFF and unplug the welder before touching the gun end or the drive rolls."
+          ],
+          "evidence_chunk_ids": [
+            "46c7b409-ab82-4688-88c0-29defbca06e0",
+            "62f72eda-c28a-4b27-9e90-ff4f38eb46cd"
+          ],
+          "procedure_steps": [
+            "Turn the Power Switch OFF and unplug the welder.",
+            "Check that the gun end is fully seated in the drive housing.",
+            "Check the wire feed roll pressure setting.",
+            "Look at the liner where the wire enters it for kinks or damage."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "With the welder switched OFF, check two things: is the gun end fully inserted into the drive housing with no gap, and is the wire feed roll pressure set very high?",
+        "rationale": "This tests the two most likely causes at once: a gun end that is not seated leaves a gap where the wire curls up, and excessive roll pressure drives the wire into any small resistance instead of slipping.",
+        "safety_notes": [
+          "Turn the Power Switch OFF and unplug the welder before touching the gun end or the drive rolls."
+        ],
+        "evidence_chunk_ids": [
+          "46c7b409-ab82-4688-88c0-29defbca06e0",
+          "62f72eda-c28a-4b27-9e90-ff4f38eb46cd"
+        ],
+        "procedure_steps": [
+          "Turn the Power Switch OFF and unplug the welder.",
+          "Check that the gun end is fully seated in the drive housing.",
+          "Check the wire feed roll pressure setting.",
+          "Look at the liner where the wire enters it for kinks or damage."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    },
+    "miller-16": {
+      "session_id": "e302f92a-1328-47eb-9f97-73261877270b",
+      "status": "active",
+      "ranked_causes": [
+        "Gas cylinder valve not open or flowmeter not adjusted",
+        "Gas cylinder empty",
+        "Gas nozzle plugged",
+        "Restriction in gas line",
+        "Gas solenoid valve not operating, or loose or broken wires to gas solenoid"
+      ],
+      "per_true_cause_top5": {
+        "Gas cylinder empty.": {
+          "rank": 2,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gas nozzle plugged.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Restriction in gas line.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Loose or broken wires to gas solenoid.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gas solenoid valve not operating.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Incorrect primary voltage connected to welding power source.": {
+          "rank": null,
+          "score": 0.0,
+          "in_top5": false
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "Is the gas cylinder valve open, and what do the cylinder pressure gauge and the flowmeter read — is there gas left in the cylinder, and is the flowmeter set to a flow?",
+          "rationale": "This tests the two most likely causes at once: a closed valve or unadjusted flowmeter, and an empty cylinder.",
+          "safety_notes": [
+            "Turn your face away from the valve outlet when opening the cylinder valve.",
+            "Keep the protective cap on the cylinder except when it is in use or connected for use.",
+            "Chain the cylinder to a stationary support so it cannot fall and break off the valve."
+          ],
+          "evidence_chunk_ids": [
+            "8e10061b-bba3-4fdc-b518-f6579bd80c3a",
+            "6280a941-fc4b-4a8a-8b17-1525838a08bb"
+          ],
+          "procedure_steps": [
+            "Check that the gas cylinder valve is fully open.",
+            "Read the cylinder pressure gauge to see whether the cylinder is empty.",
+            "Read the flowmeter and check that it is adjusted to a flow setting."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "Is the gas cylinder valve open, and what do the cylinder pressure gauge and the flowmeter read — is there gas left in the cylinder, and is the flowmeter set to a flow?",
+        "rationale": "This tests the two most likely causes at once: a closed valve or unadjusted flowmeter, and an empty cylinder.",
+        "safety_notes": [
+          "Turn your face away from the valve outlet when opening the cylinder valve.",
+          "Keep the protective cap on the cylinder except when it is in use or connected for use.",
+          "Chain the cylinder to a stationary support so it cannot fall and break off the valve."
+        ],
+        "evidence_chunk_ids": [
+          "8e10061b-bba3-4fdc-b518-f6579bd80c3a",
+          "6280a941-fc4b-4a8a-8b17-1525838a08bb"
+        ],
+        "procedure_steps": [
+          "Check that the gas cylinder valve is fully open.",
+          "Read the cylinder pressure gauge to see whether the cylinder is empty.",
+          "Read the flowmeter and check that it is adjusted to a flow setting."
+        ]
+      },
+      "rows_scored": 6,
+      "rows_in_top5": 5
+    },
+    "miller-17": {
+      "session_id": "ba04d46e-9715-47fc-a477-3efa2209167b",
+      "status": "active",
+      "ranked_causes": [
+        "Wire slipping in drive rolls",
+        "Incorrect voltage setting for selected wire feed speed",
+        "Loose connections at the gun weld cable or work cable",
+        "Wrong size gun liner or contact tip",
+        "Gun in poor shape or loose connection inside gun"
+      ],
+      "per_true_cause_top5": {
+        "Wire slipping in drive rolls.": {
+          "rank": 1,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Wrong size gun liner or contact tip.": {
+          "rank": 4,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Loose connections at the gun weld cable or work cable.": {
+          "rank": 3,
+          "score": 1.0,
+          "in_top5": true
+        },
+        "Gun in poor shape or loose connection inside gun.": {
+          "rank": 5,
+          "score": 1.0,
+          "in_top5": true
+        }
+      },
+      "citations": {
+        "score": 1.0,
+        "cited": 5,
+        "total": 5
+      },
+      "discriminating_test": {
+        "score": 0.0,
+        "step": {
+          "type": "question",
+          "content": "When you pull the trigger, does the wire feed out smoothly and steadily, or does it slip, stutter, or stop and start at the drive rolls?",
+          "rationale": "This separates the leading cause — wire slipping in the drive rolls — from the electrical and settings causes: steady feeding points away from the rolls and toward voltage, connections, or the gun.",
+          "safety_notes": [
+            "Turn the Power Switch OFF and unplug the welder before opening the wire feed cover.",
+            "Do not touch the drive rolls while the welder is energized."
+          ],
+          "evidence_chunk_ids": [
+            "22e33f5b-564b-42eb-be35-c66cacdc1dae",
+            "46c7b409-ab82-4688-88c0-29defbca06e0"
+          ],
+          "procedure_steps": [
+            "Open the wire feed cover so you can see the drive rolls.",
+            "Pull the gun trigger and watch the rolls and the wire.",
+            "Note whether the wire feeds smoothly or slips and stutters."
+          ]
+        },
+        "separates": []
+      },
+      "current_step": {
+        "type": "question",
+        "content": "When you pull the trigger, does the wire feed out smoothly and steadily, or does it slip, stutter, or stop and start at the drive rolls?",
+        "rationale": "This separates the leading cause — wire slipping in the drive rolls — from the electrical and settings causes: steady feeding points away from the rolls and toward voltage, connections, or the gun.",
+        "safety_notes": [
+          "Turn the Power Switch OFF and unplug the welder before opening the wire feed cover.",
+          "Do not touch the drive rolls while the welder is energized."
+        ],
+        "evidence_chunk_ids": [
+          "22e33f5b-564b-42eb-be35-c66cacdc1dae",
+          "46c7b409-ab82-4688-88c0-29defbca06e0"
+        ],
+        "procedure_steps": [
+          "Open the wire feed cover so you can see the drive rolls.",
+          "Pull the gun trigger and watch the rolls and the wire.",
+          "Note whether the wire feeds smoothly or slips and stutters."
+        ]
+      },
+      "rows_scored": 4,
+      "rows_in_top5": 4
+    }
+  }
+}

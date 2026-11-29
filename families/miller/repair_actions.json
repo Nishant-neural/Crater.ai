@@ -1,0 +1,2303 @@
+{
+  "actions": [
+    {
+      "case_id": "miller-01",
+      "cause": "Be sure line disconnect switch is On (see Section 4-13).",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:line-disconnect-switch.power_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:power-switch.power_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:drive-motor.motion_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Line Disconnect Switch",
+        "field": "state",
+        "kind": "parameter",
+        "value": "off"
+      },
+      "fault_injection_ref": "miller-01",
+      "id": "repair:miller-01",
+      "name": "Turn the line disconnect switch On",
+      "postconditions": {
+        "Line Disconnect Switch.state": "on",
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Line disconnect switch placed in the On position (6-5 p31 remedy 1; 4-13 p19).",
+        "Lockout/tagout: 'Disconnect and lockout/tagout input power before connecting input conductors from unit' (4-13 p19)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Be sure line disconnect switch is On (see Section 4-13).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "disconnect_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment.",
+        "Disconnect and lockout/tagout input power before connecting input conductors (4-13 p19)."
+      ],
+      "state_effects": {
+        "Line Disconnect Switch.state": "on"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+      "expected_trace": {
+        "reason": "Fault component 'Building Circuit Breaker' is not in the twin (No twin component of this name. Manual 4-12/4-13: the building fuse / circuit breaker is the site's over-current protect); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Building Circuit Breaker",
+        "field": "state",
+        "kind": "fault_state",
+        "value": "tripped"
+      },
+      "fault_injection_ref": "miller-02",
+      "id": "repair:miller-02",
+      "name": "Replace the building line fuse or reset the circuit breaker",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Building line fuse replaced or circuit breaker reset (6-5 p31 remedy 2; 4-12 p18 service guide for fuse/breaker rating).",
+        "Lockout/tagout applies (4-13 p19)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Replace building line fuse or reset circuit breaker if open (see Section 4-13).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "breaker_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment.",
+        "Disconnect and lockout/tagout input power before connecting input conductors (4-13 p19)."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Building Circuit Breaker' is not in the twin (No twin component of this name. Manual 4-12/4-13: the building fuse / circuit breaker is the site's over-current protect); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "Secure gun trigger connections (see welding gun Owner\u2019s Manual).",
+      "expected_trace": {
+        "reason": "Fault component 'Trigger' is not in the twin (No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plu); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Trigger",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "loose"
+      },
+      "fault_injection_ref": "miller-03",
+      "id": "repair:miller-03",
+      "name": "Secure the gun trigger connections",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Gun trigger connections secured per the welding gun Owner's Manual (6-5 p31 remedy 3)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Secure gun trigger connections (see welding gun Owner\u2019s Manual).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "trigger_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Trigger' is not in the twin (No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plu); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+      "expected_trace": {
+        "reason": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "HL.P 001"
+      },
+      "fault_injection_ref": "miller-04",
+      "id": "repair:miller-04",
+      "name": "Power-cycle the unit; if HL.P 001 returns, have a Factory Authorized Service Agent check the unit",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Power switch turned off and back on; HL.P 001 reappears (6-5 p31 remedy 4).",
+        "If the code remains, a Factory Authorized Service Agent checks the unit (6-5 p31 remedy 4)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "HL.P 001 appears on meters. Turn power switch off and back on, if HL.P 001 appears on meters again, have Factory Authorized Service Agent check unit.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "power_cycle_check",
+        "board_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:thermistor-t.fault",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Thermistor T",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "overheating"
+      },
+      "fault_injection_ref": "miller-05",
+      "id": "repair:miller-05",
+      "name": "Let the unit cool until the fan has run and HL.P 002 clears",
+      "postconditions": {
+        "Thermistor T.fault": "none",
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Unit left to cool with the fan running until HL.P 002 clears (6-5 p31 remedy 5; 6-2 p29).",
+        "If the message remains after the unit is cool, a Factory Authorized Service Agent checks for an open Thermistor T (6-2 p29)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "HL.P 002 appears on meters. Thermistor T is detecting an overheating condition. Wait for unit to cool allowing the fan to run. After unit is cool, if HL.P 002 message remains, have Factory Authorized Service Agent check for an open Thermistor T (see Section 6-2).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "thermal_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Thermistor T.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+      "expected_trace": {
+        "reason": "Fault component 'Trigger' is not in the twin (No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plu); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Trigger",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "shorted"
+      },
+      "fault_injection_ref": "miller-06",
+      "id": "repair:miller-06",
+      "name": "Release the trigger or remove the stuck wire causing the short; if HL.P 004 remains, have a Factory Authorized Service Agent check for shorted trigger leads",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Trigger released or stuck wire removed to reset HL.P 004 (6-5 p31 remedy 6; 5-2 p26).",
+        "If the message remains, a Factory Authorized Service Agent checks for shorted trigger leads (6-5 p31 remedy 6)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "HL.P 004 appears on meters. Reset message by releasing the trigger or removing stuck wire causing short circuit (see Section 5-2) . If message remains, have Factory Authorized Service Agent check for shorted trigger leads.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "trigger_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Trigger' is not in the twin (No twin component of this name at all (checked all 96). The manual names the gun trigger throughout (4-6 Gun Trigger Plu); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "Have Factory Authorized Service Agent check Power switch.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:power-switch.power_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:millermatic-252.power_in",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Power Switch",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-07",
+      "id": "repair:miller-07",
+      "name": "Have a Factory Authorized Service Agent check the Power switch",
+      "postconditions": {
+        "Power Switch.fault": "none",
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks the Power switch (6-5 p31 remedy 7)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Have Factory Authorized Service Agent check Power switch.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "power_switch_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Power Switch.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-01",
+      "cause": "Have Factory Authorized Service Agent check all board connections and main control board.",
+      "expected_trace": {
+        "reason": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-08",
+      "id": "repair:miller-08",
+      "name": "Have a Factory Authorized Service Agent check all board connections and the main control board",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks all board connections and the main control board (6-5 p31 remedy 8)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Have Factory Authorized Service Agent check all board connections and main control board.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "board_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-02",
+      "cause": "Connect work clamp to get good metal to metal contact.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:work-clamp.energy_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Work Clamp",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "poor_connection"
+      },
+      "fault_injection_ref": "miller-09",
+      "id": "repair:miller-09",
+      "name": "Connect the work clamp for good metal-to-metal contact",
+      "postconditions": {
+        "Work Clamp.fault": "none",
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Work clamp connected to get good metal to metal contact (6-5 p31 remedy 1)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Connect work clamp to get good metal to metal contact.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "ground_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Work Clamp.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-02",
+      "cause": "Replace contact tip (see welding gun Owner\u2019s Manual.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.energy_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Contact Tip",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "worn"
+      },
+      "fault_injection_ref": "miller-10",
+      "id": "repair:miller-10",
+      "name": "Replace the contact tip",
+      "postconditions": {
+        "Contact Tip.fault": "none",
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Contact tip replaced per the welding gun Owner's Manual (6-5 p31 remedy 2)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Replace contact tip (see welding gun Owner\u2019s Manual.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "tip_condition_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Contact Tip.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-02",
+      "cause": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+      "expected_trace": {
+        "reason": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "meter_display": "normal",
+          "weld_output": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "HL.P 003"
+      },
+      "fault_injection_ref": "miller-11",
+      "id": "repair:miller-11",
+      "name": "Have a Factory Authorized Service Agent check the main control board and main rectifier (HL.P 003)",
+      "postconditions": {
+        "weld_output": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks the main control board and main rectifier (6-5 p31 remedy 3)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "HL.P 003 appears on meters, have Factory Authorized Service Agent check main control board and main rectifier.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "board_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-03",
+      "cause": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+      "expected_trace": {
+        "reason": "Fault component 'Input Power' is not in the twin (No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') a); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "weld_output": "normal"
+        }
+      },
+      "fault": {
+        "component": "Input Power",
+        "field": "input_voltage",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-12",
+      "id": "repair:miller-12",
+      "name": "Connect the unit to the proper input voltage / check for low line voltage",
+      "postconditions": {
+        "weld_output": "normal"
+      },
+      "preconditions": [
+        "Unit connected to the proper input voltage (6-5 p31 remedy 1; 4-13 p19; 4-12 p18 service guide)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Connect unit to proper input voltage or check for low line voltage (see Section 4-13).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "input_voltage_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment.",
+        "Disconnect and lockout/tagout input power before connecting input conductors (4-13 p19)."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Input Power' is not in the twin (No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') a); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-03",
+      "cause": "Have Factory Authorized Service Agent check main control board.",
+      "expected_trace": {
+        "reason": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "weld_output": "normal"
+        }
+      },
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-14",
+      "id": "repair:miller-14",
+      "name": "Have a Factory Authorized Service Agent check the main control board",
+      "postconditions": {
+        "weld_output": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks the main control board (6-5 p31 remedy 3)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Have Factory Authorized Service Agent check main control board.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "board_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-04",
+      "cause": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:fan-motor.motion_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cooling-fan.motion_in",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "fan": "normal"
+        }
+      },
+      "fault": {
+        "component": "Fan-On-Demand Circuit",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-15",
+      "id": "repair:miller-15",
+      "name": "Have a Factory Authorized Service Agent check the fan-on-demand circuit",
+      "postconditions": {
+        "Fan-On-Demand Circuit.fault": "none",
+        "fan": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks the fan-on-demand circuit (6-5 p31 remedy 1)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Have Factory Authorized Service Agent check fan-on-demand circuit.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "fan_circuit_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Fan-On-Demand Circuit.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-05",
+      "cause": "Change to correct size drive rolls (see Section 6-3).",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_speed": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "groove_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "fault_injection_ref": "miller-17",
+      "id": "repair:miller-17",
+      "name": "Change to the correct size drive rolls",
+      "postconditions": {
+        "Wire Feed Rolls.groove_matches": true,
+        "wire_speed": "normal"
+      },
+      "preconditions": [
+        "Correct size drive rolls fitted (6-5 p31 remedy 2; 6-3 p29).",
+        "Power is off while the drive roll is changed (6-4 p30: 'Turn Off power')."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Change to correct size drive rolls (see Section 6-3).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        },
+        {
+          "page": 29,
+          "quote": "The drive roll consists of two different sized grooves.",
+          "source": "6-3 Changing Drive Roll and Wire Inlet Guide, p29"
+        }
+      ],
+      "required_tests": [
+        "drive_roll_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.groove_matches": true
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-05",
+      "cause": "Readjust drive roll pressure (see Section 4-14).",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_speed": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-18",
+      "id": "repair:miller-18",
+      "name": "Readjust the drive roll pressure",
+      "postconditions": {
+        "Wire Feed Rolls.tension": "normal",
+        "wire_speed": "normal"
+      },
+      "preconditions": [
+        "Drive roll pressure readjusted using the pressure indicator scale (6-5 p31 remedy 3; 4-14 p20: 'Use pressure indicator scale to set a desired drive roll pressure')."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Readjust drive roll pressure (see Section 4-14).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        },
+        {
+          "page": 20,
+          "quote": "Use pressure indicator scale to set a desired drive roll pressure.",
+          "source": "4-14 Threading Welding Wire, p20"
+        }
+      ],
+      "required_tests": [
+        "tension_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.tension": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-05",
+      "cause": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner\u2019s Manual).",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_speed": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gun Liner",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "clogged"
+      },
+      "fault_injection_ref": "miller-19",
+      "id": "repair:miller-19",
+      "name": "Replace the inlet guide, contact tip, and/or liner as necessary",
+      "postconditions": {
+        "Gun Liner.fault": "none",
+        "wire_speed": "normal"
+      },
+      "preconditions": [
+        "Inlet guide, contact tip, and/or liner replaced if necessary (6-5 p31 remedy 4)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Replace inlet guide, contact tip, and/or liner if necessary (see welding gun Owner\u2019s Manual).",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "liner_tip_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gun Liner.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-05",
+      "cause": "Have Factory Authorized Service Agent check main control board.",
+      "expected_trace": {
+        "reason": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "wire_speed": "normal"
+        }
+      },
+      "fault": {
+        "component": "Main Control Board",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-21",
+      "id": "repair:miller-21",
+      "name": "Have a Factory Authorized Service Agent check the main control board",
+      "postconditions": {
+        "wire_speed": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent checks the main control board (6-5 p31 remedy 6)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 31,
+          "quote": "Have Factory Authorized Service Agent check main control board.",
+          "source": "6-5 Troubleshooting (p. 31)"
+        }
+      ],
+      "required_tests": [
+        "board_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Main Control Board' is not in the twin (No twin component of this name. Figure 7-1 (pp34-35) names it PROCESS CONTROL BOARD PC1; the twin has no PC1 / board com); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-06",
+      "cause": "Insufficient shielding gas at welding arc.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "weld_quality": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-26",
+      "id": "repair:miller-26",
+      "name": "Increase the shielding-gas flow at the regulator/flowmeter and prevent drafts near the arc",
+      "postconditions": {
+        "MIG Gun.gas_flow": "normal",
+        "gas_flow@gun": "normal"
+      },
+      "preconditions": [
+        "Shielding gas flow increased at the regulator/flowmeter and drafts near the arc prevented (8-8 p41)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 41,
+          "quote": "Increase flow of shielding gas at regulator/flowmeter and/or prevent drafts near welding arc.",
+          "source": "8-8 Troubleshooting - Excessive Spatter (p. 41)"
+        }
+      ],
+      "required_tests": [
+        "gas_flow_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "MIG Gun.gas_flow": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-07",
+      "cause": "Insufficient shielding gas at welding arc.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "weld_quality": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-28",
+      "id": "repair:miller-28",
+      "name": "Increase the shielding-gas flow at the regulator/flowmeter (and clear the nozzle, check hoses, set nozzle distance)",
+      "postconditions": {
+        "MIG Gun.gas_flow": "normal",
+        "gas_flow@gun": "normal"
+      },
+      "preconditions": [
+        "Shielding gas flow increased at the regulator/flowmeter; spatter removed from the gun nozzle; gas hoses checked for leaks; nozzle placed 1/4 to 1/2 in (6-13 mm) from the workpiece (8-9 p41)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 41,
+          "quote": "Increase flow of shielding gas at regulator/flowmeter and/or prevent drafts near welding arc. Remove spatter from gun nozzle. Check gas hoses for leaks. Place nozzle 1/4 to 1/2 in (6-13 mm) from workpiece. Hold gun near bead at end of weld until molten metal solidifies.",
+          "source": "8-9 Troubleshooting - Porosity (p. 41)"
+        }
+      ],
+      "required_tests": [
+        "gas_flow_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "MIG Gun.gas_flow": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-14",
+      "cause": "Too little pressure on wire feed rolls.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "motor_motion": "normal",
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-44",
+      "id": "repair:miller-44",
+      "name": "Increase the pressure setting on the wire feed rolls",
+      "postconditions": {
+        "Wire Feed Rolls.tension": "normal",
+        "motor_motion": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Pressure setting on the wire feed rolls increased (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Increase pressure setting on wire feed rolls.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "tension_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.tension": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-14",
+      "cause": "Incorrect wire feed rolls.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "motor_motion": "normal",
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "groove_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "fault_injection_ref": "miller-45",
+      "id": "repair:miller-45",
+      "name": "Check the size stamped on the wire feed rolls; replace to match wire size and type",
+      "postconditions": {
+        "Wire Feed Rolls.groove_matches": true,
+        "motor_motion": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Size stamped on the wire feed rolls checked; rolls replaced to match wire size and type if necessary (8-17 p44).",
+        "Power is off while the drive roll is changed (6-4 p30: 'Turn Off power')."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Check size stamped on wire feed rolls, replace to match wire size and type if necessary.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        },
+        {
+          "page": 29,
+          "quote": "The drive roll consists of two different sized grooves.",
+          "source": "6-3 Changing Drive Roll and Wire Inlet Guide, p29"
+        }
+      ],
+      "required_tests": [
+        "drive_roll_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.groove_matches": true
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-14",
+      "cause": "Wire spool brake pressure too high.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "motor_motion": "normal",
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Spool",
+        "field": "brake_pressure",
+        "kind": "parameter",
+        "value": "high"
+      },
+      "fault_injection_ref": "miller-46",
+      "id": "repair:miller-46",
+      "name": "Decrease the brake pressure on the wire spool",
+      "postconditions": {
+        "Wire Spool.brake_pressure": "normal",
+        "motor_motion": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Brake pressure on the wire spool decreased (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Decrease brake pressure on wire spool.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "spool_brake_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Spool.brake_pressure": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-14",
+      "cause": "Restriction in the gun and/or assembly.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "motor_motion": "normal",
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "restricted"
+      },
+      "fault_injection_ref": "miller-47",
+      "id": "repair:miller-47",
+      "name": "Check and replace the cable, gun, and contact tip if damaged; check the contact tip and cable liner size",
+      "postconditions": {
+        "MIG Gun.fault": "none",
+        "motor_motion": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Cable, gun, and contact tip checked and replaced if damaged; contact tip and cable liner size checked and replaced if necessary (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Check and replace cable, gun, and contact tip if damaged. Check size of contact tip and cable liner, replace if necessary.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "gun_restriction_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "MIG Gun.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-15",
+      "cause": "Too much pressure on wire feed rolls.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "high"
+      },
+      "fault_injection_ref": "miller-48",
+      "id": "repair:miller-48",
+      "name": "Decrease the pressure setting on the wire feed rolls",
+      "postconditions": {
+        "Wire Feed Rolls.tension": "normal",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Pressure setting on the wire feed rolls decreased (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Decrease pressure setting on wire feed rolls.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "tension_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.tension": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-15",
+      "cause": "Incorrect cable liner or gun contact tip size.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Cable Liner",
+        "field": "size_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "fault_injection_ref": "miller-49",
+      "id": "repair:miller-49",
+      "name": "Check the contact tip size and the cable liner length and diameter; replace if necessary",
+      "postconditions": {
+        "Cable Liner.size_matches": true,
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Contact tip size checked; cable liner length and diameter checked and replaced if necessary (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Check size of contact tip and check cable liner length and diameter, replace if necessary.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "liner_tip_size_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Cable Liner.size_matches": true
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-15",
+      "cause": "Gun end not inserted into drive housing properly.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "connector_seated",
+        "kind": "parameter",
+        "value": false
+      },
+      "fault_injection_ref": "miller-50",
+      "id": "repair:miller-50",
+      "name": "Loosen the gun securing bolt and push the gun end into the drive housing",
+      "postconditions": {
+        "MIG Gun.connector_seated": true,
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Gun securing bolt in the drive housing loosened; gun end pushed into the housing just enough so it does not touch the wire feed rolls (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Loosen gun securing bolt in drive housing and push gun end into housing just enough so it does not touch wire feed rolls.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "connector_seated_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "MIG Gun.connector_seated": true
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-15",
+      "cause": "Dirty or damaged (kinked) liner.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "wire_out@feeder": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gun Liner",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "damaged"
+      },
+      "fault_injection_ref": "miller-51",
+      "id": "repair:miller-51",
+      "name": "Replace the liner",
+      "postconditions": {
+        "Gun Liner.fault": "none",
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Liner replaced (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Replace liner.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "liner_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gun Liner.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Gas cylinder empty.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:gas-cylinder.supply_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:regulator-flowmeter.fluid_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:gas-solenoid-valve.fluid_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gas Cylinder",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "empty"
+      },
+      "fault_injection_ref": "miller-52",
+      "id": "repair:miller-52",
+      "name": "Replace the empty gas cylinder",
+      "postconditions": {
+        "Gas Cylinder.fault": "none",
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Empty gas cylinder replaced (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Replace empty gas cylinder.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "bottle_level_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gas Cylinder.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Gas nozzle plugged.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:gas-nozzle.gas_in",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gas Nozzle",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "plugged"
+      },
+      "fault_injection_ref": "miller-53",
+      "id": "repair:miller-53",
+      "name": "Clean or replace the gas nozzle",
+      "postconditions": {
+        "Gas Nozzle.fault": "none",
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Gas nozzle cleaned or replaced (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Clean or replace gas nozzle.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "nozzle_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gas Nozzle.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Restriction in gas line.",
+      "expected_trace": {
+        "reason": "Fault component 'Gas Hose' is not in the twin (No twin component of this name. The twin has only 'hoses' (plural, generic); 8-17 p44 names the gas hose between flowmet); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gas Hose",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "restricted"
+      },
+      "fault_injection_ref": "miller-55",
+      "id": "repair:miller-55",
+      "name": "Check the gas hose between the flowmeter and the wire feeder, and the gas hose in the gun and cable assembly",
+      "postconditions": {
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Gas hose between the flowmeter and the wire feeder checked; gas hose in the gun and cable assembly checked (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Check gas hose between flowmeter and wire feeder, and gas hose in gun and cable assembly.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "gas_line_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Gas Hose' is not in the twin (No twin component of this name. The twin has only 'hoses' (plural, generic); 8-17 p44 names the gas hose between flowmet); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Loose or broken wires to gas solenoid.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:gas-solenoid-valve.fluid_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gas Solenoid Valve",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "wiring_fault"
+      },
+      "fault_injection_ref": "miller-56",
+      "id": "repair:miller-56",
+      "name": "Have a Factory Authorized Service Agent repair the gas solenoid wiring",
+      "postconditions": {
+        "Gas Solenoid Valve.fault": "none",
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent repairs the gas solenoid wiring (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Have Factory Authorized Service Agent repair wiring.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "solenoid_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gas Solenoid Valve.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Gas solenoid valve not operating.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:gas-solenoid-valve.fluid_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.gas_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Gas Solenoid Valve",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "faulty"
+      },
+      "fault_injection_ref": "miller-57",
+      "id": "repair:miller-57",
+      "name": "Have a Factory Authorized Service Agent replace the gas solenoid valve",
+      "postconditions": {
+        "Gas Solenoid Valve.fault": "none",
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "A Factory Authorized Service Agent replaces the gas solenoid valve (8-17 p44)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Have Factory Authorized Service Agent replace gas solenoid valve.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "solenoid_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Gas Solenoid Valve.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-16",
+      "cause": "Incorrect primary voltage connected to welding power source.",
+      "expected_trace": {
+        "reason": "Fault component 'Input Power' is not in the twin (No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') a); the repair is recorded from the manual, but no twin state can carry it yet.",
+        "required_state_changes": [],
+        "status": "unmappable",
+        "terminal_conditions": {
+          "gas_flow@gun": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Input Power",
+        "field": "input_voltage",
+        "kind": "parameter",
+        "value": "wrong"
+      },
+      "fault_injection_ref": "miller-58",
+      "id": "repair:miller-58",
+      "name": "Check the primary voltage and relink the welding power source for the correct voltage",
+      "postconditions": {
+        "gas_flow@gun": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Primary voltage checked and the welding power source relinked for the correct voltage (8-17 p44; 4-11 p17 jumper links; 4-12 p18 service guide)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 44,
+          "quote": "Check primary voltage and relink welding power source for correct voltage.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 44)"
+        }
+      ],
+      "required_tests": [
+        "input_voltage_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment.",
+        "Disconnect and lockout/tagout input power before connecting input conductors (4-13 p19)."
+      ],
+      "state_effects": null,
+      "unmappable_note": "Fault component 'Input Power' is not in the twin (No twin component of this name. Closest names ('input power cord', 'welding power source', 'Wire Feeder/Power Source') a); the repair is recorded from the manual, but no twin state can carry it yet."
+    },
+    {
+      "case_id": "miller-17",
+      "cause": "Wire slipping in drive rolls.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:wire-feed-rolls.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:wire-guide.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "arc": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Wire Feed Rolls",
+        "field": "tension",
+        "kind": "parameter",
+        "value": "low"
+      },
+      "fault_injection_ref": "miller-59",
+      "id": "repair:miller-59",
+      "name": "Adjust the pressure setting on the wire feed rolls; replace worn drive rolls if necessary",
+      "postconditions": {
+        "Wire Feed Rolls.tension": "normal",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Pressure setting on the wire feed rolls adjusted; worn drive rolls replaced if necessary (8-17 p45).",
+        "Power is off while the drive roll is changed (6-4 p30: 'Turn Off power')."
+      ],
+      "procedure_refs": [
+        {
+          "page": 45,
+          "quote": "Adjust pressure setting on wire feed rolls. Replace worn drive rolls if necessary.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 45)"
+        },
+        {
+          "page": 20,
+          "quote": "Feed wire to check drive roll pressure. Tighten knob enough to prevent slipping.",
+          "source": "4-14 Threading Welding Wire, p20"
+        }
+      ],
+      "required_tests": [
+        "tension_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Wire Feed Rolls.tension": "normal"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-17",
+      "cause": "Wrong size gun liner or contact tip.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:cable-liner.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "arc": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "Cable Liner",
+        "field": "size_matches",
+        "kind": "parameter",
+        "value": false
+      },
+      "fault_injection_ref": "miller-60",
+      "id": "repair:miller-60",
+      "name": "Match the liner and contact tip to the wire size and type",
+      "postconditions": {
+        "Cable Liner.size_matches": true,
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Liner and contact tip matched to the wire size and type (8-17 p45)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 45,
+          "quote": "Match liner and contact tip to wire size and type.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 45)"
+        }
+      ],
+      "required_tests": [
+        "liner_tip_size_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "Cable Liner.size_matches": true
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-17",
+      "cause": "Loose connections at the gun weld cable or work cable.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.energy_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.energy_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "arc": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "loose"
+      },
+      "fault_injection_ref": "miller-62",
+      "id": "repair:miller-62",
+      "name": "Check and tighten all connections (gun weld cable and work cable)",
+      "postconditions": {
+        "MIG Gun.fault": "none",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "All connections checked and tightened at the gun weld cable and the work cable (8-17 p45).",
+        "Power is off before connecting to weld output terminals (4-4 p13: 'Turn off power before connecting to weld output terminals')."
+      ],
+      "procedure_refs": [
+        {
+          "page": 45,
+          "quote": "Check and tighten all connections.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 45)"
+        }
+      ],
+      "required_tests": [
+        "cable_connection_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment.",
+        "Turn off power before connecting to weld output terminals; failure to properly connect weld cables may cause excessive heat and start a fire (4-4 p13)."
+      ],
+      "state_effects": {
+        "MIG Gun.fault": "none"
+      },
+      "unmappable_note": null
+    },
+    {
+      "case_id": "miller-17",
+      "cause": "Gun in poor shape or loose connection inside gun.",
+      "expected_trace": {
+        "reason": "No archetype transition exists yet for any Miller component, so no trace step can be named (transition_id null throughout). The paths below are the REVIEWED target paths that must read nominal after the repair, once the seed step exists.",
+        "required_state_changes": [
+          {
+            "path": "entity:mig-gun.energy_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:mig-gun.material_out",
+            "transition_id": null,
+            "value": "normal"
+          },
+          {
+            "path": "entity:contact-tip.material_out",
+            "transition_id": null,
+            "value": "normal"
+          }
+        ],
+        "status": "pending_archetype",
+        "terminal_conditions": {
+          "arc": "normal",
+          "wire_out@tip": "normal"
+        }
+      },
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "kind": "fault_state",
+        "value": "damaged"
+      },
+      "fault_injection_ref": "miller-63",
+      "id": "repair:miller-63",
+      "name": "Repair or replace the gun as necessary",
+      "postconditions": {
+        "MIG Gun.fault": "none",
+        "wire_out@tip": "normal"
+      },
+      "preconditions": [
+        "Gun repaired or replaced as necessary (8-17 p45)."
+      ],
+      "procedure_refs": [
+        {
+          "page": 45,
+          "quote": "Repair or replace gun as necessary.",
+          "source": "8-17 Troubleshooting Guide For Semiautomatic Welding Equipment (p. 45)"
+        }
+      ],
+      "required_tests": [
+        "gun_condition_check"
+      ],
+      "required_tests_note": "Oracle test ids (c002b-miller.json tests). No test models exist yet for Miller; these are the checks the repair must satisfy once test models are built.",
+      "safety_requirements": [
+        "Follow your plant's lockout procedure before anyone works on this machine. This is not a safety assessment."
+      ],
+      "state_effects": {
+        "MIG Gun.fault": "none"
+      },
+      "unmappable_note": null
+    }
+  ],
+  "coverage": {
+    "actions": 38,
+    "cases_covered": [
+      "miller-01",
+      "miller-02",
+      "miller-03",
+      "miller-04",
+      "miller-05",
+      "miller-06",
+      "miller-07",
+      "miller-14",
+      "miller-15",
+      "miller-16",
+      "miller-17"
+    ],
+    "rows_total": 38,
+    "unmappable_no_twin_state": 11,
+    "with_state_effects": 27
+  },
+  "note": "Reviewed repair actions, one per twin-expressible oracle row (38/38), covering all 17 Miller cases. Remedies are verbatim manual text (cross-checked against the manual pages). 27/38 actions restore a twin state (state_effects set); 11/38 name a fault component the twin does not have (miller-02, 03, 04, 06, 08, 11, 12, 14, 21, 55, 58) and carry state_effects null with the reason. expected_trace transition ids are null throughout \u2014 no archetype transitions exist yet for Miller; that is Step 2/3 work, not invented here. The 25 settings/technique rows have no repair action here (no fault injection; remedies in the oracle's held-out answer_key).",
+  "oracle": "crater-benchmarks/evaluations/c002b-miller.json (38 twin-expressible rows)",
+  "product": {
+    "manual": "Owner's Manual OM-230 693C (2007-11), 52 pp, owners-manual-om-230-693c.pdf",
+    "manufacturer": "Miller Electric",
+    "model": "Millermatic 252"
+  },
+  "version": "miller-repair-actions-v1"
+}
