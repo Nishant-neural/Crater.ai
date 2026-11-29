@@ -701,7 +701,17 @@ def _apply_early_tournament(db, session, state: DiagnosticState,
                 entry.get("kind") == "conclusion_unexpressible"
                 and entry.get("turn") == state.turns_taken
                 for entry in state.timeline)
-            if discriminating is not None and not _unexpressible:
+            # Same for a turn-bound ending (fix, 27 Nov 2026): when the
+            # turn limit was reached the session already ended with a
+            # "diagnosis_unavailable" entry — rewriting it into a
+            # discriminating-test question makes the user keep answering
+            # tests after the diagnosis ended, and the session stays
+            # active forever. Never rewrite it either.
+            _turn_bound = any(
+                entry.get("kind") == "diagnosis_unavailable"
+                and entry.get("turn") == state.turns_taken
+                for entry in state.timeline)
+            if discriminating is not None and not _unexpressible and not _turn_bound:
                 test_name = discriminating["test"]
                 state.current_step.content = (
                     "Discriminating test: " + test_name + " -- " +

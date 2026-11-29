@@ -18,6 +18,7 @@ from backend.simulation.schema import DigitalTwinDefinition
 from backend.simulation.simulation_schema import ExperimentRequest, ExperimentResult, HypothesisBatchRequest, HypothesisBatchResult
 from backend.simulation.agent import run_experiment, run_hypotheses
 from backend.simulation.compiler import compile_machine_model
+from backend.simulation.edges import load_edge_list_for_product
 from backend.simulation.expert_rules import apply_expert_seed, load_seed_for_product
 from backend.knowledge.global_integration import _model_from_payload
 from backend.simulation.service import create_twin, snapshot
@@ -48,10 +49,17 @@ def compile_revision(revision_id: str, db: Session = Depends(get_session)):
     seed_warnings: list[str] = []
     if seed is not None:
         model, seed_warnings, seed_applied = apply_expert_seed(model, seed)
+    # Fix B (27 Nov 2026): pass this machine's own reviewed edge list —
+    # never another family's, never a silent default.
+    edge_list = load_edge_list_for_product(
+        product.manufacturer if product else None,
+        product.model if product else None,
+        product.family if product else None)
     definition, warnings = compile_machine_model(
         model,
         name=f"{product.manufacturer} {product.model} — {revision.label} Simulation" if product else f"Revision {revision.label} Simulation",
         description="Functional simulation compiled from Crater.ai's canonical machine model.",
+        edge_list=edge_list,
     )
     warnings = list(warnings) + seed_warnings
     definition.metadata["compiler_warnings"] = list(warnings)

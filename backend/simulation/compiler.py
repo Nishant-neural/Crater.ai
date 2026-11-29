@@ -48,7 +48,7 @@ from backend.simulation.archetypes import (
     ARCHETYPE_LIBRARY_VERSION, ARCHETYPES, ARCHETYPE_LIBRARY_LABELS, Archetype,
 )
 from backend.simulation.binding import bind_model
-from backend.simulation.edges import expand_link_transitions, load_edge_list
+from backend.simulation.edges import expand_link_transitions
 from backend.simulation.engine import DigitalTwinEngine
 from backend.simulation.lint import (
     check_settles, generate_unknown_rows, lint_archetype_table, lint_transitions,
@@ -480,7 +480,19 @@ def _settle_injections(model: UniversalMachineModel,
 # Compile entry point
 # ---------------------------------------------------------------------------
 
-def compile_machine_model(model: UniversalMachineModel, *, name: str, description: str = "") -> tuple[DigitalTwinDefinition, list[str]]:
+def compile_machine_model(model: UniversalMachineModel, *, name: str, description: str = "",
+                          edge_list: dict[str, Any] | None = None) -> tuple[DigitalTwinDefinition, list[str]]:
+    """Compile a canonical machine model into a twin definition.
+
+    ``edge_list`` is the machine's own reviewed topology edge list
+    (see ``edges.load_edge_list_for_product``). It is required to be
+    passed explicitly by the caller: when it is None, NO link
+    transitions are emitted and a loud warning is recorded. The OMNIPRO
+    edge list is never used as a default for another machine (fix,
+    27 Nov 2026 — the old code loaded it for every compile, so Miller
+    silently got OMNIPRO links that resolved against nothing, and any
+    shared component name would have emitted a wrong-family link).
+    """
     warnings: list[str] = []
     bindings = bind_model(model)
     bound_ids = {eid for eid, rec in bindings.items() if rec.get("archetype_id")}
@@ -490,15 +502,20 @@ def compile_machine_model(model: UniversalMachineModel, *, name: str, descriptio
     # fault="none" for components whose rows or links condition on it.
     # A model value always wins over a nominal default.
     link_targets_with_fault: set[str] = set()
-    try:
-        edge_list = load_edge_list()
-        for edge in edge_list.get("edges") or []:
-            if edge.get("fault_override"):
-                for entity in model.entities:
-                    if _norm(entity.name) == _norm(edge.get("target_component")):
-                        link_targets_with_fault.add(entity.id)
-    except (OSError, ValueError):
+    if edge_list is None:
+        # Fail loud, not silent: no reviewed list for this machine means
+        # no links at all — never another family's list.
+        warnings.append(
+            "No reviewed topology edge list was supplied for this compile; "
+            "no link transitions were emitted. The OMNIPRO edge list is "
+            "never used as a default — pass the machine's own reviewed "
+            "edge list (see edges.load_edge_list_for_product).")
         edge_list = {"edges": [], "value_maps": {}}
+    for edge in edge_list.get("edges") or []:
+        if edge.get("fault_override"):
+            for entity in model.entities:
+                if _norm(entity.name) == _norm(edge.get("target_component")):
+                    link_targets_with_fault.add(entity.id)
 
     provisional: dict[str, dict[str, Any]] = {}
     for entity in model.entities:

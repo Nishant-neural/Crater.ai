@@ -44,6 +44,66 @@ def load_edge_list(path: str | Path | None = None) -> dict[str, Any]:
         return json.load(handle)
 
 
+def load_edge_list_for_product(manufacturer: str | None,
+                               model: str | None,
+                               family: str | None = None
+                               ) -> dict[str, Any] | None:
+    """Return the reviewed topology edge list for this product, or None.
+
+    Fix, 27 Nov 2026: the compiler used to load the OMNIPRO list for
+    every machine (``load_edge_list()`` with no path). A list belongs to
+    one machine family — Miller edges must never be OMNIPRO edges and
+    vice versa. Matching mirrors ``load_seed_for_product`` (manufacturer
+    + model, with the "family model" combined form). No match returns
+    None: the compiler then emits no link transitions and warns loudly,
+    instead of silently borrowing another family's list. A matched file
+    that is missing or malformed raises (via ``load_edge_list``) — a
+    reviewed artifact that cannot be read is a loud failure, not an
+    empty list.
+    """
+    model_norm = _norm(model)
+    combined_norm = _norm(f"{family} {model}") if family else ""
+    manufacturer_norm = _norm(manufacturer)
+    candidates: list[tuple[str, str, Path]] = [
+        # (manufacturer, model-or-combined, path)
+        ("harbor freight", "omnipro 220", _DEFAULT_PATH),
+        ("harbor freight", "220", _DEFAULT_PATH),
+        ("miller electric", "millermatic 252",
+         Path(__file__).resolve().parent.parent.parent
+         / "families" / "miller" / "edges.json"),
+        ("miller electric", "miller millermatic 252",
+         Path(__file__).resolve().parent.parent.parent
+         / "families" / "miller" / "edges.json"),
+        # Compatibility: the live product row for this machine was
+        # ingested as manufacturer "miller", model/family "220"
+        # (the real machine is Miller Electric Millermatic 252 — the
+        # product row needs correcting, see the Miller twin build
+        # notes). Manufacturer still distinguishes it from the
+        # Harbor Freight OMNIPRO 220, so this cannot pick up the
+        # wrong family's list.
+        ("miller", "220",
+         Path(__file__).resolve().parent.parent.parent
+         / "families" / "miller" / "edges.json"),
+        ("miller", "220 220",
+         Path(__file__).resolve().parent.parent.parent
+         / "families" / "miller" / "edges.json"),
+    ]
+    for want_manufacturer, want_model, path in candidates:
+        if manufacturer_norm != _norm(want_manufacturer):
+            continue
+        if model_norm != _norm(want_model) and \
+                combined_norm != _norm(want_model):
+            continue
+        if not path.is_file():
+            # The family has a reviewed list, but it is not present in
+            # this checkout (e.g. families/ is not copied into the
+            # Docker images yet): None, and the compiler warns. Never
+            # fall through to another family's list.
+            return None
+        return load_edge_list(path)
+    return None
+
+
 def _resolve_component(name: str, components: list[Any]) -> tuple[Any | None, str]:
     candidates = [c for c in components if _norm(c.name) == _norm(name)]
     if len(candidates) == 1:
@@ -81,6 +141,10 @@ def expand_link_transitions(edge_list: dict[str, Any], components: list[Any],
     produces no transition and a record, not a guess.
     """
     value_maps = edge_list.get("value_maps") or {}
+    # Provenance label comes from the list itself (fix, 27 Nov 2026):
+    # the old hardcoded "omnipro-edge-list-v1" mislabelled every other
+    # family's links — and was stale even for OMNIPRO (the list is v3).
+    list_label = str(edge_list.get("version") or "reviewed-edge-list")
     transitions: list[TwinTransition] = []
     records: list[dict[str, Any]] = []
     for edge in edge_list.get("edges") or []:
@@ -148,9 +212,9 @@ def expand_link_transitions(edge_list: dict[str, Any], components: list[Any],
                 name=f"Link {source.name}.{source_port} -> {target.name}.{target_port} "
                      f"({source_value} -> {mapping[source_value]})",
                 conditions=conditions, effects=effects,
-                description=("Reviewed topology link (omnipro-edge-list-v1): value flows "
+                description=(f"Reviewed topology link ({list_label}): value flows "
                              "along a declared edge; the mapping is reviewed data."),
-                source_ids=["omnipro-edge-list-v1"],
+                source_ids=[list_label],
                 evidence=[{"edge_id": edge_id, "sources": list(edge.get("sources") or [])}],
             ))
             record["emitted"].append(transition_id)
@@ -167,7 +231,7 @@ def expand_link_transitions(edge_list: dict[str, Any], components: list[Any],
                 effects=effects,
                 description=("Reviewed fault override on a topology link: a faulted "
                              "component passes no value along this edge."),
-                source_ids=["omnipro-edge-list-v1"],
+                source_ids=[list_label],
                 evidence=[{"edge_id": edge_id, "sources": list(edge.get("sources") or [])}],
             ))
             record["emitted"].append(transition_id)
