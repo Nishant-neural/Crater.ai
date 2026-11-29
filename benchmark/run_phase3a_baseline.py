@@ -38,6 +38,7 @@ import pdfplumber
 from backend.ingestion.table_parser import parse_troubleshooting_tables
 from backend.knowledge.global_integration import _model_from_payload
 from backend.simulation.compiler import compile_machine_model
+from backend.simulation.edges import load_edge_list_for_product
 from backend.simulation.expert_rules import apply_expert_seed, load_seed_for_product
 from benchmark.oracle import (
     build_oracle_set,
@@ -144,6 +145,8 @@ def main() -> int:
     definition, warnings = compile_machine_model(
         model, name=f"{product['manufacturer']} {product['model']} — Phase 3A baseline twin",
         description="Phase 3A baseline: seed + explicit simulation_rules only.",
+        edge_list=load_edge_list_for_product(
+            product["manufacturer"], product["model"], product["family"]),
     )
     warnings = list(warnings) + seed_warnings
 

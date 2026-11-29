@@ -1,5 +1,10 @@
 """The OMNIPRO 220 proof canonical model (Phase 3B/3C).
 
+APPROVED 28 Nov 2026 by Nishant Tiwari as the live twin
+("i approve the twins you built as live ones"). Promotion is
+``scripts/promote_proof_twins.py`` (measured O2 20/35, O3 57/58,
+648 transitions; the script verifies the count before promoting).
+
 A CONSTRUCTED canonical model, not an ingestion path: eighteen entities
 with unique names, typed ports, bound parameters with page citations, and
 the human-confirmed edges from ``omnipro_edge_list.json`` (v2 in 3C). It

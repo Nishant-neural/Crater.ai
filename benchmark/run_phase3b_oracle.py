@@ -45,6 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from backend.knowledge.global_integration import _model_from_payload
 from backend.simulation.compiler import compile_machine_model
+from backend.simulation.edges import load_edge_list_for_product
 from backend.simulation.engine import demo_definition
 from backend.simulation.expert_rules import apply_expert_seed, load_seed_for_product
 from backend.simulation.omnipro_proof import (
@@ -131,6 +132,7 @@ def main() -> int:
     proof_definition, proof_warnings = compile_machine_model(
         proof_model, name="OMNIPRO 220 — Phase 3B proof twin",
         description="Phase 3B proof twin: constructed canonical model, archetype tables + links.",
+        edge_list=load_edge_list_for_product("Harbor Freight", "220", "OMNIPRO"),
     )
     proof_warnings = list(proof_warnings) + seed_warnings
     proof_report = run_oracle(
@@ -152,6 +154,8 @@ def main() -> int:
         crater_model,
         name=f"{product['manufacturer']} {product['model']} — Phase 3B crater-10 twin",
         description="Phase 3B: crater-10 snapshot compiled by compiler v3.",
+        edge_list=load_edge_list_for_product(
+            product["manufacturer"], product["model"], product["family"]),
     )
     crater_warnings = list(crater_warnings) + crater_seed_warnings
     crater_report = run_oracle(
