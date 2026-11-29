@@ -188,3 +188,143 @@ injection; their remedies live in the oracle's held-out `answer_key`).
 - `edges.json` — 28 edges, `required_chains` for 11/17 cases, `value_maps`, `warnings`
 - `repair_actions.json` — 38/38 actions (27 with state effects, 11 null), all 17 cases' top rows
 - `build.py` — the builder + validator that produced the four JSON files (re-run to reproduce)
+
+## 27 Nov 2026 — proof-twin measurement fixes (0/38 run, then fixed)
+
+The first `benchmark/run_miller_proof.py` run scored **0/38, O1 FAIL**. The
+probe (`/tmp/probe_cycle.py`, not part of the build) pinned four separate
+causes, all fixed the same day; nothing below changes a manual fact, only
+how a fault is expressed in the archetype library's own vocabulary:
+
+1. **One transition-dependency cycle (18 nodes).** The seed rule
+   `seed:miller-disconnect-off-stuck-open` read the disconnect switch's
+   `state` (an archetype OUTPUT) and wrote its `fault` (an archetype
+   INPUT), forming a cycle with all 17 disconnect switch rows. With the
+   cycle the compiler fell back to id order, the nominal fixpoint never
+   settled, and every port-fed observable read `None`. Fix: the rule is
+   deleted; the miller-01 injection now sets `fault='stuck_open'`
+   directly (oracle JSON + this registry) and the switch rows handle it.
+2. **Cylinder seed quarantined.** `seed:miller-cylinder-empty-no-gas`
+   fought the fault-agnostic storage totality rows. Fix: the rule is
+   deleted; empty is the storage `level` parameter (the `s-level-empty`
+   row expresses it, as in OMNIPRO) and the miller-52 injection now sets
+   `level='empty'`.
+3. **Breaker seed never fired.** It read `state='tripped'`, which the
+   nominal switch row overwrote before the rule could read it. Fix: the
+   rule now conditions on `fault='tripped'`; the miller-02 injection now
+   sets `fault='tripped'`. The registry entry stays null (the *live*
+   twin has no breaker component); only the verbatim `fault` copy changed.
+4. **O4 had no owners.** The oracle JSON carries no
+   `observable_components`, so every row failed O4 with "belongs to
+   None". Fix (runner-side, not in the oracle): `run_miller_proof.py`
+   derives owners from the proof twin's own observable paths. Unmapped
+   ports stay `None` (explicitly unmodelled).
+5. **Fan vocabulary.** The oracle used `running`/`stopped` for the fan;
+   the twin's `motion_out` domain is `normal`/`absent` (like every other
+   mechanical observable). Fix: normalised in the oracle
+   (`miller-04` nominal, `miller-15` observable), this registry
+   (`miller-15` expected symptom) and `repair_actions.json` (the
+   miller-15 action's terminal/postconditions). The manual fact — "fan
+   motor does not run" — is unchanged; only its encoding.
+6. **Test models** (`miller_proof.py`): `disconnect_check` reads
+   `state in ('off', 'stuck_open')` or `fault='stuck_open'`;
+   `breaker_check` reads `fault='tripped'`; `bottle_level_check` reads
+   `level='empty'`.
+
+Open question 1 above is decided in the proof twin (reviewer decision 1:
+`gas_flow@gun` reads the gas nozzle); questions 2–4 stand. Question 5's
+Trigger, Main Control Board, Input Power, Building Circuit Breaker and
+Gas Hose are added in the *proof* twin only — the live twin still lacks
+them; the Welding Arc / meter-code field remain unmodelled by decision.
+
+**Honest ceiling after the fixes: 16/38.** Blocked, 22 rows: 11 carry
+`meter_display` (miller-01–11, HL.P codes undefined in the manual), 2
+carry `weld_quality` (26, 28), 4 carry `arc` (59, 60, 62, 63), 4 are the
+recorded archetype/topology limits (48 tension-high vs the transmission
+row, 49/50/51 downstream-of-the-rolls, 55 gas hose not a topology node).
+O3 ceiling is 70/71: miller-56/57 (solenoid wiring fault vs faulty) expect
+identical symptom vectors, including `solenoid_check: faulty` for both,
+so no modelled test separates them.
+
+## 27 Nov 2026 — second measurement 9/38, then the O4 power/control fix
+
+Second `benchmark.run_miller_proof` run (after the fixes above):
+**9/38 (24%), O1 gate PASS, O3 70/71 (99%), 1,133 transitions, 16 seed
+rules, 16 compiler warnings (the seed "not translated" notes only — no
+cycle warning, no quarantine, no did-not-settle).** Passing rows:
+miller-15, 17, 18, 44, 45, 46, 47, 52, 53. The O1 pass means every
+mapped nominal observable reads normal; the cycle and the cylinder
+quarantine are gone.
+
+The 7 expected passes that failed split two ways:
+
+1. **O4 spurious output (5 rows: 12, 14, 19, 21, 58).** The seed rules
+   assert real manual effects, but the topology had no path for them:
+   the v1 edge list was written for the *live* twin, which has no Input
+   Power, Building Circuit Breaker or Main Control Board component — yet
+   the proof twin added all three as components and the seed rules use
+   them. O4 ("no output without input") therefore flagged the twin's
+   own seed rules as spurious. The fix wires them in; see reviewer
+   decision 5 in `miller_proof.py`:
+   - Real edges, edge list v1 -> **v2** (31 edges): `input-power-to-breaker`
+     (mains feeds the breaker), `breaker-to-receptacle` (breaker feeds the
+     outlet — the mechanism the breaker seed rule already asserts),
+     `unit-to-board` (unit powers PC1; switch_to_enable onto signal_in).
+     The receptacle gained a `power_in` port in the proof twin for the
+     breaker edge; it is an unbound passthrough, so the port carries no
+     propagation. Unresolvable edges are skipped, not fatal, so the live
+     twin (which lacks these components) compiles unchanged against v2.
+   - Relations-only in `miller_proof.py` (no link edge): board -> drive
+     motor (PC1 drives motor M, Fig 7-1 RC2-5/RC2-9), board -> solenoid
+     (PC1 drives GS1, Fig 7-1 wires 9/10, RC2-4/RC2-8), board -> unit
+     (PC1 controls weld output; 6-5 board remedy for low weld output).
+     No link edge can carry them: the board's `control_out` has no
+     nominal value in this twin, and the unit has no control port. The
+     seed rules carry the control effects as rule-11 overrides; the
+     relations record the control ancestry O4 needs. Do NOT "complete"
+     the mirror by inventing those edges.
+   - Weakest new link: unit -> board (PC1 runs on unit power, read from
+     Figure 7-1, not a procedure step) — reviewer to confirm or overturn.
+   - Expected effect: miller-12, 14, 21, 58 pass O4 (and miller-02's and
+     miller-08's O4 reasons clear, though both still fail O2).
+2. **O3 indistinguishable (miller-56/57).** The earlier 16/38 ceiling
+   wrongly counted them as passes. They cannot pass as written: solenoid
+   `wiring_fault` vs `faulty` expect identical observables AND identical
+   tests (`solenoid_check` returns `faulty` for both — see
+   `miller_proof.py`). This is an oracle limitation, not a twin defect:
+   either the oracle needs a distinguishing test/observable for the two
+   solenoid faults, or the two rows should not both be scored. NOT fixed
+   here; no oracle edit was made for it.
+
+**Not fixed, by design — miller-19.** Gun Liner clogged -> wire_speed
+erratic is load feedback (a kinked liner drags the feed), not flow: the
+liner is downstream of the rolls, so no flow edge can express a
+downstream fault changing an upstream observable without inventing a
+backward link. Recorded as a flow-topology limit, same family as
+49/50/51.
+
+**Revised honest ceiling: 13/38** (9 measured + 12 + 14 + 21 + 58).
+Blocked, 25 rows: 11 carry `meter_display` (01–11), 2 carry
+`weld_quality` (26, 28), 4 carry `arc` (59, 60, 62, 63), 1 is the
+transmission-row disagreement (48), 3 are downstream-of-the-rolls
+(49, 50, 51), 1 is the gas hose not being a node (55), 1 is load
+feedback (19), 2 are indistinguishable by construction (56, 57).
+The 16/38 figure in the section above is superseded — it counted
+56/57 as passes.
+
+## 28 Nov 2026 — human approval: the proof twin is the live twin
+
+Nishant approved both proof twins as live ("i approve the twins you
+built as live ones"). The five reviewer decisions in
+``backend/simulation/miller_proof.py`` (plus the oracle edits of 27 Nov:
+miller-01/02/52 fault-field changes and the fan vocabulary fix) are the
+approved basis. Promotion is ``scripts/promote_proof_twins.py``: it
+recompiles exactly as ``benchmark/run_miller_proof.py`` does, asserts
+1,147 transitions / 34 components, stamps the approval into the
+definition metadata, exports the pinned definition to ``frozen/``, and
+with ``--apply`` creates the ACTIVE twin for the Miller revision
+(``30e0e856-62b9-4fd7-ac05-52ee1bf3e742``), superseding the old
+1-transition twin (``a7a67556-495f-488e-8742-1040b7397229``) by recency —
+diagnosis and the verifier pick the latest ACTIVE twin per revision.
+The live DB product row (miller / 220 / 220) still needs correcting to
+Miller Electric / 252 / Millermatic; promotion does not depend on it.

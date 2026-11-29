@@ -49,7 +49,7 @@ from backend.diagnostics.backtracking import (
 from backend.knowledge.repair_cases import load_registry
 from backend.simulation.archetypes import ARCHETYPES
 from backend.simulation.compiler import compile_machine_model
-from backend.simulation.edges import load_edge_list
+from backend.simulation.edges import load_edge_list, load_edge_list_for_product
 from backend.simulation.expert_rules import apply_expert_seed, load_seed_for_product
 from backend.simulation.omnipro_proof import build_omnipro_proof_model
 from benchmark.oracle import load_vocabulary
@@ -101,11 +101,13 @@ def main() -> int:
     seed = load_seed_for_product("Harbor Freight", "220", "OMNIPRO")
     if seed is not None:
         proof_model, _, _ = apply_expert_seed(proof_model, seed)
+    _omnipro_edges = load_edge_list_for_product("Harbor Freight", "220", "OMNIPRO")
     definition, _warnings = compile_machine_model(
-        proof_model, name="Phase 4 off-table proof twin")
+        proof_model, name="Phase 4 off-table proof twin",
+        edge_list=_omnipro_edges)
     bindings = _bindings_for_proof_model(proof_model)
     edges = [(e["source_component"], e["target_component"])
-             for e in load_edge_list()["edges"]]
+             for e in (_omnipro_edges or {}).get("edges") or []]
 
     # ---- 1. The 9 registry cases: attempt from the table hypotheses ----
     registry_attempts: list[dict] = []

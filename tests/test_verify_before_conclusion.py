@@ -507,6 +507,55 @@ def test_early_tournament_does_not_repeat_discriminating_test(monkeypatch, db):
         "Discriminating test: Check wire spool")
 
 
+def test_early_tournament_does_not_rewrite_turn_bound_ending(monkeypatch, db):
+    """Fix, 27 Nov 2026: when the turn limit was reached the session
+    already ended with a ``diagnosis_unavailable`` entry. The early
+    tournament must not rewrite that ending into a fresh
+    discriminating-test question — doing so made the user keep
+    answering tests after the diagnosis ended, and the session stayed
+    active forever. Same guard as the cannot-express ending."""
+    _install_twin(db)
+    monkeypatch.setattr(diagnostics_routes, "_signatures_for_session",
+                        _two_test_signatures)
+    ending = ("The turn limit was reached. Discriminating test: Check feed "
+              "tension — splits the ranking. What is missing: a further "
+              "discriminating observation.")
+    state = DiagnosticState(
+        symptoms=["Wire Feed Motor Runs but Wire Does Not Feed Properly"],
+        hypotheses=[{"cause": TENSIONER_CAUSE, "rationale": "test", "confidence": 0.5},
+                    {"cause": WINGNUT_CAUSE, "rationale": "test", "confidence": 0.5}],
+        current_step={"type": "question", "content": ending},
+        turns_taken=2,
+        timeline=[
+            {
+                "turn": 1, "kind": "early_tournament",
+                "input": "hypothesis tournament (early)",
+                "available": True, "counts": {"validated": 2, "rejected": 0, "unavailable": 0},
+                "discriminating_test": {"test": "Check feed tension", "rationale": "r"},
+                "results": [], "step_type": "early_tournament",
+                "step": "Hypothesis tournament (early): 2 validated",
+            },
+            {
+                "turn": 2, "kind": "diagnosis_unavailable",
+                "step_type": "diagnosis_unavailable",
+                "input": "turn limit reached",
+                "available": False,
+                "step": "Diagnosis unavailable: turn limit reached.",
+            },
+        ])
+    session = DiagnosticSession(
+        product_id="p1", revision_id="r1", status=DiagnosticStatus.active,
+        state=state.model_dump(mode="json"))
+    db.add(session)
+    db.commit()
+
+    diagnostics_routes._apply_early_tournament(
+        db, session, state,
+        twin_client=make_twin_client(db, monkeypatch))
+    assert state.current_step.content == ending
+    assert "Check wire spool" not in state.current_step.content
+
+
 # ---------------------------------------------------------------------------
 # Escalation removal: the loop never escalates.
 # ---------------------------------------------------------------------------

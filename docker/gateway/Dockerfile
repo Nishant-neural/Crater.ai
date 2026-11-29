@@ -23,6 +23,7 @@ RUN pip install --no-cache-dir uv \
 
 COPY backend ./backend
 COPY benchmark ./benchmark
+COPY families ./families
 COPY frontend ./frontend
 RUN uv sync --frozen --no-dev
 

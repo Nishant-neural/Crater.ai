@@ -5,6 +5,12 @@ or to the oracle JSON that quotes it. Nothing is LLM-inferred.
 
 Run: python3 build.py   -> writes observable_paths.json,
 fault_injections.json, edges.json into OUT_DIR and validates them.
+
+NOTE (27 Nov 2026): edges.json in families/miller/ is now v2 — three
+power links (input-power-to-breaker, breaker-to-receptacle,
+unit-to-board) were added by hand after the 9/38 proof-twin run, with
+the reasons in MAPPING_NOTES.md. Re-running this builder would drop
+them back to v1; re-apply the v2 additions from the notes if you do.
 """
 import json, re, sqlite3
 from pathlib import Path

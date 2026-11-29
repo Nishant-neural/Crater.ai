@@ -33,6 +33,7 @@ RUN pip install --no-cache-dir uv \
 
 COPY backend ./backend
 COPY alembic ./alembic
+COPY families ./families
 COPY alembic.ini ./
 RUN uv sync --frozen --no-dev
 
