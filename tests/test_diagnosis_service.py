@@ -179,10 +179,19 @@ def test_diagnosis_health_is_liveness_only(diagnosis_client):
     assert resp.json() == {"status": "ok"}
 
 
-def test_diagnosis_ready_503_names_failed_checks(diagnosis_client):
-    # No Qdrant, no CrossEncoder (sentence_transformers is not
-    # installed in this VM) and no ingestion API on :8000; Postgres
-    # is the local SQLite file and answers SELECT 1.
+def test_diagnosis_ready_503_names_failed_checks(diagnosis_client, monkeypatch):
+    import backend.diagnostics.readiness as readiness
+
+    # The reranker check is environment-dependent: when
+    # sentence_transformers is installed it downloads the CrossEncoder
+    # weights from the HF Hub and reports ready, so asserting on the
+    # real check passes in a VM without it and fails in CI with it.
+    # Stub it to the not-loaded outcome this test is about; the loaded
+    # path is covered by test_diagnosis_ready_200_when_checks_pass.
+    monkeypatch.setattr(readiness, "check_reranker",
+                        lambda: {"ready": False, "detail": "mocked: model not loaded"})
+    # No Qdrant and no ingestion API on :8000; Postgres is the local
+    # SQLite file and answers SELECT 1.
     resp = diagnosis_client.get("/ready")
     assert resp.status_code == 503
     body = resp.json()

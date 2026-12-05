@@ -36,6 +36,17 @@ import json as _json
 import logging as _logging
 from pathlib import Path as _Path
 _logger = _logging.getLogger(__name__)
+
+# The oracle vocabulary lives in the repo now (benchmark/evaluations/),
+# vendored from the author's workspace 5 Dec 2026 so CI and any other
+# checkout can use it. It used to be read from an absolute
+# ~/workspace/goals/... path that exists only on the author's machine;
+# on every other machine the walk and the discriminating-test picker
+# silently fell back to registry signatures (no symptom component, prose
+# test names). Resolved from this file's location, never from CWD.
+_REPO_ROOT = _Path(__file__).resolve().parents[3]
+_VOCABULARY_PATH = (
+    _REPO_ROOT / "benchmark" / "evaluations" / "oracle_vocabulary_v1.json")
 from backend.config import settings
 from backend.diagnostics.agent import run_turn, start_session
 from backend.diagnostics.twin_verification import TwinVerifyClient
@@ -77,9 +88,7 @@ def _load_vocabulary_signatures():
     """Oracle-vocabulary signatures when the reviewed file is present;
     None otherwise (callers fall back to registry scope signatures)."""
     try:
-        vocab_path = (_Path.home() / "workspace" / "goals" /
-                      "crater-ai-diagnosis-and-machine-model-workflow-improvement" /
-                      "files" / "oracle_vocabulary_v1.json")
+        vocab_path = _VOCABULARY_PATH
         if vocab_path.exists():
             return signatures_from_vocabulary(_json.loads(vocab_path.read_text(encoding="utf-8")))
     except Exception as exc:  # noqa: BLE001 - vocabulary is optional here
@@ -135,9 +144,7 @@ _WALK_RATIONALE_PREFIX = "Upstream walk (topology + archetype): "
 def _load_vocabulary():
     """Raw oracle-vocabulary JSON when present; None otherwise."""
     try:
-        vocab_path = (_Path.home() / "workspace" / "goals" /
-                      "crater-ai-diagnosis-and-machine-model-workflow-improvement" /
-                      "files" / "oracle_vocabulary_v1.json")
+        vocab_path = _VOCABULARY_PATH
         if vocab_path.exists():
             return _json.loads(vocab_path.read_text(encoding="utf-8"))
     except Exception as exc:  # noqa: BLE001 - vocabulary is optional here

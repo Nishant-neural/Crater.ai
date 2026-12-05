@@ -46,9 +46,8 @@ from backend.knowledge.repair_cases import load_registry
 from backend.simulation.archetypes import ARCHETYPES
 from backend.simulation.edges import load_edge_list
 
-VOCAB_PATH = (Path.home() / "workspace" / "goals" /
-              "crater-ai-diagnosis-and-machine-model-workflow-improvement" /
-              "files" / "oracle_vocabulary_v1.json")
+VOCAB_PATH = (Path(__file__).resolve().parent.parent / "benchmark" /
+              "evaluations" / "oracle_vocabulary_v1.json")
 
 _LIBRARY_TYPE_TO_ARCHETYPE = {"wire_feeder": "A4", "dc_motor": "A3", "relay": "A2"}
 

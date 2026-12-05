@@ -42,9 +42,8 @@ from backend.knowledge.repair_cases import load_registry
 import json
 from pathlib import Path
 
-VOCAB_PATH = (Path.home() / "workspace" / "goals" /
-              "crater-ai-diagnosis-and-machine-model-workflow-improvement" /
-              "files" / "oracle_vocabulary_v1.json")
+VOCAB_PATH = (Path(__file__).resolve().parent.parent / "benchmark" /
+              "evaluations" / "oracle_vocabulary_v1.json")
 
 SYMPTOM = "Wire Feed Motor Runs but Wire Does Not Feed Properly"
 

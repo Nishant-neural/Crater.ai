@@ -1,0 +1,295 @@
+{
+  "alarms": [
+    {
+      "code": "M01 0001",
+      "details": "When returning to the reference position, the near-point detection limit switch did not stop over the dog, but overran the dog.",
+      "family": "M",
+      "fault_known": true,
+      "implied_fault": "Near-point dog too short, or reference position return speed too fast (a setting).",
+      "manual_page": 2,
+      "name": "Dog overrun",
+      "observables": {
+        "axis_ref_return": "failed"
+      },
+      "remedy_check": "Increase the length of the near-point dog; reduce the reference position return speed.",
+      "checks": [
+        "dog_length",
+        "return_speed"
+      ]
+    },
+    {
+      "code": "M01 0002",
+      "details": "One of the axes did not pass the Z-phase during the initial reference position return after the power was turned ON.",
+      "family": "M",
+      "fault_known": true,
+      "implied_fault": "Encoder Z-phase not detected during initial reference return (the encoder must be moved one rotation or more in the opposite direction).",
+      "manual_page": 2,
+      "name": "Some ax does not pass Z phase",
+      "observables": {
+        "axis_ref_return": "failed"
+      },
+      "remedy_check": "Move the encoder one rotation or more in the opposite direction of the reference position, and repeat reference position return.",
+      "checks": [
+        "encoder_rotation"
+      ]
+    },
+    {
+      "code": "M01 0004",
+      "details": "The external interlock function has activated (the input signal is OFF) and one of the axes has entered the interlock state.",
+      "family": "M",
+      "fault_known": true,
+      "implied_fault": "External interlock input signal is OFF.",
+      "manual_page": 2,
+      "name": "External interlock axis exists",
+      "observables": {
+        "interlock": "active"
+      },
+      "remedy_check": "Release the interlock before resuming operation; check the sequence on the machine side; check for broken wires in the interlock signal line.",
+      "checks": [
+        "interlock_release",
+        "sequence_check",
+        "signal_line_check"
+      ]
+    },
+    {
+      "code": "M01 0006",
+      "details": "The stroke end function has activated (the input signal is OFF) and one of the axes is in the stroke end status.",
+      "family": "M",
+      "fault_known": true,
+      "implied_fault": "Axis is at the hardware stroke end (a limit switch).",
+      "manual_page": 3,
+      "name": "H/W stroke end axis exists",
+      "observables": {
+        "stroke_end": "hw_end"
+      },
+      "remedy_check": "Move the machine manually; check for broken wires in the stroke end signal line; check for limit switch failure.",
+      "checks": [
+        "move_axis_manually",
+        "stroke_end_signal_line",
+        "limit_switch_check"
+      ]
+    },
+    {
+      "code": "M01 0007",
+      "details": "The stored stroke limit I, II, IIB or IB function has activated.",
+      "family": "M",
+      "fault_known": true,
+      "implied_fault": "Stored stroke limit reached (a parameter setting).",
+      "manual_page": 3,
+      "name": "S/W stroke end axis exists",
+      "observables": {
+        "stroke_end": "sw_end"
+      },
+      "remedy_check": "Move the machine manually; correct any setting error of the parameters for the stored stroke limit.",
+      "checks": [
+        "move_axis_manually",
+        "stroke_limit_parameter"
+      ]
+    },
+    {
+      "code": "T01 0101",
+      "details": "Automatic start is not possible as one of the axes is moving.",
+      "family": "T",
+      "fault_known": true,
+      "implied_fault": "An axis is still moving (automatic start is blocked until all axes have stopped).",
+      "manual_page": 50,
+      "name": "Axis in motion",
+      "observables": {
+        "axis_motion": "moving"
+      },
+      "remedy_check": "Try automatic start again after all axes have stopped.",
+      "checks": [
+        "wait_axes_stopped"
+      ]
+    },
+    {
+      "code": "T01 0102",
+      "details": "Automatic start is not possible as the NC is not ready.",
+      "family": "T",
+      "fault_known": "partial",
+      "implied_fault": "Another alarm has occurred (a secondary alarm \u2014 the underlying cause is a different alarm, not a component fault).",
+      "manual_page": 50,
+      "name": "NC not ready",
+      "observables": {
+        "nc_ready": "not_ready"
+      },
+      "remedy_check": "Another alarm has occurred. Check the details and remedy of that alarm.",
+      "checks": [
+        "check_other_alarm"
+      ]
+    },
+    {
+      "code": "T01 0105",
+      "details": "Automatic start is not possible as one of the axes is at the stroke end.",
+      "family": "T",
+      "fault_known": true,
+      "implied_fault": "Axis is at the hardware stroke end (a limit switch).",
+      "manual_page": 50,
+      "name": "H/W stroke end axis exists",
+      "observables": {
+        "stroke_end": "hw_end"
+      },
+      "remedy_check": "Manually move any axis whose end is at the stroke end; check for broken wires in the stroke end signal line; check for failure in the stroke end limit switch.",
+      "checks": [
+        "move_axis_manually",
+        "stroke_end_signal_line",
+        "limit_switch_check"
+      ]
+    },
+    {
+      "code": "S01 10",
+      "details": "A drop of bus voltage was detected in main circuit.",
+      "family": "S",
+      "fault_known": true,
+      "implied_fault": "Main circuit bus voltage dropped (drive unit). Reset method PR (turn the NC power ON again).",
+      "manual_page": 61,
+      "name": "Insufficient voltage",
+      "observables": {
+        "servo_power": "low"
+      },
+      "remedy_check": "Refer to the drive unit's instruction manual for troubleshooting (the alarm manual defers the remedy to the drive manual).",
+      "checks": [
+        "drive_manual"
+      ]
+    },
+    {
+      "code": "S01 18",
+      "details": "An error was detected in the initial communication with the motor side encoder (CN2).",
+      "family": "S",
+      "fault_known": true,
+      "implied_fault": "Initial communication with the motor-side encoder failed. Reset method PR.",
+      "manual_page": 61,
+      "name": "Main side encoder: Initial communication error",
+      "observables": {
+        "encoder_comm": "failed"
+      },
+      "remedy_check": "Refer to the drive unit's instruction manual for troubleshooting (the alarm manual defers the remedy to the drive manual).",
+      "checks": [
+        "drive_manual"
+      ]
+    },
+    {
+      "code": "Z02",
+      "controller_output_note": "The manual states no cause and no logic for this alarm \u2014 only that the operation result is illegal and the remedy is to contact the service center. The observable is the alarm itself; the underlying fault stays UNKNOWN. This is the honest-gap case: a controller output with no stated logic map.",
+      "details": "The operation result is illegal.",
+      "family": "Z",
+      "fault_known": false,
+      "implied_fault": null,
+      "manual_page": 96,
+      "name": "System error",
+      "observables": {
+        "system_error": "error"
+      },
+      "remedy_check": "Contact the service center.",
+      "checks": [
+        "contact_service_center"
+      ]
+    },
+    {
+      "code": "Z11",
+      "details": "A communication error has occurred in the communication that uses a CC-Link IE field network unit.",
+      "family": "Z",
+      "fault_known": true,
+      "implied_fault": "Communication error on the CC-Link IE field network unit (slot n1, alarm n2).",
+      "manual_page": 96,
+      "name": "CC-Link IE field communication error",
+      "observables": {
+        "network_comm": "error"
+      },
+      "remedy_check": "For the alarm number, refer to the list of messages in the CC-Link IE field network specification manual.",
+      "checks": [
+        "network_spec_manual"
+      ]
+    }
+  ],
+  "created": "2026-11-13",
+  "families_sampled": [
+    "M (Operation Errors)",
+    "T (Stop Codes)",
+    "S (Servo/Spindle Alarms)",
+    "Z (System Alarms)"
+  ],
+  "measured": {
+    "o2_lookup": {
+      "definition": "An alarm counts as mapped when its Details describe at least one concrete non-nominal observable (not just the alarm code itself). All 12 sampled alarms map.",
+      "denominator": 12,
+      "fault_known": {
+        "known": 10,
+        "partial": 1,
+        "unknown": 1
+      },
+      "fault_known_note": "T01 0102 is partial (the cause is another alarm, not a component fault). Z02 is unknown (the manual gives no cause \u2014 the controller output with no stated logic).",
+      "mapped": 12,
+      "rate": 1.0
+    },
+    "o3_discriminability": {
+      "definition": "Pairs of sampled alarms compared on their observable vector plus remedy/check (the discriminating test), excluding the alarm code itself (every code trivially differs). A pair is separated when the vectors differ on at least one entry.",
+      "indistinguishable_pairs": [
+        {
+          "codes": [
+            "M01 0006",
+            "T01 0105"
+          ],
+          "reason": "Both are 'H/W stroke end axis exists' with the same observable (stroke_end=hw_end) and the same remedy (move the machine manually; check the stroke end signal line / limit switch). The only difference is the context: M01 is an operation error, T01 is a stop code preventing automatic start. The twin cannot distinguish them on the modelled vector \u2014 a genuine duplicate, not a mapping error."
+        }
+      ],
+      "near_miss_note": "M01 0001 vs M01 0002 share the observable (axis_ref_return=failed) but differ on the remedy/check (dog length / return speed vs encoder rotation), so they are separated on the full vector. If only observables were compared, they would be a second indistinguishable pair.",
+      "pairs_separated": 65,
+      "pairs_total": 66,
+      "rate": 0.9848484848484848
+    }
+  },
+  "method": "Each alarm code was read from the manual's Details/Remedy text (manual page cited per entry). The observable vector is the non-nominal CNC state the alarm's Details describe; the remedy/check is the discriminating test. Where the manual gives no cause (the alarm is raised by the controller with no stated logic), the fault is recorded as unknown and the observable is the alarm itself \u2014 controller outputs stay unknown, per the 3C scope. The remedy/check is recorded twice: as human-readable text (remedy_check) and as canonical check ids (checks). The O3 comparison uses the canonical checks, because the manual words the same remedy differently in the M and T sections (M01 0006 'Move the machine manually; check for broken wires in the stroke end signal line; check for limit switch failure' vs T01 0105 'Manually move any axis whose end is at the stroke end; check for broken wires in the stroke end signal line; check for failure in the stroke end limit switch') \u2014 the same three checks, worded differently. Comparing free text would call them different and hide the duplicate.",
+  "observable_vocabulary": {
+    "alarm_active": "the alarm code itself (always set when the alarm is raised; excluded from the O3 comparison, since every code trivially differs)",
+    "axis_motion": [
+      "normal",
+      "moving",
+      "stopped"
+    ],
+    "axis_ref_return": [
+      "normal",
+      "failed"
+    ],
+    "encoder_comm": [
+      "normal",
+      "failed"
+    ],
+    "interlock": [
+      "normal",
+      "active"
+    ],
+    "nc_ready": [
+      "normal",
+      "not_ready"
+    ],
+    "network_comm": [
+      "normal",
+      "error"
+    ],
+    "servo_power": [
+      "normal",
+      "low"
+    ],
+    "stroke_end": [
+      "normal",
+      "hw_end",
+      "sw_end"
+    ],
+    "system_error": [
+      "normal",
+      "error"
+    ]
+  },
+  "source": {
+    "file": "ib1501808engc_M800V_M80V_Series_Alarm_Manual.pdf (READ-ONLY, user files)",
+    "manual": "M800V/M80V Series Alarm Manual, IB-1501808(ENG)-C, 222 pp",
+    "scope": "Sampled set only \u2014 12 alarm codes across 4 families. This is an alarm -> observable LOOKUP mapping, not a twin: no M800V twin exists in 3C, so there is no compiled twin to run the oracle on. O2 is the lookup rate (does the alarm code map to a concrete observable?); O3 is the distinguishability of the sampled alarms by their observable + remedy vectors, reported separately."
+  },
+  "version": "m800v-alarm-observable-sample-v1",
+  "what_this_does_not_mean": [
+    "No M800V twin was built in 3C, so there is no oracle run on M800V alarms \u2014 the rates above are lookup/discriminability rates on the sampled mapping, not twin-verified rates.",
+    "The mapping does not claim the M800V's controller logic: where the manual gives no logic (Z02), the fault stays unknown. An M800V twin would need the same archetype treatment as OMNIPRO (A6 controller rows only where the manual states a logic map) plus the MTB manuals, which take precedence over Mitsubishi's.",
+    "The sample is 12 of the manual's hundreds of alarms. It proves the mapping method (alarm code -> observable + remedy), not coverage of the M800V family."
+  ]
+}

@@ -16,11 +16,13 @@ from backend.simulation.lint import lint_archetype_table, generate_unknown_rows
 from backend.simulation.omnipro_proof import build_omnipro_proof_model
 from backend.simulation import edges as edges_mod
 
-GOAL_FILES = Path(__file__).resolve().parents[3] / "goals" / \
-    "crater-ai-diagnosis-and-machine-model-workflow-improvement" / "files"
+# Benchmark data lives in the repo (benchmark/evaluations/), vendored
+# 5 Dec 2026 so CI can use it; the old parents[3]/goals/... path
+# pointed at the author's workspace and never resolved anywhere else.
+EVAL_DIR = Path(__file__).resolve().parent.parent / "benchmark" / "evaluations"
 REGISTRY = Path(__file__).resolve().parent.parent / "backend" / "knowledge" / \
     "repair_cases_omnipro.json"
-VOCABULARY = GOAL_FILES / "oracle_vocabulary_v1.json"
+VOCABULARY = EVAL_DIR / "oracle_vocabulary_v1.json"
 
 
 def _row(archetype_id, row_id):

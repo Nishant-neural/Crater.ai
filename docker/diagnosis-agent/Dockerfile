@@ -32,6 +32,11 @@ RUN pip install --no-cache-dir uv \
     && uv sync --frozen --no-dev --no-install-project
 
 COPY backend ./backend
+# The oracle vocabulary is read by the diagnosis routes at runtime
+# (benchmark/evaluations/oracle_vocabulary_v1.json); without it the
+# upstream walk and the discriminating-test picker silently fall back
+# to registry scope. The file is vendored in the repo, not fetched.
+COPY benchmark/evaluations/oracle_vocabulary_v1.json ./benchmark/evaluations/oracle_vocabulary_v1.json
 COPY alembic ./alembic
 COPY alembic.ini ./
 RUN uv sync --frozen --no-dev

@@ -1,0 +1,1937 @@
+{
+  "version": "oracle-vocabulary-v1",
+  "created": "2026-11-13",
+  "product": {
+    "manufacturer": "Harbor Freight",
+    "model": "OMNIPRO 220",
+    "manual": "owner-manual.pdf (Item 57812), 48 pp"
+  },
+  "source": "Harbor Freight OMNIPRO 220 owner manual troubleshooting tables p42/p43 (deterministic parser output: p42 -> 5 failure modes -> 25 cause rows, p43 -> 4 -> 20, total 45); step 27 p17; Feed Roller p12; connector steps 13-14 p13; specifications p7; maintenance p41.",
+  "scope_disclaimer": "The oracle proves the twin matches the manual's claims, not that the machine behaves that way. Field data is the only real ground truth.",
+  "review": {
+    "status": "draft-for-review",
+    "reviewer": null,
+    "reviewed_at": null,
+    "note": "Written once, per case, in the case registry as a separate reviewed artifact from the archetype rows (Phase 3 design v3, Amendments Fix 1, 13 Nov 2026). The archetype author does not write the expected vectors for the cases their archetype is tested against; the vocabulary author does, from the manual pages only. Rows flagged in 'flags' are vocabulary-author judgement where the manual is silent or covers two directions in one cause row; those flags are the reviewer's starting point.",
+    "note_3c_wire_out_tip": "3C correction: wire_out@tip is owned by the Contact Tip, not the MIG Gun. In 3C the Contact Tip is a separate A8 conductor (the wire's last stop before the arc); the wire-out-at-tip observable is the tip's material_out. In 3B the gun owned it because the tip was not a separate component. The O4 owner check uses this field, so the correction is what lets O4 skip the tip check for tip faults (the tip is downstream of itself) instead of wrongly requiring the tip to read nominal.",
+    "note_3c_oracle_fix": "3C oracle fix (13 Nov 2026, after the first 3C oracle run: headline 0/35, O1 pass, O3 57/58). (1) required_chain rewritten per case to the 3C topology's actual paths: the 3A chains were written for the 3B proof twin (direct motor->feeder->gun and cord->trigger->welder edges) and the 3C topology adds intermediates (liner, tip, button, valve, arc), so the simplified chains had no direct declared edges and every row carried a topology_gap. Each new chain is a path that exists in the 3C edge list, and its length is <= the case's minimum fault-run trace length. (2) Case 5(b) input_voltage low -> very_low (distinguished from case 9(a) low; same pattern as the 3C tension=excess decision). (3) Case 9(b) cord_gauge 'wrong' -> 'wrong_gauge' (the old value was not a declared domain value, so no A1 row matched and the fault run had a zero-length trace). (4) The feeder->liner threshold (material_to_liner) is a link-map decision, recorded in omnipro_edge_list.json v3, not in this vocabulary. The remaining documented O2 mismatches (back-pressure, LCD warning, case 7 tip/arc, case 9 arc) are recorded in PHASE3C_BUILD_NOTES.md."
+  },
+  "join_rule": "A vocabulary row joins to a deterministic-parser cause row on normalized (symptom, cause): lowercase, whitespace collapsed, trailing period stripped, curly apostrophe folded. Cause text is the parser's exact text; remedy text is the case registry's (repair_cases_omnipro.json), because the parser's solutions column fragments across pdfplumber table rows on p42/p43 (e.g. 'Follow step 27 on page' / '17.' as separate steps), so parser remedies are misaligned with causes.",
+  "categories": {
+    "twin_expressible": "Fault injection on an archetype fault state or a parameter value. The scored headline set (35 rows).",
+    "settings": "Expressible as a parameter value in 3B, not as a fault injection. Reported separately, not scored in 3A (5 rows).",
+    "technique": "Technique / contamination. Not twin-expressible. Own category, not scored (4 rows).",
+    "cross_reference": "Routes to another case; counted once, under case 1 (1 row)."
+  },
+  "tests": {
+    "step27_wood_test": {
+      "description": "Feed wire against wood 2-3 inches away (p17 step 27, under 3 seconds: wire stops feeding after 3 s with no arc). bends = tension OK; stops = tension too low.",
+      "outcomes": [
+        "bends",
+        "stops",
+        "no_wire",
+        "not_applicable"
+      ],
+      "source_page": 17
+    },
+    "post_release_spin": {
+      "description": "After the Gun Trigger is released, does the wire keep spinning? Correct tension PREVENTS continued spinning (p42 case 1 remedy 4: 'only enough pressure to prevent continued spinning after the Gun Trigger is released'), so spinning means tension too LOW (p10 analogue: 'If Wire Spool can spin freely, Wingnut is too loose'). Corrected 13 Nov 2026 \u2014 v3 had this backwards.",
+      "outcomes": [
+        "spins",
+        "no_spin",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "groove_check": {
+      "description": "Feed Roller groove matches the wire size marked on the spool (p12).",
+      "outcomes": [
+        "matches",
+        "mismatch",
+        "not_applicable"
+      ],
+      "source_page": 12
+    },
+    "connector_seated": {
+      "description": "MIG Gun Cable Connector fully inserted into the Wire Feed mechanism (p13 steps 13-14); not fully inserted leaks gas.",
+      "outcomes": [
+        "yes",
+        "no",
+        "not_applicable"
+      ],
+      "source_page": 13
+    },
+    "tip_size_check": {
+      "description": "Contact Tip size matches the wire diameter (p7 sizes, p41).",
+      "outcomes": [
+        "matches",
+        "mismatch",
+        "not_applicable"
+      ],
+      "source_page": 7
+    },
+    "tip_condition": {
+      "description": "Contact Tip hole even and circular, not deformed/enlarged, clean (p41).",
+      "outcomes": [
+        "ok",
+        "wrong_size",
+        "worn",
+        "dirty",
+        "not_applicable"
+      ],
+      "source_page": 41
+    },
+    "liner_check": {
+      "description": "Gun liner clear, correct size, undamaged (p42).",
+      "outcomes": [
+        "clear",
+        "clogged",
+        "wrong_size",
+        "damaged",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "cable_check": {
+      "description": "Gun cable straight, undamaged, connections tight (p42).",
+      "outcomes": [
+        "straight",
+        "bent",
+        "damaged",
+        "loose",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "spool_check": {
+      "description": "Wire spool free of tangling / cross-winding (p42).",
+      "outcomes": [
+        "ok",
+        "tangled",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "ground_check": {
+      "description": "Ground clamp contact with workpiece, workpiece cleaned near clamp (p43).",
+      "outcomes": [
+        "good",
+        "poor",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "polarity_check": {
+      "description": "Polarity correct for process: DCEP for MIG, DCEN for flux-cored (p13).",
+      "outcomes": [
+        "correct",
+        "incorrect",
+        "not_applicable"
+      ],
+      "source_page": 13
+    },
+    "gas_flow_check": {
+      "description": "Shielding-gas flow per Settings Chart / regulator (p43).",
+      "outcomes": [
+        "ok",
+        "low",
+        "high",
+        "absent",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "bottle_level_check": {
+      "description": "Shielding-gas bottle level (p43).",
+      "outcomes": [
+        "ok",
+        "empty",
+        "low",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "outlet_power_check": {
+      "description": "Voltage present at the outlet (p43).",
+      "outcomes": [
+        "present",
+        "absent",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "outlet_connection_check": {
+      "description": "Plug fully seated in the outlet (p43 case 6 remedy 1).",
+      "outcomes": [
+        "yes",
+        "no",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "input_voltage_check": {
+      "description": "Input voltage/amperage against the Specifications table p7.",
+      "outcomes": [
+        "normal",
+        "low",
+        "high",
+        "not_applicable"
+      ],
+      "source_page": 7
+    },
+    "mode_check": {
+      "description": "Selected mode matches the process being run (p43).",
+      "outcomes": [
+        "correct",
+        "incorrect",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "thermal_warning_check": {
+      "description": "LCD shows a thermal warning screen (p43 case 5 remedy 1).",
+      "outcomes": [
+        "absent",
+        "present",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "cord_check": {
+      "description": "Supplied power cord, correct gauge/length, no extension cord, twist-lock seated (p42 case 9, p43 case 6).",
+      "outcomes": [
+        "ok",
+        "wrong_gauge",
+        "extension_used",
+        "not_seated",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "current_setting_check": {
+      "description": "Current setting proper for metal thickness (p42 case 9).",
+      "outcomes": [
+        "correct",
+        "too_low",
+        "not_applicable"
+      ],
+      "source_page": 42
+    },
+    "workpiece_clean_check": {
+      "description": "Workpiece cleaned to bare metal (p43 case 8).",
+      "outcomes": [
+        "clean",
+        "dirty",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "gun_distance_check": {
+      "description": "Contact-tip-to-work distance (CTWD) per procedure (p43 case 8).",
+      "outcomes": [
+        "ok",
+        "too_far",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "wire_clean_check": {
+      "description": "Welding wire clean, free of rust/residues (p43 case 8).",
+      "outcomes": [
+        "clean",
+        "dirty",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "trigger_check": {
+      "description": "Trigger connection seated; qualified technician checks/secures/replaces Trigger (p43 case 5).",
+      "outcomes": [
+        "ok",
+        "faulty",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "breaker_check": {
+      "description": "Circuit breaker / GFCI tripped or not (p43 case 6).",
+      "outcomes": [
+        "ok",
+        "tripped",
+        "not_applicable"
+      ],
+      "source_page": 43
+    },
+    "plug_rating_check": {
+      "description": "Installed plug rating matches Specifications p7 (p43 case 6).",
+      "outcomes": [
+        "correct",
+        "wrong",
+        "not_applicable"
+      ],
+      "source_page": 7
+    }
+  },
+  "cases": {
+    "omni-01-wire-not-feeding": {
+      "case_rank": 1,
+      "symptom": "Wire Feed Motor Runs but Wire Does Not Feed Properly",
+      "table_page": 42,
+      "observables": [
+        "wire_out@feeder",
+        "wire_out@tip",
+        "arc",
+        "motor_motion"
+      ],
+      "nominal": {
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal",
+        "arc": "normal",
+        "motor_motion": "normal"
+      },
+      "observable_components": {
+        "wire_out@feeder": "Wire Feed Mechanism",
+        "wire_out@tip": "Contact Tip",
+        "arc": "Welder",
+        "motor_motion": "Wire Feed Motor"
+      },
+      "required_chain": [
+        {
+          "component": "Wire Feed Motor",
+          "label": "motor"
+        },
+        {
+          "component": "Wire Feed Mechanism",
+          "label": "feeder"
+        },
+        {
+          "component": "liner assembly",
+          "label": "liner"
+        },
+        {
+          "component": "MIG Gun",
+          "label": "gun"
+        },
+        {
+          "component": "Contact Tip",
+          "label": "tip"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        }
+      ],
+      "tests": [
+        "step27_wood_test",
+        "post_release_spin",
+        "groove_check"
+      ]
+    },
+    "omni-02-wire-stops": {
+      "case_rank": 2,
+      "symptom": "Wire Stops During Welding",
+      "table_page": 42,
+      "observables": [
+        "wire_out@feeder",
+        "wire_out@tip",
+        "arc",
+        "motor_motion",
+        "spool_state"
+      ],
+      "nominal": {
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal",
+        "arc": "normal",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "observable_components": {
+        "wire_out@feeder": "Wire Feed Mechanism",
+        "wire_out@tip": "Contact Tip",
+        "arc": "Welder",
+        "motor_motion": "Wire Feed Motor",
+        "spool_state": "Wire Spool"
+      },
+      "required_chain": [
+        {
+          "component": "Wire Feed Motor",
+          "label": "motor"
+        },
+        {
+          "component": "Wire Feed Mechanism",
+          "label": "feeder"
+        },
+        {
+          "component": "liner assembly",
+          "label": "liner"
+        },
+        {
+          "component": "MIG Gun",
+          "label": "gun"
+        },
+        {
+          "component": "Contact Tip",
+          "label": "tip"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        }
+      ],
+      "tests": [
+        "cable_check",
+        "liner_check",
+        "spool_check",
+        "groove_check",
+        "step27_wood_test"
+      ]
+    },
+    "omni-03-birds-nest": {
+      "case_rank": 3,
+      "symptom": "Wire Creates a Bird\u2019s Nest During Operation",
+      "table_page": 42,
+      "observables": [
+        "wire_out@feeder",
+        "wire_out@tip",
+        "arc",
+        "gas_flow@gun"
+      ],
+      "nominal": {
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "normal",
+        "arc": "normal",
+        "gas_flow@gun": "normal"
+      },
+      "observable_components": {
+        "wire_out@feeder": "Wire Feed Mechanism",
+        "wire_out@tip": "Contact Tip",
+        "arc": "Welder",
+        "gas_flow@gun": "MIG Gun"
+      },
+      "required_chain": [
+        {
+          "component": "Wire Feed Mechanism",
+          "label": "feeder"
+        },
+        {
+          "component": "liner assembly",
+          "label": "liner"
+        },
+        {
+          "component": "MIG Gun",
+          "label": "gun"
+        },
+        {
+          "component": "Contact Tip",
+          "label": "tip"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        }
+      ],
+      "tests": [
+        "step27_wood_test",
+        "tip_size_check",
+        "connector_seated",
+        "liner_check"
+      ]
+    },
+    "omni-04-arc-not-stable": {
+      "case_rank": 4,
+      "symptom": "Welding Arc Not Stable",
+      "table_page": 42,
+      "observables": [
+        "arc",
+        "wire_out@tip",
+        "gas_flow@gun",
+        "ground_path"
+      ],
+      "nominal": {
+        "arc": "normal",
+        "wire_out@tip": "normal",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "observable_components": {
+        "arc": "Welder",
+        "wire_out@tip": "Contact Tip",
+        "gas_flow@gun": "MIG Gun",
+        "ground_path": "Ground Clamp"
+      },
+      "required_chain": [
+        {
+          "component": "Wire Feed Mechanism",
+          "label": "feeder"
+        },
+        {
+          "component": "liner assembly",
+          "label": "liner"
+        },
+        {
+          "component": "MIG Gun",
+          "label": "gun"
+        },
+        {
+          "component": "Contact Tip",
+          "label": "tip"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        }
+      ],
+      "tests": [
+        "step27_wood_test",
+        "tip_size_check",
+        "polarity_check",
+        "gas_flow_check",
+        "ground_check",
+        "cable_check"
+      ]
+    },
+    "omni-05-does-not-function": {
+      "case_rank": 5,
+      "symptom": "Welder Does Not Function When Switched On",
+      "table_page": 43,
+      "observables": [
+        "welder_on",
+        "lcd",
+        "motor_motion",
+        "arc"
+      ],
+      "nominal": {
+        "welder_on": "normal",
+        "lcd": "lit",
+        "motor_motion": "normal",
+        "arc": "normal"
+      },
+      "observable_components": {
+        "welder_on": "Welder",
+        "lcd": "Welder",
+        "motor_motion": "Wire Feed Motor",
+        "arc": "Welder"
+      },
+      "required_chain": [
+        {
+          "component": "Input Power Cord",
+          "label": "source"
+        },
+        {
+          "component": "Reset Button",
+          "label": "breaker"
+        },
+        {
+          "component": "Welder",
+          "label": "controller"
+        },
+        {
+          "component": "Trigger",
+          "label": "switch"
+        }
+      ],
+      "tests": [
+        "thermal_warning_check",
+        "input_voltage_check",
+        "trigger_check",
+        "mode_check"
+      ]
+    },
+    "omni-06-lcd-dark": {
+      "case_rank": 6,
+      "symptom": "LCD Display Does Not Light When Welder is Switched On",
+      "table_page": 43,
+      "observables": [
+        "lcd",
+        "power_at_unit"
+      ],
+      "nominal": {
+        "lcd": "lit",
+        "power_at_unit": "normal"
+      },
+      "observable_components": {
+        "lcd": "Welder",
+        "power_at_unit": "Welder"
+      },
+      "required_chain": [
+        {
+          "component": "Input Power Cord",
+          "label": "source"
+        },
+        {
+          "component": "Reset Button",
+          "label": "breaker"
+        },
+        {
+          "component": "Welder",
+          "label": "interface"
+        },
+        {
+          "component": "LCD Display",
+          "label": "display"
+        }
+      ],
+      "tests": [
+        "outlet_power_check",
+        "outlet_connection_check",
+        "breaker_check",
+        "plug_rating_check",
+        "cord_check"
+      ]
+    },
+    "omni-07-no-arc": {
+      "case_rank": 7,
+      "symptom": "Wire Feeds, but Arc Does Not Ignite",
+      "table_page": 43,
+      "observables": [
+        "wire_out@tip",
+        "arc",
+        "ground_path",
+        "tip_condition"
+      ],
+      "nominal": {
+        "wire_out@tip": "normal",
+        "arc": "normal",
+        "ground_path": "good",
+        "tip_condition": "ok"
+      },
+      "observable_components": {
+        "wire_out@tip": "Contact Tip",
+        "arc": "Welder",
+        "ground_path": "Ground Clamp",
+        "tip_condition": "Contact Tip"
+      },
+      "required_chain": [
+        {
+          "component": "Contact Tip",
+          "label": "tip"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        },
+        {
+          "component": "Welder",
+          "label": "machine"
+        }
+      ],
+      "tests": [
+        "ground_check",
+        "tip_size_check",
+        "tip_condition"
+      ]
+    },
+    "omni-08-porosity": {
+      "case_rank": 8,
+      "symptom": "Porosity in the Weld Metal",
+      "table_page": 43,
+      "observables": [
+        "weld_quality",
+        "gas_flow@gun",
+        "bottle_level",
+        "polarity_ok"
+      ],
+      "nominal": {
+        "weld_quality": "normal",
+        "gas_flow@gun": "normal",
+        "bottle_level": "normal",
+        "polarity_ok": "correct"
+      },
+      "observable_components": {
+        "weld_quality": "Welder",
+        "gas_flow@gun": "MIG Gun",
+        "bottle_level": "Shielding Gas Bottle",
+        "polarity_ok": "Ground Clamp"
+      },
+      "required_chain": [
+        {
+          "component": "Shielding Gas Bottle",
+          "label": "storage"
+        },
+        {
+          "component": "Gas Valve",
+          "label": "valve"
+        },
+        {
+          "component": "MIG Gun",
+          "label": "gun"
+        },
+        {
+          "component": "Welding Arc",
+          "label": "arc"
+        },
+        {
+          "component": "Welder",
+          "label": "machine"
+        }
+      ],
+      "tests": [
+        "bottle_level_check",
+        "gas_flow_check",
+        "polarity_check",
+        "workpiece_clean_check",
+        "gun_distance_check",
+        "wire_clean_check"
+      ]
+    },
+    "omni-09-weak-arc": {
+      "case_rank": 9,
+      "symptom": "Weak Arc Strength",
+      "table_page": 42,
+      "observables": [
+        "arc",
+        "input_voltage",
+        "cord_ok",
+        "current_setting"
+      ],
+      "nominal": {
+        "arc": "normal",
+        "input_voltage": "normal",
+        "cord_ok": "ok",
+        "current_setting": "correct"
+      },
+      "observable_components": {
+        "arc": "Welder",
+        "input_voltage": "Welder",
+        "cord_ok": "Input Power Cord",
+        "current_setting": "Welder"
+      },
+      "required_chain": [
+        {
+          "component": "Input Power Cord",
+          "label": "source"
+        },
+        {
+          "component": "Reset Button",
+          "label": "breaker"
+        },
+        {
+          "component": "Welder",
+          "label": "controller"
+        }
+      ],
+      "tests": [
+        "input_voltage_check",
+        "cord_check",
+        "current_setting_check"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "case_id": "omni-01-wire-not-feeding",
+      "registry_cause": "Insufficient wire feed pressure.",
+      "cause": "Insufficient wire feed pressure.",
+      "remedy": "Increase wire feed pressure properly. Follow step 27 on page 17.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "tension",
+        "value": "low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "stops",
+        "post_release_spin": "spins",
+        "groove_check": "matches"
+      },
+      "basis": "p42 cause 1; p17 step 27 defines the wood test (wire bends = tension OK, stops = too low) \u2014 quoted. Spin outcome is INFERRED from the p42 remedy (correct tension prevents continued spinning) + the p10 analogue (spool spins freely = wingnut too loose): too-low tension spins after release. Symptom premise is motor runs, so motor_motion stays normal.",
+      "flags": [
+        "inference: post-release spin outcome (spins) is inferred from the p42 remedy + the p10 analogue, not quoted for this cause"
+      ]
+    },
+    {
+      "case_id": "omni-01-wire-not-feeding",
+      "registry_cause": "Incorrect wire feed roller size.",
+      "cause": "Incorrect wire feed roller size.",
+      "remedy": "Flip roll to correct size. Follow the Feed Roller instructions on page 12.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "groove_matches",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "stops",
+        "post_release_spin": "not_applicable",
+        "groove_check": "mismatch"
+      },
+      "basis": "p42 cause 2; p12 roller groove must match the wire size on the spool. Same observable vector as cause 1; only the groove check separates them (O3). Wood-test outcome (stops) is INFERRED: a slipping roller feeds no wire to the wood.",
+      "flags": [
+        "inference: wood-test outcome (stops) is inferred \u2014 a slipping roller feeds no wire to the wood"
+      ]
+    },
+    {
+      "case_id": "omni-01-wire-not-feeding",
+      "registry_cause": "Damaged MIG Gun, cable, or liner assembly.",
+      "cause": "Damaged MIG Gun, cable, or liner assembly.",
+      "remedy": "Have a qualified technician inspect these parts and replace as necessary.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "value": "open",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "no_wire",
+        "post_release_spin": "not_applicable",
+        "groove_check": "matches"
+      },
+      "basis": "p42 cause 3 (amendment: bends at the feeder, no wire at the tip \u2014 port-qualified). The feeder itself still feeds, so wire_out@feeder is normal and the wire is absent only at the tip \u2014 the port-qualified observable is what separates this cause from causes 1/2/4 (v3 Appendix A).",
+      "flags": []
+    },
+    {
+      "case_id": "omni-01-wire-not-feeding",
+      "registry_cause": "Feed Tensioner is too tight.",
+      "cause": "Feed Tensioner is too tight.",
+      "remedy": "Loosen Feed Tensioner so it applies only enough pressure to prevent continued spinning after the Gun Trigger is released.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "tension",
+        "value": "high",
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "unmodelled",
+        "post_release_spin": "no_spin",
+        "groove_check": "matches"
+      },
+      "basis": "p42 cause 4 and its remedy (post-release spin). CORRECTED 13 Nov 2026: the wood test is UNMODELLED for too-high tension \u2014 the manual states no wood-test outcome for it; p17's test is a lower-bound check only (stops = too loose, bends = at least adequate). The spin outcome (no continued spinning) is INFERRED from the remedy's target state, monotonic in pressure: more pressure prevents spinning. Identical to cause 1 on observables; only the spin check separates them (O3), via spins vs no_spin.",
+      "flags": [
+        "inference: post-release spin outcome (no_spin) is inferred from the remedy's target state, monotonic in pressure",
+        "unmodelled: wood-test outcome for too-high tension \u2014 the manual states none; p17 step 27 is a lower-bound check only"
+      ]
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Gun cable is severely bent and Wire Feed mechanism cannot feed wire.",
+      "cause": "Gun cable is severely bent and Wire Feed mechanism cannot feed wire.",
+      "remedy": "Straighten Gun cable.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "value": "bent",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@feeder": "normal",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "tests": {
+        "cable_check": "bent",
+        "liner_check": "clear",
+        "spool_check": "ok",
+        "groove_check": "matches",
+        "step27_wood_test": "no_wire"
+      },
+      "basis": "p42 cause 1. Bent cable blocks the wire after the feeder, so the feeder still feeds and no wire reaches the tip.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Gun liner is clogged or worn.",
+      "cause": "Gun liner is clogged or worn.",
+      "remedy": "Check gun liner for obstruction. Replace if necessary.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "liner assembly",
+        "field": "fault",
+        "value": "clogged",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "tests": {
+        "cable_check": "straight",
+        "liner_check": "clogged",
+        "spool_check": "ok",
+        "groove_check": "matches",
+        "step27_wood_test": "no_wire"
+      },
+      "basis": "p42 cause 2. A clogged liner resists the wire, so the feeder slips (low) and no wire reaches the tip.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Gun liner is too small for welding wire being used.",
+      "cause": "Gun liner is too small for welding wire being used.",
+      "remedy": "Check that gun liner is correct size for wire.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "liner assembly",
+        "field": "size_matches",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "tests": {
+        "cable_check": "straight",
+        "liner_check": "wrong_size",
+        "spool_check": "ok",
+        "groove_check": "matches",
+        "step27_wood_test": "no_wire"
+      },
+      "basis": "p42 cause 3. Same observable vector as the clogged liner; only the liner size check separates them.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Wire is tangled on the spool.",
+      "cause": "Wire is tangled on the spool.",
+      "remedy": "Check wire for cross winding or tangled spool.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Spool",
+        "field": "fault",
+        "value": "tangled",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "tangled"
+      },
+      "tests": {
+        "cable_check": "straight",
+        "liner_check": "clear",
+        "spool_check": "tangled",
+        "groove_check": "matches",
+        "step27_wood_test": "stops"
+      },
+      "basis": "p42 cause 4. A tangled spool resists unwinding, so the feeder slips; the wood test stops because the wire cannot be pulled, not because tension is low.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Wire is not making contact with Feed Rollers.",
+      "cause": "Wire is not making contact with Feed Rollers.",
+      "remedy": "Check Feed Rollers and ensure correct groove for wire diameter is being used.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "groove_matches",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "tests": {
+        "cable_check": "straight",
+        "liner_check": "clear",
+        "spool_check": "ok",
+        "groove_check": "mismatch",
+        "step27_wood_test": "stops"
+      },
+      "basis": "p42 cause 5. No roller contact means no drive reaches the wire; the groove check separates it from the tension causes.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-02-wire-stops",
+      "registry_cause": "Feed Roller is not making enough contact with wire or is crushing flux-cored wire.",
+      "cause": "Feed Roller is not making enough contact with wire or is crushing flux-cored wire.",
+      "remedy": "Check Feed Tensioner and ensure it is set properly.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "tension",
+        "value": "low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "motor_motion": "normal",
+        "spool_state": "normal"
+      },
+      "tests": {
+        "cable_check": "straight",
+        "liner_check": "clear",
+        "spool_check": "ok",
+        "groove_check": "matches",
+        "step27_wood_test": "stops"
+      },
+      "basis": "p42 cause 6. The manual's fix is the tensioner setting. This cause covers two directions (too little contact, or crushing flux-cored wire); recorded as tension low, the under-contact direction.",
+      "flags": [
+        "two-direction cause: too-little-contact vs crushing flux-cored wire; only the low direction is modelled"
+      ]
+    },
+    {
+      "case_id": "omni-03-birds-nest",
+      "registry_cause": "Excess wire feed pressure.",
+      "cause": "Excess wire feed pressure.",
+      "remedy": "Adjust wire feed pressure properly. Follow step 27 on page 17.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Wire Feed Mechanism",
+        "field": "tension",
+        "value": "excess",
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "high",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "gas_flow@gun": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "no_wire",
+        "tip_size_check": "matches",
+        "connector_seated": "yes",
+        "liner_check": "clear"
+      },
+      "basis": "p42 cause 1. v3 \u00a73: material-flow high is the bird's-nest precursor \u2014 excess pressure drives wire faster than the tip passes it, so it piles up at the feeder and never reaches the tip cleanly.",
+      "flags": [
+        "inference: wood-test outcome (no_wire) is vocabulary-author judgement: the manual does not state it; the wire tangles at the feeder rather than reaching the wood"
+      ]
+    },
+    {
+      "case_id": "omni-03-birds-nest",
+      "registry_cause": "Incorrect Contact Tip size.",
+      "cause": "Incorrect Contact Tip size.",
+      "remedy": "Replace with the proper tip for wire used.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Contact Tip",
+        "field": "size_matches",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "gas_flow@gun": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "no_wire",
+        "tip_size_check": "mismatch",
+        "connector_seated": "yes",
+        "liner_check": "clear"
+      },
+      "basis": "p42 cause 2. Wire jams at the wrong tip and backs up, so the feeder slips and no wire reaches the tip.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-03-birds-nest",
+      "registry_cause": "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "cause": "MIG Gun Cable Connector not fully inserted into Wire Feed mechanism.",
+      "remedy": "Insert Gun Cable Connector properly. Follow steps 13 and 14 on page 13.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "connector_seated",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "gas_flow@gun": "low"
+      },
+      "tests": {
+        "step27_wood_test": "no_wire",
+        "tip_size_check": "matches",
+        "connector_seated": "no",
+        "liner_check": "clear"
+      },
+      "basis": "p42 cause 3; p13 steps 13-14: a connector not fully inserted leaks gas, preventing shielding gas from reaching the arc \u2014 hence gas_flow@gun low as well as no wire at the tip.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-03-birds-nest",
+      "registry_cause": "Damaged liner.",
+      "cause": "Damaged liner.",
+      "remedy": "Have a qualified technician inspect and repair/replace as necessary.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "liner assembly",
+        "field": "fault",
+        "value": "damaged",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@feeder": "low",
+        "wire_out@tip": "absent",
+        "arc": "absent",
+        "gas_flow@gun": "normal"
+      },
+      "tests": {
+        "step27_wood_test": "no_wire",
+        "tip_size_check": "matches",
+        "connector_seated": "yes",
+        "liner_check": "damaged"
+      },
+      "basis": "p42 cause 4. Same observable vector as the wrong-tip cause; only the liner check separates them.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Wire not feeding properly.",
+      "cause": "Wire not feeding properly.",
+      "remedy": "See first Troubleshooting section above (case 1).",
+      "category": "cross_reference",
+      "fault": null,
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "low",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "stops",
+        "tip_size_check": "not_applicable",
+        "polarity_check": "not_applicable",
+        "gas_flow_check": "not_applicable",
+        "ground_check": "not_applicable",
+        "cable_check": "not_applicable"
+      },
+      "basis": "p42 cause 1. Cross-reference to case 1, counted once under case 1 (Amendments Fix 4). Not scored as its own twin row.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Incorrect Contact Tip or liner size or excessive wear.",
+      "cause": "Incorrect Contact Tip or liner size or excessive wear.",
+      "remedy": "Replace with the proper tip or liner size for wire used.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Contact Tip",
+        "field": "fault",
+        "value": "worn",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "low",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "mismatch",
+        "polarity_check": "correct",
+        "gas_flow_check": "ok",
+        "ground_check": "good",
+        "cable_check": "straight"
+      },
+      "basis": "p42 cause 2. Wrong or worn tip/liner feeds wire unevenly, so the arc is unstable rather than absent and the wire still reaches the tip, low.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Incorrect wire feed speed.",
+      "cause": "Incorrect wire feed speed.",
+      "remedy": "Adjust wire feed speed to achieve a more stable arc.",
+      "category": "settings",
+      "fault": null,
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "low",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "correct",
+        "gas_flow_check": "ok",
+        "ground_check": "good",
+        "cable_check": "straight"
+      },
+      "basis": "p42 cause 3. A setting, not a fault injection; expressible as a parameter value in 3B. Recorded with its expected vector, not scored in 3A.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Loose MIG Gun cable or ground cable.",
+      "cause": "Loose MIG Gun cable or ground cable.",
+      "remedy": "Check to ensure that all connections are tight.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "value": "loose",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "low",
+        "gas_flow@gun": "normal",
+        "ground_path": "poor"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "correct",
+        "gas_flow_check": "ok",
+        "ground_check": "poor",
+        "cable_check": "loose"
+      },
+      "basis": "p42 cause 4. A loose gun or ground cable makes the arc intermittent; the ground check is poor where the ground cable is the loose one.",
+      "flags": [
+        "one cause covers two cables (gun or ground); ground_path poor is recorded for the ground-cable direction"
+      ]
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Damaged MIG Gun or loose connection within Gun.",
+      "cause": "Damaged MIG Gun or loose connection within Gun.",
+      "remedy": "Have a qualified technician inspect and repair/replace as necessary.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "fault",
+        "value": "damaged",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "absent",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "correct",
+        "gas_flow_check": "ok",
+        "ground_check": "good",
+        "cable_check": "damaged"
+      },
+      "basis": "p42 cause 5. Internal gun damage breaks the wire path outright (tip absent) while the arc sputters on what reaches it; separated from the loose-cable cause by the cable check and the tip observable.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Incorrect polarity for process being run.",
+      "cause": "Incorrect polarity for process being run.",
+      "remedy": "Ensure polarity is correct for operation: DCEP for MIG welding and DCEN for Flux-Cored self-shielded welding.",
+      "category": "settings",
+      "fault": null,
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "normal",
+        "gas_flow@gun": "normal",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "incorrect",
+        "gas_flow_check": "ok",
+        "ground_check": "good",
+        "cable_check": "straight"
+      },
+      "basis": "p42 cause 6; p13 polarity setup (DCEP MIG / DCEN flux-cored). A setting; wire feed itself is normal, only the arc is unstable.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Gas coverage may be insufficient or too high.",
+      "cause": "Gas coverage may be insufficient or too high.",
+      "remedy": "Ensure gas flow rate is set according to Settings Chart. Make sure MIG Gun Cable Connector is fully inserted into Wire Feed mechanism with no O-Rings exposed.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "value": "low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "normal",
+        "gas_flow@gun": "low",
+        "ground_path": "good"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "correct",
+        "gas_flow_check": "low",
+        "ground_check": "good",
+        "cable_check": "straight"
+      },
+      "basis": "p42 cause 7. Wire feed is normal; only gas coverage is wrong, so only the arc is unstable.",
+      "flags": [
+        "two-direction cause (insufficient or too high); low is recorded as the representative direction"
+      ]
+    },
+    {
+      "case_id": "omni-04-arc-not-stable",
+      "registry_cause": "Poor connection with workpiece.",
+      "cause": "Poor connection with workpiece.",
+      "remedy": "Check the ground clamp connection to the workpiece and machine. Ensure the MIG Gun is properly secured.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Ground Clamp",
+        "field": "fault",
+        "value": "poor_connection",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "arc": "unstable",
+        "wire_out@tip": "normal",
+        "gas_flow@gun": "normal",
+        "ground_path": "poor"
+      },
+      "tests": {
+        "step27_wood_test": "not_applicable",
+        "tip_size_check": "matches",
+        "polarity_check": "correct",
+        "gas_flow_check": "ok",
+        "ground_check": "poor",
+        "cable_check": "straight"
+      },
+      "basis": "p42 cause 8. Same observable vector as the loose-cable cause where the ground cable is loose; separated by the cable check (straight here, loose there).",
+      "flags": []
+    },
+    {
+      "case_id": "omni-05-does-not-function",
+      "registry_cause": "Tripped thermal protection device.",
+      "cause": "Tripped thermal protection device.",
+      "remedy": "Allow the unit to cool with the Power Switch ON; observe the duty cycle (page 19).",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Welder",
+        "field": "fault",
+        "value": "thermal_trip",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "welder_on": "absent",
+        "lcd": "warning",
+        "motor_motion": "absent",
+        "arc": "absent"
+      },
+      "tests": {
+        "thermal_warning_check": "present",
+        "input_voltage_check": "normal",
+        "trigger_check": "ok",
+        "mode_check": "correct"
+      },
+      "basis": "p43 cause 1. The remedy says a warning screen appears in the LCD window when the welder overheats and shuts down.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-05-does-not-function",
+      "registry_cause": "Circuit supplies insufficient voltage or amperage.",
+      "cause": "Circuit supplies insufficient input voltage or amperage.",
+      "remedy": "Check the input voltage and amperage against the Specifications table on page 7.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Welder",
+        "field": "input_voltage",
+        "value": "very_low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "welder_on": "absent",
+        "lcd": "blank",
+        "motor_motion": "absent",
+        "arc": "absent"
+      },
+      "tests": {
+        "thermal_warning_check": "absent",
+        "input_voltage_check": "low",
+        "trigger_check": "ok",
+        "mode_check": "correct"
+      },
+      "basis": "p43 cause 2; p7 specifications. No warning screen is documented for a plain low supply, so the LCD is blank. 3C oracle fix: the injection is distinguished from case 9(a) (Incorrect line voltage, input_voltage=low, weak arc) \u2014 the same injection gave two different expected symptoms. Insufficient voltage (the welder does not function at all) is below the level at which the welder runs, so it is input_voltage=very_low; case 9(a) stays low. Same pattern as the 3C tension=excess decision.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-05-does-not-function",
+      "registry_cause": "Faulty or improperly connected Trigger.",
+      "cause": "Faulty or improperly connected Trigger.",
+      "remedy": "Check that the gun connection is seated; a qualified technician checks, secures, or replaces the Trigger.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Trigger",
+        "field": "fault",
+        "value": "faulty",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "welder_on": "absent",
+        "lcd": "lit",
+        "motor_motion": "absent",
+        "arc": "absent"
+      },
+      "tests": {
+        "thermal_warning_check": "absent",
+        "input_voltage_check": "normal",
+        "trigger_check": "faulty",
+        "mode_check": "correct"
+      },
+      "basis": "p43 cause 3. The unit is powered and only the trigger path is dead, so the LCD lights while nothing runs.",
+      "flags": [
+        "assumption: the manual does not state the LCD state for a trigger fault; lit is assumed because the unit is powered"
+      ]
+    },
+    {
+      "case_id": "omni-05-does-not-function",
+      "registry_cause": "Low or over-voltage protection is active.",
+      "cause": "Machine is in low- or over-voltage protection.",
+      "remedy": "Check the input voltage is in range, then press the Reset Button on the back.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Welder",
+        "field": "protection",
+        "value": "active",
+        "kind": "parameter"
+      },
+      "observables": {
+        "welder_on": "absent",
+        "lcd": "warning",
+        "motor_motion": "absent",
+        "arc": "absent"
+      },
+      "tests": {
+        "thermal_warning_check": "absent",
+        "input_voltage_check": "low",
+        "trigger_check": "ok",
+        "mode_check": "correct"
+      },
+      "basis": "p43 cause 4. Protection is active because the input is out of range, so the voltage check reads low; separated from cause 2 (plain low supply) by the LCD warning, the protection indicator.",
+      "flags": [
+        "assumption: the LCD warning for the protection state is inferred from the unit's warning-screen behaviour; the manual's voltage remedy is stated, the screen state is not"
+      ]
+    },
+    {
+      "case_id": "omni-05-does-not-function",
+      "registry_cause": "Incorrect mode selected.",
+      "cause": "Machine is in the incorrect mode.",
+      "remedy": "Select the correct mode for the process being run.",
+      "category": "settings",
+      "fault": null,
+      "observables": {
+        "welder_on": "absent",
+        "lcd": "lit",
+        "motor_motion": "absent",
+        "arc": "absent"
+      },
+      "tests": {
+        "thermal_warning_check": "absent",
+        "input_voltage_check": "normal",
+        "trigger_check": "ok",
+        "mode_check": "incorrect"
+      },
+      "basis": "p43 cause 5. A setting; the unit is powered (LCD lit) but does not function in the wrong mode.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-06-lcd-dark",
+      "registry_cause": "Unit not connected to outlet properly.",
+      "cause": "Unit is not connected to outlet properly.",
+      "remedy": "Connect the unit to the outlet properly.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Input Power Cord",
+        "field": "fault",
+        "value": "not_connected",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "lcd": "blank",
+        "power_at_unit": "absent"
+      },
+      "tests": {
+        "outlet_power_check": "present",
+        "outlet_connection_check": "no",
+        "breaker_check": "ok",
+        "plug_rating_check": "correct",
+        "cord_check": "ok"
+      },
+      "basis": "p43 cause 1. The outlet itself is powered; the plug is not properly seated in it \u2014 the outlet-connection check is what separates this from the unpowered-outlet cause.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-06-lcd-dark",
+      "registry_cause": "Outlet is unpowered; breaker or GFCI tripped.",
+      "cause": "Outlet is unpowered.",
+      "remedy": "Determine and remedy the cause before resetting the breaker or GFCI.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Input Power Cord",
+        "field": "power_in",
+        "value": "absent",
+        "kind": "parameter"
+      },
+      "observables": {
+        "lcd": "blank",
+        "power_at_unit": "absent"
+      },
+      "tests": {
+        "outlet_power_check": "absent",
+        "outlet_connection_check": "yes",
+        "breaker_check": "tripped",
+        "plug_rating_check": "correct",
+        "cord_check": "ok"
+      },
+      "basis": "p43 cause 2. The remedy points at the breaker/GFCI, so the breaker check reads tripped; the outlet itself has no power.",
+      "flags": [],
+      "notes": [
+        "3C correction: the fault is the OUTLET being unpowered (p43 case 6 cause 2), i.e. the cord's mains input is absent \u2014 not the Welder's power_in. The Welder's power_in is a link target (reset-button -> welder); injecting 'absent' on it is restored to normal by the link during the step, so the injection is unexpressible there. The cord's power_in is the faithful location: the cord is the source whose mains input is the outlet."
+      ]
+    },
+    {
+      "case_id": "omni-06-lcd-dark",
+      "registry_cause": "Plug rating is wrong.",
+      "cause": "Plug does not have correct rating.",
+      "remedy": "Check the plug rating against the Specifications table on page 7.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Input Power Cord",
+        "field": "plug_rating",
+        "value": "wrong",
+        "kind": "parameter"
+      },
+      "observables": {
+        "lcd": "blank",
+        "power_at_unit": "absent"
+      },
+      "tests": {
+        "outlet_power_check": "present",
+        "outlet_connection_check": "yes",
+        "breaker_check": "ok",
+        "plug_rating_check": "wrong",
+        "cord_check": "ok"
+      },
+      "basis": "p43 cause 3; p7 specifications. The outlet is powered and the plug seats, but its rating is wrong, so the unit cannot be powered; only the plug-rating check separates this cause.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-06-lcd-dark",
+      "registry_cause": "Circuit breaker tripped from high input amperage.",
+      "cause": "Circuit breaker has tripped due to high input amperage.",
+      "remedy": "Press the Reset Button.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Reset Button",
+        "field": "fault",
+        "value": "tripped",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "lcd": "blank",
+        "power_at_unit": "absent"
+      },
+      "tests": {
+        "outlet_power_check": "absent",
+        "outlet_connection_check": "yes",
+        "breaker_check": "tripped",
+        "plug_rating_check": "correct",
+        "cord_check": "ok"
+      },
+      "basis": "p43 cause 4. Same test vector as the unpowered-outlet cause except the fault itself (breaker tripped from high input amperage); the two share the symptom and the outlet/breaker readings, and are separated in the twin by the fault injection, not by a test.",
+      "flags": [
+        "cases 6b and 6d are indistinguishable on the modelled tests; they differ only in the fault injected"
+      ]
+    },
+    {
+      "case_id": "omni-06-lcd-dark",
+      "registry_cause": "Input Power Cord is not seated.",
+      "cause": "Input Power Cord is not seated properly.",
+      "remedy": "Ensure the twist-lock is fully secured.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Input Power Cord",
+        "field": "fault",
+        "value": "not_seated",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "lcd": "blank",
+        "power_at_unit": "absent"
+      },
+      "tests": {
+        "outlet_power_check": "present",
+        "outlet_connection_check": "yes",
+        "breaker_check": "ok",
+        "plug_rating_check": "correct",
+        "cord_check": "not_seated"
+      },
+      "basis": "p43 cause 5. The unit-end twist-lock is not secured, so no power reaches the unit although the outlet is live; the cord check separates it from the outlet-side causes.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-07-no-arc",
+      "registry_cause": "Improper ground connection.",
+      "cause": "Improper ground connection.",
+      "remedy": "Check the ground clamp contact; clean the workpiece near the clamp and the weld location.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Ground Clamp",
+        "field": "fault",
+        "value": "poor_connection",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@tip": "normal",
+        "arc": "absent",
+        "ground_path": "poor",
+        "tip_condition": "ok"
+      },
+      "tests": {
+        "ground_check": "poor",
+        "tip_size_check": "matches",
+        "tip_condition": "ok"
+      },
+      "basis": "p43 cause 1. The wire feeds normally; only the arc fails, because the ground path is poor.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-07-no-arc",
+      "registry_cause": "Improperly sized Contact Tip.",
+      "cause": "Improperly sized Contact Tip.",
+      "remedy": "Replace with a correctly sized Contact Tip.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Contact Tip",
+        "field": "size_matches",
+        "value": false,
+        "kind": "parameter"
+      },
+      "observables": {
+        "wire_out@tip": "normal",
+        "arc": "absent",
+        "ground_path": "good",
+        "tip_condition": "wrong_size"
+      },
+      "tests": {
+        "ground_check": "good",
+        "tip_size_check": "mismatch",
+        "tip_condition": "wrong_size"
+      },
+      "basis": "p43 cause 2. Wire reaches the tip but the wrong tip size prevents the arc; the tip-size check separates it from the worn-tip cause.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-07-no-arc",
+      "registry_cause": "Excessively worn Contact Tip.",
+      "cause": "Excessively worn Contact Tip.",
+      "remedy": "Replace the Contact Tip if the hole is deformed or enlarged.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Contact Tip",
+        "field": "fault",
+        "value": "worn",
+        "kind": "fault_state"
+      },
+      "observables": {
+        "wire_out@tip": "normal",
+        "arc": "absent",
+        "ground_path": "good",
+        "tip_condition": "worn"
+      },
+      "tests": {
+        "ground_check": "good",
+        "tip_size_check": "matches",
+        "tip_condition": "worn"
+      },
+      "basis": "p43 cause 3; p41: the tip hole must be even and circular, replaced if oblong or bulged. Same observable vector as the wrong-size cause; only the tip-condition check separates them.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-07-no-arc",
+      "registry_cause": "Dirty Contact Tip.",
+      "cause": "Dirty Contact Tip.",
+      "remedy": "Clean the Contact Tip.",
+      "category": "technique",
+      "fault": null,
+      "observables": {
+        "wire_out@tip": "normal",
+        "arc": "absent",
+        "ground_path": "good",
+        "tip_condition": "dirty"
+      },
+      "tests": {
+        "ground_check": "good",
+        "tip_size_check": "matches",
+        "tip_condition": "dirty"
+      },
+      "basis": "p43 cause 4. Technique/contamination (cleaning), not a twin fault injection. Recorded with its expected vector, not scored in 3A.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Empty shielding-gas bottle.",
+      "cause": "Shielding gas bottle is empty.",
+      "remedy": "Replace or refill the shielding-gas bottle.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Shielding Gas Bottle",
+        "field": "level",
+        "value": "empty",
+        "kind": "parameter"
+      },
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "absent",
+        "bottle_level": "empty",
+        "polarity_ok": "correct"
+      },
+      "tests": {
+        "bottle_level_check": "empty",
+        "gas_flow_check": "absent",
+        "polarity_check": "correct",
+        "workpiece_clean_check": "clean",
+        "gun_distance_check": "ok",
+        "wire_clean_check": "clean"
+      },
+      "basis": "p43 cause 1. No gas at all reaches the weld, so the gas flow at the gun is absent and the weld is porous.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Wrong gas flow.",
+      "cause": "Not enough or too much shielding gas.",
+      "remedy": "Adjust the regulator to the correct gas flow.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "MIG Gun",
+        "field": "gas_flow",
+        "value": "low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "low",
+        "bottle_level": "normal",
+        "polarity_ok": "correct"
+      },
+      "tests": {
+        "bottle_level_check": "ok",
+        "gas_flow_check": "low",
+        "polarity_check": "correct",
+        "workpiece_clean_check": "clean",
+        "gun_distance_check": "ok",
+        "wire_clean_check": "clean"
+      },
+      "basis": "p43 cause 2. The bottle is not empty; the flow is wrong, so the weld is porous while gas still reaches the gun.",
+      "flags": [
+        "two-direction cause (not enough or too much); low is recorded as the representative direction"
+      ]
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Dirty workpiece.",
+      "cause": "Dirty workpiece.",
+      "remedy": "Clean the workpiece to bare metal.",
+      "category": "technique",
+      "fault": null,
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "normal",
+        "bottle_level": "normal",
+        "polarity_ok": "correct"
+      },
+      "tests": {
+        "bottle_level_check": "ok",
+        "gas_flow_check": "ok",
+        "polarity_check": "correct",
+        "workpiece_clean_check": "dirty",
+        "gun_distance_check": "ok",
+        "wire_clean_check": "clean"
+      },
+      "basis": "p43 cause 3. Technique/contamination (cleaning to bare metal), not a twin fault injection.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Gun too far from workpiece.",
+      "cause": "Gun is being used too far away from workpiece.",
+      "remedy": "Reduce the contact-tip-to-work distance.",
+      "category": "technique",
+      "fault": null,
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "normal",
+        "bottle_level": "normal",
+        "polarity_ok": "correct"
+      },
+      "tests": {
+        "bottle_level_check": "ok",
+        "gas_flow_check": "ok",
+        "polarity_check": "correct",
+        "workpiece_clean_check": "clean",
+        "gun_distance_check": "too_far",
+        "wire_clean_check": "clean"
+      },
+      "basis": "p43 cause 4. Technique (CTWD), not a twin fault injection.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Incorrect polarity.",
+      "cause": "Polarity is incorrect for the application.",
+      "remedy": "Set the polarity: DCEP for MIG, DCEN for flux-cored.",
+      "category": "settings",
+      "fault": null,
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "normal",
+        "bottle_level": "normal",
+        "polarity_ok": "incorrect"
+      },
+      "tests": {
+        "bottle_level_check": "ok",
+        "gas_flow_check": "ok",
+        "polarity_check": "incorrect",
+        "workpiece_clean_check": "clean",
+        "gun_distance_check": "ok",
+        "wire_clean_check": "clean"
+      },
+      "basis": "p43 cause 5; p13 polarity setup. A setting, not a fault injection.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-08-porosity",
+      "registry_cause": "Dirty wire.",
+      "cause": "Dirty welding wire is introducing contamination into the weld.",
+      "remedy": "Clean or replace the wire; check for rust or residues.",
+      "category": "technique",
+      "fault": null,
+      "observables": {
+        "weld_quality": "degraded",
+        "gas_flow@gun": "normal",
+        "bottle_level": "normal",
+        "polarity_ok": "correct"
+      },
+      "tests": {
+        "bottle_level_check": "ok",
+        "gas_flow_check": "ok",
+        "polarity_check": "correct",
+        "workpiece_clean_check": "clean",
+        "gun_distance_check": "ok",
+        "wire_clean_check": "dirty"
+      },
+      "basis": "p43 cause 6. Technique/contamination (rust/residues on the wire), not a twin fault injection.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-09-weak-arc",
+      "registry_cause": "Incorrect line voltage.",
+      "cause": "Incorrect line voltage.",
+      "remedy": "Check the line voltage and, if insufficient, have a licensed electrician remedy the situation.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Welder",
+        "field": "input_voltage",
+        "value": "low",
+        "kind": "parameter"
+      },
+      "observables": {
+        "arc": "low",
+        "input_voltage": "low",
+        "cord_ok": "ok",
+        "current_setting": "correct"
+      },
+      "tests": {
+        "input_voltage_check": "low",
+        "cord_check": "ok",
+        "current_setting_check": "correct"
+      },
+      "basis": "p42 cause 1; p7 specifications. The arc is weak (low, not absent) because the line voltage is low.",
+      "flags": []
+    },
+    {
+      "case_id": "omni-09-weak-arc",
+      "registry_cause": "Improper gauge or length of cord.",
+      "cause": "Improper gauge or length of cord.",
+      "remedy": "Do not use an extension cord on this Welder. Use only one of the supplied power cords or an identical replacement cord.",
+      "category": "twin_expressible",
+      "fault": {
+        "component": "Input Power Cord",
+        "field": "cord_gauge",
+        "value": "wrong_gauge",
+        "kind": "parameter"
+      },
+      "observables": {
+        "arc": "low",
+        "input_voltage": "normal",
+        "cord_ok": "wrong_gauge",
+        "current_setting": "correct"
+      },
+      "tests": {
+        "input_voltage_check": "normal",
+        "cord_check": "wrong_gauge",
+        "current_setting_check": "correct"
+      },
+      "basis": "p42 cause 2. Voltage at the outlet is normal; the cord itself drops it, so the arc is weak. The cord check separates this from the line-voltage cause. 3C oracle fix: the registry/vocabulary fault value was 'wrong', which is not a declared value of the cord_gauge domain ([ok, wrong_gauge]), so no A1 row matched and the fault run produced a zero-length trace. Corrected to 'wrong_gauge' (the domain value the cord_ok observable reads).",
+      "flags": []
+    },
+    {
+      "case_id": "omni-09-weak-arc",
+      "registry_cause": "Not enough current.",
+      "cause": "Not enough current.",
+      "remedy": "Switch the current to the proper setting for metal thickness.",
+      "category": "settings",
+      "fault": null,
+      "observables": {
+        "arc": "low",
+        "input_voltage": "normal",
+        "cord_ok": "ok",
+        "current_setting": "too_low"
+      },
+      "tests": {
+        "input_voltage_check": "normal",
+        "cord_check": "ok",
+        "current_setting_check": "too_low"
+      },
+      "basis": "p42 cause 3. A setting (current for metal thickness), not a fault injection.",
+      "flags": []
+    }
+  ]
+}

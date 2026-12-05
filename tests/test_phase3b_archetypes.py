@@ -53,8 +53,7 @@ from backend.simulation.tournament import verify_single_cause
 from backend.simulation.verification import run_verified_repair_action
 
 REPO = Path(__file__).resolve().parents[1]
-VOCAB_PATH = (Path.home() / "workspace" / "goals" /
-              "crater-ai-diagnosis-and-machine-model-workflow-improvement" / "files" /
+VOCAB_PATH = (REPO / "benchmark" / "evaluations" /
               "oracle_vocabulary_v1.json")
 
 

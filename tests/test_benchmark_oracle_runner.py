@@ -53,13 +53,13 @@ from benchmark.run_benchmark_oracle import (
 
 REPO = Path(__file__).resolve().parent.parent
 WORKSPACE = REPO.parent  # ~/workspace
-BENCHMARKS = WORKSPACE / "crater-benchmarks" / "evaluations"
+# Benchmark data lives in the repo (benchmark/evaluations/), vendored
+# 5 Dec 2026 so CI can use it. It used to be read from a sibling
+# crater-benchmarks/ directory that exists only on the author's machine.
+BENCHMARKS = REPO / "benchmark" / "evaluations"
 LINCOLN = BENCHMARKS / "c002-lincoln.json"
 MILLER = BENCHMARKS / "c002b-miller.json"
-GOAL_FILES = (
-    WORKSPACE / "goals" / "crater-ai-diagnosis-and-machine-model-workflow-improvement" / "files"
-)
-VOCABULARY = GOAL_FILES / "oracle_vocabulary_v1.json"
+VOCABULARY = BENCHMARKS / "oracle_vocabulary_v1.json"
 MANUAL = WORKSPACE / "project-review-v3" / "docs" / "owner-manual.pdf"
 REGISTRY = REPO / "backend" / "knowledge" / "repair_cases_omnipro.json"
 

@@ -6,16 +6,18 @@ The sample is 12 alarm codes across 4 families from the M800V Alarm Manual
 to a concrete observable?); O3 is the distinguishability of the sampled alarms
 by their observable + remedy vectors, reported separately. There is no M800V
 twin in 3C, so these are lookup/discriminability rates, not twin-verified
-rates. See m800v-alarm-observable-sample-v1.json/.md in the goal files folder.
+rates. See m800v-alarm-observable-sample-v1.json/.md in benchmark/evaluations/.
 """
 
 import itertools
 import json
 from pathlib import Path
 
-GOAL_FILES = Path(__file__).resolve().parents[3] / "goals" / \
-    "crater-ai-diagnosis-and-machine-model-workflow-improvement" / "files"
-SAMPLE = GOAL_FILES / "m800v-alarm-observable-sample-v1.json"
+# Benchmark data lives in the repo (benchmark/evaluations/), vendored
+# 5 Dec 2026 so CI can use it; the old parents[3]/goals/... path
+# pointed at the author's workspace and never resolved anywhere else.
+EVAL_DIR = Path(__file__).resolve().parent.parent / "benchmark" / "evaluations"
+SAMPLE = EVAL_DIR / "m800v-alarm-observable-sample-v1.json"
 
 
 def _load():
